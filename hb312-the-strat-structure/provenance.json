@@ -1,0 +1,19 @@
+{
+  "url": "https://www.tradingview.com/script/n4uM6e4o-Hardwaybets-3-1-2-The-Strat-Structure/",
+  "title": "Hardwaybets 3-1-2 The Strat Structure \u2014 Indicator by hardwaybets \u2014 TradingView",
+  "badges": [
+    "open-source"
+  ],
+  "access": "open",
+  "retrieved": "2026-12-15T19:38:53.555171+00:00",
+  "source_raw": "/home/ubuntu/work/strat312/source_raw.txt",
+  "source_pine": "/home/ubuntu/work/strat312/source.pine",
+  "lines": 670,
+  "non_empty_lines": 635,
+  "bytes": 42786,
+  "parens_open": 356,
+  "parens_close": 356,
+  "version": "6",
+  "sha256": "e1b5df3d7b4600982c0d619b1700598413780e01e536d96e575163b8c0470df1",
+  "warnings": []
+}

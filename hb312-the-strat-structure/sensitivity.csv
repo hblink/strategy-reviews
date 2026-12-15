@@ -1,0 +1,9 @@
+variant,symbol,events,mean_r_net,ci,target_share,verdict
+"literal reading: 20-bar anchor, stop past the range",SPY,121,0.067,"[-0.1, 0.284]",0.694,inconclusive
+slower anchor: 10-bar range,SPY,128,0.039,"[-0.089, 0.231]",0.742,inconclusive
+wider anchor: 40-bar range,SPY,108,-0.025,"[-0.093, 0.044]",0.602,inconclusive
+stop past the 1 instead of the range,SPY,121,-0.01,"[-0.149, 0.148]",0.645,inconclusive
+break 10 bps through the edge,SPY,108,0.063,"[-0.123, 0.304]",0.685,inconclusive
+the 1 never expands,SPY,120,0.058,"[-0.096, 0.261]",0.675,inconclusive
+QQQ on the same dates,QQQ,138,0.006,"[-0.13, 0.128]",0.659,inconclusive
+IWM on the same dates,IWM,129,-0.04,"[-0.168, 0.084]",0.566,inconclusive

@@ -1,0 +1,669 @@
+//@version=6
+// Hardwaybets 3-1-2 Structure v3.2
+// You set the big 3 by typing its High and Low prices in the settings. The High and Low
+// lines stay on the chart with a label. The script finds the candles that made those two
+// levels (from the start line forward, if you turn the start line on). It starts on the
+// first of them, without waiting for the second. From there it follows the cycle:
+//   1. It waits for the first swing high and first swing low inside the big 3
+//      (one candle on each side) and boxes them as the 1.
+//   2. A break of the 1 is the 2, into the upper or lower 2 box.
+//   3. If price expands past the 1 to the upside and to the downside while still inside
+//      the big 3, the 1 expands to that higher high and lower low, and a line connects the
+//      old high to the new high and the old low to the new low. This repeats.
+//   4. When price takes out either side of the big 3, the big 3 is adjusted to include
+//      the break and the search for a new 1 starts over.
+// v1.1: the two click points are replaced by High and Low price lines with grab handles.
+// v1.2: a start line tells the script where the big 3 begins, so it locks onto the right
+//       candles and never restarts if price prints the same high and low again later.
+// v1.3: the count table is removed, with the count and the higher timeframe color setting
+//       that only fed it.
+// v1.5: the big 3 is exactly the High and Low lines you set. The script no longer swaps in
+//       a nearby candle's high or low, so the 1 is the first swing high and first swing low
+//       strictly inside your chosen range. (v1.4's minimum-distance setting is not in this file.)
+// v1.6: a line dropped past the candle, in empty space, snaps back to the candle's real high
+//       or low. A line that is on or inside price stays exactly where you put it. The kept
+//       High and Low lines show the price the script is using.
+// v1.7: risk reward in the 2 boxes. Long (upper 2 box): entry is the break of the 1's high,
+//       target is taking out the big 3's high, stop is below the big 3's low or below the
+//       1's low (your choice). Short (lower 2 box) is the mirror.
+// v1.8: the start line stays on the chart as a vertical line, with its own color, type and
+//       thickness settings.
+// v1.9: the risk reward text can sit above the box, inside it (top, middle, bottom) or below
+//       it, on the left, center or right, and its size is a number you set.
+// v2.1: an optional 50% line of the big 3 being monitored, with its own settings in
+//       section 5. (v2.0's risk reward zones are not in this file.)
+// v2.2: the 1 expands. After the first 1 is boxed, if price makes a higher high above it and
+//       a lower low below it while still inside the big 3, the 1 expands to those two prices,
+//       with a line from the old high to the new high and from the old low to the new low.
+//       Settings are in section 2 (on/off) and section 6 (the lines). Nothing else is changed
+//       from v2.1.
+// v2.3: the 50% line is the midpoint of the 3 you marked with your High and Low lines. It
+//       stays at that price and no longer moves when the big 3 is taken out and adjusted.
+//       Nothing else is changed from v2.2.
+// v2.4: no waiting. The 1 is looked for right after the first candle of the 3 (the candle
+//       that made the first of your two lines), not after both the High and the Low are
+//       made. Nothing else is changed from v2.3.
+// v2.5: the lines snap to a candle from further away (20 ticks by default, was 8). And when
+//       only one of your lines has found its candle and price runs past the other, the boxes
+//       stay: that side uses your line's price and the 3 counts as taken out.
+// v2.6: each line settles on the furthest candle within its reach. Until the first 1 is
+//       boxed, a candle that goes past the edge the line snapped to, but is still within
+//       reach of your line, moves the edge, the label and the 50% line to that candle
+//       instead of counting as the 3 being taken out.
+// v2.7: the start line can be switched off ("Use the start line" in section 1). Off, the start
+//       line is ignored and not drawn, and the 3 is the most recent stretch of candles that
+//       stayed between your two lines and made at least one of them. On, nothing is changed
+//       from v2.6.
+// v2.8: nothing is asked for when the indicator is added to the chart. It loads with a note,
+//       and you type the Big 3 high and Big 3 low prices in the settings. The start line is
+//       off unless you turn it on.
+// v2.9: thicker lines by default: High and Low lines 3 (was 1), start line 4 (was 2).
+// v3.0: the 1 is only looked for to the right of the 3. Nothing before the second of the two
+//       candles (the one that finished your High and Low) can be the swing high or swing low
+//       of the 1. This replaces the v2.4 rule. If a line settles on a later candle, the
+//       search starts again after that candle.
+// v3.1: the 2 boxes are offset. They start on the candle after the last candle of the 1, to
+//       the right of it, and move over again when the 1 expands. "2 boxes start" in section 3
+//       puts them back with the 1. The 3 box and the 1 box are unchanged.
+// v3.2: layout like the checklist slide. The 3 box stops after the last candle of the 3 and the
+//       1 box stops after the last candle of the 1. Dotted lines carry the 3's high and low to
+//       the right from the 3 box. "3 box and 1 box" in section 3 puts the old layout back.
+indicator("Hardwaybets 3-1-2 Structure", shorttitle = "HB 3-1-2", overlay = true, max_boxes_count = 200, max_labels_count = 200, max_lines_count = 60)
+
+string G1 = "1. The big 3 (type your High and Low prices here)"
+string G2 = "2. Rules"
+string G3 = "3. Boxes"
+string G4 = "4. Risk reward"
+string G5 = "5. 50% line"
+string G6 = "6. Lines of the expanded 1"
+
+// ───────────────────────── 1. The big 3 ─────────────────────────
+bool   useSt     = input.bool(false, "Use the start line", group = G1, tooltip = "ON: set the date and time in 'Big 3 start line' below. The script looks from the start line forward and takes the first candles that made your High and Low. The 3 never moves from there.\n\nOFF: the start line is ignored and not drawn. The script uses the most recent stretch of candles that stayed between your two lines and made at least one of them.\n\nWith it off, the 3 stays where it is while the chart is live. When the chart reloads, or you move a line or change a setting, the script looks again. If price has left your two lines and come back since, it uses that newer spot.")
+int    startT    = input.time(0, "Big 3 start line", group = G1, active = useSt, tooltip = "Set this to the first candle of the 3, or just before it. The script only looks from this line forward, takes the first candles that made your High and Low, and never restarts. Ignored when 'Use the start line' is off.")
+float  hiP       = input.price(0.0, "Big 3 high", group = G1, tooltip = "Type the highest high of the 3. The 3 can be one candle or a group of candles.")
+float  loP       = input.price(0.0, "Big 3 low", group = G1, tooltip = "Type the lowest low of the 3. The script finds the candles that made your High and Low and looks for the 1 only after both have printed, to the right of the 3.")
+int    snapTicks = input.int(20, "Lines snap to a candle within (ticks)", minval = 0, maxval = 100, group = G1, tooltip = "How close you have to drop a line to the candle's high or low.\n\nIf the line lands past the candle, in empty space, the big 3 uses the candle's real high or low.\n\nIf the line is on or inside price, the big 3 uses your line exactly.\n\nUntil the first 1 is boxed, a candle that goes further but is still within this reach moves the line's price to that candle.")
+bool   showLv    = input.bool(true, "Keep the High and Low lines on the chart", group = G1)
+color  lvHiCol   = input.color(color.new(#b0bec5, 0), "High line: color", group = G1)
+color  lvLoCol   = input.color(color.new(#b0bec5, 0), "Low line: color", group = G1)
+string lvSty     = input.string("Dashed", "Lines: type", options = ["Solid", "Dashed", "Dotted"], group = G1)
+int    lvW       = input.int(3, "Lines: thickness", minval = 1, maxval = 6, group = G1)
+bool   showLvLbl = input.bool(true, "Show labels on the lines", group = G1)
+string lvHiTxt   = input.string("High", "High line: label wording", group = G1)
+string lvLoTxt   = input.string("Low", "Low line: label wording", group = G1)
+bool   lvPrice   = input.bool(true, "Labels: include the price", group = G1)
+string lvSize    = input.string("Small", "Labels: text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = G1)
+color  lvTxtCol  = input.color(color.new(#000000, 0), "Labels: text color", group = G1)
+bool   showSt    = input.bool(true, "Keep the start line on the chart", group = G1, active = useSt, tooltip = "Draws a vertical line where you put the Big 3 start line, so you can always see it. To move it, click any box or line of this indicator to select it, then drag the small handle on the vertical line. You can also type the date and time in 'Big 3 start line' above.")
+color  stCol     = input.color(color.new(#ffeb3b, 0), "Start line: color", group = G1, active = useSt)
+string stSty     = input.string("Dashed", "Start line: type", options = ["Solid", "Dashed", "Dotted"], group = G1, active = useSt)
+int    stW       = input.int(4, "Start line: thickness", minval = 1, maxval = 6, group = G1, active = useSt)
+
+// ───────────────────────── 2. Rules ─────────────────────────
+int    brkTicks = input.int(1, "Break of the 1: ticks past its edge", minval = 1, maxval = 20, group = G2, tooltip = "How far past the 1's high or low price has to trade to count as the 2.")
+int    farTicks = input.int(1, "2 boxes: ticks past the big 3's edge", minval = 0, maxval = 20, group = G2, tooltip = "The far edge of each 2 box sits this many ticks beyond the big 3's high or low. That edge is also the risk reward target: taking out the big 3.")
+bool   useOne   = input.bool(false, "When the big 3 is taken out, use the 1's far side for the new big 3", group = G2, tooltip = "Off: the new big 3 runs from the new high to the old low (or from the new low to the old high).\n\nOn: the new big 3 runs from the new high to the 1's swing low (or from the new low to the 1's swing high). This keeps the big 3 from growing very large over a long stretch of chart.")
+
+// ───────────────────────── 3. Boxes ─────────────────────────
+color  c3B      = input.color(color.new(#ffffff, 0), "Big 3: border", group = G3)
+color  c3F      = input.color(color.new(#ffffff, 95), "Big 3: fill", group = G3)
+color  c1B      = input.color(color.new(#ffd54f, 0), "1 box: border", group = G3)
+color  c1F      = input.color(color.new(#ffd54f, 85), "1 box: fill", group = G3)
+color  cUB      = input.color(color.new(#ce93d8, 0), "Upper 2 box: border", group = G3)
+color  cUF      = input.color(color.new(#ce93d8, 85), "Upper 2 box: fill", group = G3)
+color  cLB      = input.color(color.new(#4fc3f7, 0), "Lower 2 box: border", group = G3)
+color  cLF      = input.color(color.new(#4fc3f7, 85), "Lower 2 box: fill", group = G3)
+int    bW       = input.int(1, "Border thickness", minval = 1, maxval = 6, group = G3)
+string twoStart = input.string("After the 1", "2 boxes start", options = ["After the 1", "With the 1"], group = G3, tooltip = "After the 1: the 2 boxes start on the candle after the last candle of the 1, to the right of it. With the 1: they start on the same candle as the 1 box, above and below it.")
+string boxLay   = input.string("Stop at their last candle", "3 box and 1 box", options = ["Stop at their last candle", "Stretch to the right"], group = G3, tooltip = "Stop at their last candle: the 3 box covers only the candles of the 3 and the 1 box covers only the candles of the 1. Dotted lines carry the 3's high and low to the right. Stretch to the right: both boxes keep running to the current candle, as before.")
+bool   compact  = boxLay == "Stop at their last candle"
+int    dW       = input.int(2, "Dotted lines from the 3 box: thickness", minval = 1, maxval = 6, group = G3, tooltip = "The dotted lines use the Big 3 border color. They are only drawn when the 3 box stops at its last candle.")
+string bSty     = input.string("Solid", "Border type", options = ["Solid", "Dashed", "Dotted"], group = G3)
+bool   showNum  = input.bool(true, "Show the 3, 1 and 2 labels in the boxes", group = G3)
+string numSize  = input.string("Normal", "Box labels: text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = G3)
+color  numCol   = input.color(color.new(#ffffff, 0), "Box labels: text color", group = G3)
+string numSide  = input.string("Left", "Box labels: side", options = ["Left", "Center", "Right"], group = G3)
+bool   showBrk  = input.bool(true, "Mark each break of the 1 (2U / 2D)", group = G3)
+string brkSize  = input.string("Small", "Break marks: text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = G3)
+color  brkUpCol = input.color(color.new(#4caf50, 0), "Break marks: 2U color", group = G3)
+color  brkDnCol = input.color(color.new(#ef5350, 0), "Break marks: 2D color", group = G3)
+color  brkTxt   = input.color(color.new(#ffffff, 0), "Break marks: text color", group = G3)
+int    keepN    = input.int(3, "Past structures to keep on the chart", minval = 0, maxval = 20, group = G3, tooltip = "0 shows only the current structure, so each new one replaces the last.")
+
+// ───────────────────────── 4. Risk reward ─────────────────────────
+bool   showRR   = input.bool(true, "Show risk reward in the 2 boxes", group = G4, tooltip = "LONG, shown in the upper 2 box: entry is the break of the 1's high, target is taking out the big 3's high (the top of the upper 2 box), stop is below.\n\nSHORT, shown in the lower 2 box: entry is the break of the 1's low, target is taking out the big 3's low, stop is above.\n\nThe entry uses 'Break of the 1: ticks past its edge' and the target uses '2 boxes: ticks past the big 3's edge', both in section 2.")
+string stopMode = input.string("Past the big 3", "Stop goes", options = ["Past the big 3", "Past the 1"], group = G4, tooltip = "Past the big 3: a long's stop sits below the big 3's low, a short's stop above the big 3's high.\n\nPast the 1: a long's stop sits below the 1's low, a short's stop above the 1's high.")
+int    stopT3   = input.int(1, "Stop: ticks past the big 3", minval = 0, maxval = 500, group = G4)
+int    stopT1   = input.int(1, "Stop: ticks past the 1", minval = 0, maxval = 500, group = G4)
+bool   rrDetail = input.bool(true, "Also show entry, target, stop, reward and risk", group = G4)
+int    rrPts    = input.int(16, "Risk reward text: size", minval = 6, maxval = 72, group = G4, tooltip = "Bigger number, bigger lettering.")
+color  rrCol    = input.color(color.new(#ffffff, 0), "Risk reward text: color", group = G4)
+string rrSide   = input.string("Right", "Risk reward text: side", options = ["Left", "Center", "Right"], group = G4, tooltip = "Left starts the text at the box's left edge. Right ends it at the box's right edge, the current candle.")
+string rrPlace  = input.string("Inside, top", "Risk reward text: place", options = ["Above the box", "Inside, top", "Inside, middle", "Inside, bottom", "Below the box"], group = G4)
+
+// ───────────────────────── 5. 50% line ─────────────────────────
+bool   showMid   = input.bool(true, "Show the 50% line of the big 3", group = G5, tooltip = "Draws a line halfway between the High and the Low of the 3 you marked. It stays at that price, even after a side of the big 3 is taken out.")
+color  midCol    = input.color(color.new(#ff9800, 0), "50% line: color", group = G5)
+string midSty    = input.string("Dashed", "50% line: type", options = ["Solid", "Dashed", "Dotted"], group = G5)
+int    midW      = input.int(1, "50% line: thickness", minval = 1, maxval = 6, group = G5)
+string midRun    = input.string("Across the big 3 box", "50% line: runs", options = ["Across the big 3 box", "Box and on to the right", "Across the whole chart"], group = G5)
+bool   showMidLb = input.bool(true, "Show a label on the 50% line", group = G5)
+string midTxt    = input.string("50%", "50% label: wording", group = G5)
+bool   midPrice  = input.bool(true, "50% label: include the price", group = G5)
+string midLbSide = input.string("Right", "50% label: side", options = ["Left", "Right"], group = G5, tooltip = "Right puts the label just past the current candle. Left puts it at the left edge of the big 3 box.")
+string midSize   = input.string("Small", "50% label: text size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = G5)
+color  midTxtCol = input.color(color.new(#000000, 0), "50% label: text color", group = G5)
+
+// ───────────────────────── New in v2.2: the 1 expands ─────────────────────────
+bool   widenOn  = input.bool(true, "Expand the 1 when price takes out its high and its low", group = G2, tooltip = "On: after the 1 is boxed, if price makes a higher high above the 1 and a lower low below the 1 while still inside the big 3, the 1 expands to that higher high and that lower low. Each of the two has to be a turn, meaning the candle after it did not go further. This repeats until a side of the big 3 is taken out.\n\nOff: the 1 stays as first boxed.")
+bool   showWl   = input.bool(true, "Draw the lines from the old high and low to the new ones", group = G6, tooltip = "Each time the 1 expands, one line runs from its old high to the new high and one from its old low to the new low.")
+color  wlHiCol  = input.color(color.new(#ffffff, 0), "High side line: color", group = G6)
+color  wlLoCol  = input.color(color.new(#ffffff, 0), "Low side line: color", group = G6)
+string wlSty    = input.string("Solid", "Lines: type", options = ["Solid", "Dashed", "Dotted"], group = G6)
+int    wlW      = input.int(1, "Lines: thickness", minval = 1, maxval = 6, group = G6)
+
+// ───────────────────────── Helpers ─────────────────────────
+f_size(string s) =>
+    switch s
+        "Tiny"   => size.tiny
+        "Small"  => size.small
+        "Normal" => size.normal
+        "Large"  => size.large
+        => size.huge
+
+f_style(string s) =>
+    s == "Dashed" ? line.style_dashed : s == "Dotted" ? line.style_dotted : line.style_solid
+
+f_side(string s) =>
+    s == "Left" ? text.align_left : s == "Right" ? text.align_right : text.align_center
+
+// ───────────────────────── State ─────────────────────────
+var bool  started   = false
+var float b3Hi      = na          // big 3 high
+var float b3Lo      = na          // big 3 low
+var int   phase     = 0           // 0 = looking for the 1, 1 = the 1 is boxed
+var int   lastExt   = na          // bar that last set a side of the big 3
+var float sH        = na          // first swing high found
+var int   sHT       = na
+var float sL        = na          // first swing low found
+var int   sLT       = na
+var float oneHi     = na
+var float oneLo     = na
+var int   oneHiT    = na          // candle that made the 1's high
+var int   oneLoT    = na          // candle that made the 1's low
+var float runHi     = na          // highest high above the 1 since it was last set
+var int   runHiT    = na
+var int   runHiB    = na
+var float runLo     = na          // lowest low below the 1 since it was last set
+var int   runLoT    = na
+var int   runLoB    = na
+var int   evDir     = 0           // open break of the 1: 1 = up, -1 = down, 0 = none
+var box   bx3       = na
+var box   bx1       = na
+var box   bxU       = na
+var box   bxL       = na
+var label lbU       = na          // risk reward text for the upper 2 box
+var label lbL       = na          // risk reward text for the lower 2 box
+var int   oneLeftT  = na          // left edge of the current 2 boxes
+var array<label> rrLb   = array.new<label>()
+var array<box>   allBx  = array.new<box>()
+var array<label> allLb  = array.new<label>()
+var array<line>  wLn    = array.new<line>()
+var array<line>  dLn    = array.new<line>()
+var line  d3H       = na          // dotted line at the 3's high, from the 3 box to the right
+var line  d3L       = na          // dotted line at the 3's low
+
+f_box(int leftT, float top, float bottom, color bc, color fc, string txt) =>
+    box b = box.new(leftT, top, time, bottom, xloc = xloc.bar_time, border_color = bc, border_width = bW, border_style = f_style(bSty), bgcolor = fc, text = showNum ? txt : "", text_size = f_size(numSize), text_color = numCol, text_halign = f_side(numSide), text_valign = text.align_top)
+    array.push(allBx, b)
+    if array.size(allBx) > (keepN + 1) * 4
+        box.delete(array.shift(allBx))
+    b
+
+// A dotted line that carries a side of the 3 to the right of its box
+f_dline(int t, float p) =>
+    line l = na
+    if compact
+        l := line.new(t, p, t, p, xloc = xloc.bar_time, color = c3B, width = dW, style = line.style_dotted)
+        array.push(dLn, l)
+        if array.size(dLn) > (keepN + 1) * 2
+            line.delete(array.shift(dLn))
+    l
+
+// A line from the 1's old high or low to the new one
+f_wline(int t1, float p1, int t2, float p2, color c) =>
+    line l = line.new(t1, p1, t2, p2, xloc = xloc.bar_time, color = c, width = wlW, style = f_style(wlSty))
+    array.push(wLn, l)
+    if array.size(wLn) > 40
+        line.delete(array.shift(wLn))
+
+// Removes everything drawn so far (used when the 3 has to start over before it is locked)
+f_clearAll() =>
+    while array.size(allBx) > 0
+        box.delete(array.pop(allBx))
+    while array.size(rrLb) > 0
+        label.delete(array.pop(rrLb))
+    while array.size(allLb) > 0
+        label.delete(array.pop(allLb))
+    while array.size(wLn) > 0
+        line.delete(array.pop(wLn))
+    while array.size(dLn) > 0
+        line.delete(array.pop(dLn))
+
+// The risk reward text is a label with no background, pinned to the box edge you choose
+f_rrX(int leftT) =>
+    rrSide == "Left" ? leftT : rrSide == "Right" ? time : int((leftT + time) / 2)
+
+f_rrY(float top, float bottom) =>
+    rrPlace == "Above the box" or rrPlace == "Inside, top" ? top : rrPlace == "Below the box" or rrPlace == "Inside, bottom" ? bottom : (top + bottom) / 2.0
+
+f_rrStyle() =>
+    bool   up  = rrPlace == "Above the box" or rrPlace == "Inside, bottom"
+    bool   dn  = rrPlace == "Below the box" or rrPlace == "Inside, top"
+    string sUp = rrSide == "Left" ? label.style_label_lower_left : rrSide == "Right" ? label.style_label_lower_right : label.style_label_down
+    string sDn = rrSide == "Left" ? label.style_label_upper_left : rrSide == "Right" ? label.style_label_upper_right : label.style_label_up
+    string sMd = rrSide == "Left" ? label.style_label_left : rrSide == "Right" ? label.style_label_right : label.style_label_center
+    up ? sUp : dn ? sDn : sMd
+
+f_rrLbl(int leftT, float top, float bottom, string txt) =>
+    label lb = label.new(f_rrX(leftT), f_rrY(top, bottom), txt, xloc = xloc.bar_time, style = f_rrStyle(), color = color.new(#000000, 100), textcolor = rrCol, size = rrPts, textalign = f_side(rrSide))
+    array.push(rrLb, lb)
+    if array.size(rrLb) > (keepN + 1) * 2
+        label.delete(array.shift(rrLb))
+    lb
+
+f_rrText(string side, float entry, float target, float stop) =>
+    float  reward = math.abs(target - entry)
+    float  risk   = math.abs(entry - stop)
+    string t      = side + " · R:R " + (risk > 0 ? str.tostring(reward / risk, "0.00") + " : 1 (" + str.tostring(reward / risk * 100.0, "0") + "%)" : "n/a")
+    if rrDetail
+        t := t + "\nEntry " + str.tostring(entry, format.mintick) + " · Target " + str.tostring(target, format.mintick) + " · Stop " + str.tostring(stop, format.mintick)
+        t := t + "\nReward " + str.tostring(reward, format.mintick) + " · Risk " + str.tostring(risk, format.mintick)
+    t
+
+f_mark(int d) =>
+    if showBrk
+        label lb = na
+        if d == 1
+            lb := label.new(time, high, "2U", xloc = xloc.bar_time, yloc = yloc.abovebar, style = label.style_label_down, color = brkUpCol, textcolor = brkTxt, size = f_size(brkSize))
+        else
+            lb := label.new(time, low, "2D", xloc = xloc.bar_time, yloc = yloc.belowbar, style = label.style_label_up, color = brkDnCol, textcolor = brkTxt, size = f_size(brkSize))
+        array.push(allLb, lb)
+        if array.size(allLb) > 90
+            label.delete(array.shift(allLb))
+
+// ───────────────────────── Finding the big 3 from the two lines ─────────────────────────
+float tick     = syminfo.mintick
+float tol      = snapTicks * tick + tick * 0.1
+bool  inputsOK = hiP > 0 and loP > 0 and hiP != loP
+float inHi     = math.round_to_mintick(math.max(hiP, loP))
+float inLo     = math.round_to_mintick(math.min(hiP, loP))
+
+// The search begins at the start line. A clean window is a run of candles from there that
+// never trades outside the two lines. The big 3 is the first clean window in which a candle
+// made the High and a candle made the Low. Once both are made it is locked and never restarts.
+// v2.4: the script does not wait for both. The structure starts on the candle that made the
+// first of the two lines, and the 1 is looked for from the next candle on. Until the second
+// line is made, the big 3 uses your line's price for that side.
+var float winMax  = na
+var float winMin  = na
+var float lvHi    = na          // the High and Low of the 3 you marked, for the kept lines
+var float lvLo    = na
+var int   winHiT  = na
+var int   winLoT  = na
+var int   firstLeftT = na       // left edge of the 3 you marked, for the 50% line
+var bool  locked  = false       // both the High candle and the Low candle have printed
+var bool  retired = false       // the 3 you marked has been taken out and a new 3 started
+bool startNow = false           // the structure starts on this candle
+bool lockNow  = false           // the second of the two lines is made on this candle
+bool cancelIt = false           // the first line was made again before the second
+bool forceLock = false          // one line was made and price has run past the two lines
+// v2.7: with the start line off, the search covers the whole chart. Once the 3 is locked and
+// a candle that was already on the chart trades outside your two lines, the script looks for
+// a newer stretch of candles between the lines, and the newest one found is the 3.
+var bool rearm    = false       // start line off: the 3 is locked and price has since left your two lines
+bool outsideNow   = inputsOK and (high > inHi + tol or low < inLo - tol)
+bool lookNow      = inputsOK and (useSt ? time >= startT : true)
+bool reLook       = rearm and barstate.ishistory
+if lookNow and (not locked or reLook)
+    if outsideNow
+        if started and not locked
+            // Keep the boxes. The side that never found its candle uses your line's price,
+            // and the cycle below treats the 3 as taken out on this candle.
+            forceLock := true
+        else
+            winMax := na
+            winMin := na
+            winHiT := na
+            winLoT := na
+    else
+        winMax := na(winMax) ? high : math.max(winMax, high)
+        winMin := na(winMin) ? low : math.min(winMin, low)
+        bool tagH    = math.abs(high - inHi) <= tol
+        bool tagL    = math.abs(low - inLo) <= tol
+        bool hadSide = not na(winHiT) or not na(winLoT)
+        if tagH
+            winHiT := time
+        if tagL
+            winLoT := time
+        if not na(winHiT) and not na(winLoT)
+            lockNow  := true
+            startNow := not hadSide
+            cancelIt := started and not hadSide
+        else if tagH or tagL
+            cancelIt := started
+            startNow := true
+
+if cancelIt
+    f_clearAll()
+    started := false
+    bx3     := na
+    bx1     := na
+    bxU     := na
+    bxL     := na
+    lbU     := na
+    lbL     := na
+
+if startNow
+    started    := true
+    locked     := lockNow
+    retired    := false
+    rearm      := false
+    // A line past the candles snaps back to the real high or low. A line on or inside price stays.
+    // A side whose candle has not printed yet uses your line's price.
+    b3Hi       := na(winHiT) ? inHi : math.min(inHi, winMax)
+    b3Lo       := na(winLoT) ? inLo : math.max(inLo, winMin)
+    lvHi       := b3Hi
+    lvLo       := b3Lo
+    phase      := 0
+    sH         := na
+    sL         := na
+    runHi      := na
+    runLo      := na
+    evDir      := 0
+    lastExt    := bar_index
+    bx1        := na
+    bxU        := na
+    bxL        := na
+    lbU        := na
+    lbL        := na
+    firstLeftT := time
+    bx3        := f_box(time, b3Hi, b3Lo, c3B, c3F, "3")
+    d3H        := f_dline(time, b3Hi)
+    d3L        := f_dline(time, b3Lo)
+else if lockNow
+    // The second line is made: snap it to its candle and move the edges that depend on it
+    locked := true
+    // v3.0: the 1 is looked for only after this candle
+    lastExt := bar_index
+    sH      := na
+    sL      := na
+    b3Hi   := math.min(inHi, winMax)
+    b3Lo   := math.max(inLo, winMin)
+    lvHi   := b3Hi
+    lvLo   := b3Lo
+    box.set_top(bx3, b3Hi)
+    box.set_bottom(bx3, b3Lo)
+    if phase == 1
+        box.set_top(bxU, b3Hi + farTicks * tick)
+        box.set_bottom(bxL, b3Lo - farTicks * tick)
+        if not na(lbU)
+            bool  kStopAt1 = stopMode == "Past the 1"
+            float kLEntry  = oneHi + brkTicks * tick
+            float kLTarget = b3Hi + farTicks * tick
+            float kLStop   = kStopAt1 ? oneLo - stopT1 * tick : b3Lo - stopT3 * tick
+            float kSEntry  = oneLo - brkTicks * tick
+            float kSTarget = b3Lo - farTicks * tick
+            float kSStop   = kStopAt1 ? oneHi + stopT1 * tick : b3Hi + stopT3 * tick
+            label.set_text(lbU, f_rrText("Long", kLEntry, kLTarget, kLStop))
+            label.set_y(lbU, f_rrY(kLTarget, oneHi))
+            label.set_text(lbL, f_rrText("Short", kSEntry, kSTarget, kSStop))
+            label.set_y(lbL, f_rrY(oneLo, kSTarget))
+
+if forceLock
+    locked := true
+
+// Start line off: the 3 is locked and this candle, already on the chart, is outside your two
+// lines. From here a newer stretch of candles between the lines replaces the 3.
+if not useSt and locked and not rearm and outsideNow and barstate.ishistory
+    rearm  := true
+    winMax := na
+    winMin := na
+    winHiT := na
+    winLoT := na
+
+// ───────────────────────── The cycle ─────────────────────────
+if started and not startNow
+    // Until the first 1 is boxed, each line settles on the furthest candle within its reach
+    if not retired and phase == 0
+        if high > b3Hi and high <= inHi + tol
+            b3Hi := high
+            lvHi := b3Hi
+            box.set_top(bx3, b3Hi)
+            lastExt := bar_index
+            sH      := na
+            sL      := na
+        if low < b3Lo and low >= inLo - tol
+            b3Lo := low
+            lvLo := b3Lo
+            box.set_bottom(bx3, b3Lo)
+            lastExt := bar_index
+            sH      := na
+            sL      := na
+    // A side of the big 3 can only be taken out once both of its candles have printed
+    bool upRes = locked and not lockNow and high > b3Hi
+    bool dnRes = locked and not lockNow and low < b3Lo
+
+    // 1. Breaks of the 1
+    if phase == 1
+        bool brkUp = high >= oneHi + brkTicks * tick or upRes
+        bool brkDn = low <= oneLo - brkTicks * tick or dnRes
+        if evDir == 0
+            int d = 0
+            if brkUp and brkDn
+                // One candle broke both sides of the 1. Its close decides which break stands.
+                d := close > oneHi ? 1 : close < oneLo ? -1 : upRes and not dnRes ? 1 : dnRes and not upRes ? -1 : 0
+            else if brkUp
+                d := 1
+            else if brkDn
+                d := -1
+            if d != 0
+                evDir  := d
+                f_mark(d)
+        else
+            bool same = (evDir == 1 and upRes) or (evDir == -1 and dnRes)
+            bool opp  = (evDir == 1 and brkDn) or (evDir == -1 and brkUp)
+            if not same and opp
+                // Turned back: the other side of the 1 broke first. That break now stands.
+                evDir  := -evDir
+                f_mark(evDir)
+
+    // 2. Resolution: a side of the big 3 is taken out
+    if upRes or dnRes
+        bool hadOne = phase == 1
+        if upRes
+            b3Hi := high
+            if useOne and hadOne and not dnRes
+                b3Lo := oneLo
+        if dnRes
+            b3Lo := low
+            if useOne and hadOne and not upRes
+                b3Hi := oneHi
+        if hadOne
+            // Retire the finished structure and start a new big 3 box
+            if not compact
+                box.set_right(bx3, time)
+                box.set_right(bx1, time)
+            box.set_right(bxU, time)
+            box.set_right(bxL, time)
+            line.set_x2(d3H, time)
+            line.set_x2(d3L, time)
+            if not na(lbU)
+                label.set_x(lbU, f_rrX(oneLeftT))
+                label.set_x(lbL, f_rrX(oneLeftT))
+            bx3 := f_box(time, b3Hi, b3Lo, c3B, c3F, "3")
+            d3H := f_dline(time, b3Hi)
+            d3L := f_dline(time, b3Lo)
+            retired := true
+        else
+            box.set_top(bx3, b3Hi)
+            box.set_bottom(bx3, b3Lo)
+        phase   := 0
+        sH      := na
+        sL      := na
+        runHi   := na
+        runLo   := na
+        evDir   := 0
+        lastExt := bar_index
+    else if phase == 0
+        // 3. Look for the 1: the first swing high and first swing low inside the big 3
+        // A swing that gets taken out before the box is complete is dropped.
+        if not na(sH) and high > sH
+            sH := na
+        if not na(sL) and low < sL
+            sL := na
+        bool afterExt = locked and bar_index - 1 > lastExt
+        if afterExt and na(sH) and high[1] > high[2] and high[1] > high and high[1] < b3Hi
+            sH  := high[1]
+            sHT := time[1]
+        if afterExt and na(sL) and low[1] < low[2] and low[1] < low and low[1] > b3Lo
+            sL  := low[1]
+            sLT := time[1]
+        if not na(sH) and not na(sL)
+            oneHi     := sH
+            oneLo     := sL
+            oneHiT    := sHT
+            oneLoT    := sLT
+            runHi     := na
+            runLo     := na
+            phase     := 1
+            int leftT = math.min(sHT, sLT)
+            bx1 := f_box(leftT, oneHi, oneLo, c1B, c1F, "1")
+            int twoT = twoStart == "After the 1" ? time : leftT
+            bxU := f_box(twoT, b3Hi + farTicks * tick, oneHi, cUB, cUF, "2")
+            bxL := f_box(twoT, oneLo, b3Lo - farTicks * tick, cLB, cLF, "2")
+            oneLeftT := twoT
+            if showRR
+                bool  stopAt1 = stopMode == "Past the 1"
+                float lEntry  = oneHi + brkTicks * tick
+                float lTarget = b3Hi + farTicks * tick
+                float lStop   = stopAt1 ? oneLo - stopT1 * tick : b3Lo - stopT3 * tick
+                float sEntry  = oneLo - brkTicks * tick
+                float sTarget = b3Lo - farTicks * tick
+                float sStop   = stopAt1 ? oneHi + stopT1 * tick : b3Hi + stopT3 * tick
+                lbU := f_rrLbl(twoT, lTarget, oneHi, f_rrText("Long", lEntry, lTarget, lStop))
+                lbL := f_rrLbl(twoT, oneLo, sTarget, f_rrText("Short", sEntry, sTarget, sStop))
+    else if widenOn
+        // 4. The 1 expands: a higher high above it and a lower low below it, still inside the big 3
+        if high >= oneHi + brkTicks * tick and (na(runHi) or high > runHi)
+            runHi  := high
+            runHiT := time
+            runHiB := bar_index
+        if low <= oneLo - brkTicks * tick and (na(runLo) or low < runLo)
+            runLo  := low
+            runLoT := time
+            runLoB := bar_index
+        // Both sides are out, and each one has turned (the candle after it did not go further)
+        if not na(runHi) and not na(runLo) and runHiB < bar_index and runLoB < bar_index
+            if showWl
+                f_wline(oneHiT, oneHi, runHiT, runHi, wlHiCol)
+                f_wline(oneLoT, oneLo, runLoT, runLo, wlLoCol)
+            oneHi  := runHi
+            oneHiT := runHiT
+            oneLo  := runLo
+            oneLoT := runLoT
+            runHi  := na
+            runLo  := na
+            evDir  := 0
+            box.set_top(bx1, oneHi)
+            box.set_bottom(bx1, oneLo)
+            box.set_bottom(bxU, oneHi)
+            box.set_top(bxL, oneLo)
+            if compact
+                box.set_right(bx1, time)
+            if twoStart == "After the 1"
+                box.set_left(bxU, time)
+                box.set_left(bxL, time)
+                oneLeftT := time
+            if not na(lbU)
+                bool  wStopAt1 = stopMode == "Past the 1"
+                float wLEntry  = oneHi + brkTicks * tick
+                float wLTarget = b3Hi + farTicks * tick
+                float wLStop   = wStopAt1 ? oneLo - stopT1 * tick : b3Lo - stopT3 * tick
+                float wSEntry  = oneLo - brkTicks * tick
+                float wSTarget = b3Lo - farTicks * tick
+                float wSStop   = wStopAt1 ? oneHi + stopT1 * tick : b3Hi + stopT3 * tick
+                label.set_text(lbU, f_rrText("Long", wLEntry, wLTarget, wLStop))
+                label.set_y(lbU, f_rrY(wLTarget, oneHi))
+                label.set_text(lbL, f_rrText("Short", wSEntry, wSTarget, wSStop))
+                label.set_y(lbL, f_rrY(oneLo, wSTarget))
+
+    // Keep the live boxes running to the current candle
+    // v3.2: when the boxes stop at their last candle, the 3 box ends one candle after the last
+    // candle that set a side of the 3, and dotted lines carry its high and low on from there.
+    if not compact or not locked or bar_index <= lastExt + 1
+        box.set_right(bx3, time)
+    if compact
+        int r3 = box.get_right(bx3)
+        line.set_xy1(d3H, r3, b3Hi)
+        line.set_xy2(d3H, time, b3Hi)
+        line.set_xy1(d3L, r3, b3Lo)
+        line.set_xy2(d3L, time, b3Lo)
+    if phase == 1
+        if not compact
+            box.set_right(bx1, time)
+        box.set_right(bxU, time)
+        box.set_right(bxL, time)
+        if not na(lbU)
+            label.set_x(lbU, f_rrX(oneLeftT))
+            label.set_x(lbL, f_rrX(oneLeftT))
+
+// ───────────────────────── The High and Low lines ─────────────────────────
+var line  hLn = na
+var line  lLn = na
+var label hLb = na
+var label lLb = na
+var line  sLn = na
+if barstate.islast
+    line.delete(hLn)
+    line.delete(lLn)
+    label.delete(hLb)
+    label.delete(lLb)
+    line.delete(sLn)
+    if useSt and showSt and startT > 0
+        // Two different prices at the same time make a vertical line
+        float sY1 = inputsOK ? inLo : low
+        float sY2 = inputsOK ? inHi : low + tick * 10
+        sLn := line.new(startT, sY1, startT, sY2, xloc = xloc.bar_time, extend = extend.both, color = stCol, width = stW, style = f_style(stSty))
+    if showLv and inputsOK
+        float useHi = started ? lvHi : inHi
+        float useLo = started ? lvLo : inLo
+        hLn := line.new(time, useHi, time_close, useHi, xloc = xloc.bar_time, extend = extend.both, color = lvHiCol, width = lvW, style = f_style(lvSty))
+        lLn := line.new(time, useLo, time_close, useLo, xloc = xloc.bar_time, extend = extend.both, color = lvLoCol, width = lvW, style = f_style(lvSty))
+        if showLvLbl
+            hLb := label.new(time_close, useHi, lvHiTxt + (lvPrice ? " " + str.tostring(useHi, format.mintick) : ""), xloc = xloc.bar_time, style = label.style_label_left, color = lvHiCol, textcolor = lvTxtCol, size = f_size(lvSize))
+            lLb := label.new(time_close, useLo, lvLoTxt + (lvPrice ? " " + str.tostring(useLo, format.mintick) : ""), xloc = xloc.bar_time, style = label.style_label_left, color = lvLoCol, textcolor = lvTxtCol, size = f_size(lvSize))
+
+// ───────────────────────── The 50% line of the 3 you marked ─────────────────────────
+var line  mLn = na
+var label mLb = na
+if barstate.islast
+    line.delete(mLn)
+    label.delete(mLb)
+    if showMid and started
+        float  mid    = (lvHi + lvLo) / 2.0
+        int    mLeft  = firstLeftT
+        int    mRight = mLeft < time ? time : time_close
+        string mExt   = midRun == "Across the whole chart" ? extend.both : midRun == "Box and on to the right" ? extend.right : extend.none
+        mLn := line.new(mLeft, mid, mRight, mid, xloc = xloc.bar_time, extend = mExt, color = midCol, width = midW, style = f_style(midSty))
+        if showMidLb
+            bool atLeft = midLbSide == "Left"
+            mLb := label.new(atLeft ? mLeft : time_close, mid, midTxt + (midPrice ? " " + str.tostring(mid, format.mintick) : ""), xloc = xloc.bar_time, style = atLeft ? label.style_label_right : label.style_label_left, color = midCol, textcolor = midTxtCol, size = f_size(midSize))
+
+// ───────────────────────── Note when the big 3 cannot be found ─────────────────────────
+var label noteLb = na
+if barstate.islast
+    label.delete(noteLb)
+    if not started
+        string msg = not inputsOK ? "HB 3-1-2: open the settings and type your Big 3 high and Big 3 low prices." : (useSt ? "HB 3-1-2: no candle found at your High and Low lines after the start line.\nPut the start line on or before the first candle of the 3,\nand each line within " + str.tostring(snapTicks) + " ticks of the candle's high or low." : "HB 3-1-2: no candle found at your High and Low lines.\nPut each line within " + str.tostring(snapTicks) + " ticks of a candle's high or low.")
+        noteLb := label.new(time, high, msg, xloc = xloc.bar_time, yloc = yloc.abovebar, style = label.style_label_down, color = color.new(#ffb74d, 0), textcolor = color.new(#000000, 0), size = size.normal)

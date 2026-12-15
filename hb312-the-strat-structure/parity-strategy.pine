@@ -1,0 +1,170 @@
+//@version=6
+// The 3-1-2 cycle of "Hardwaybets 3-1-2 The Strat Structure", made mechanical for one
+// purpose: to run the same rule through MarketView Terminal's own Pine broker and
+// compare its ledger with the Python design. It is not the published drawing tool.
+//
+// Differences from the published indicator, all deliberate:
+//   * the range is the trailing anchor_bars high-low range, not a typed level;
+//   * a position is taken at the break of the 1, which the published tool refuses to do;
+//   * exits are the 2 box's own target and stop, plus a time exit.
+// The state machine (one candle each side for a swing, a swing taken out before both
+// are found is dropped, first break stands, the 1 expands when both sides are taken
+// out) follows the source file.
+//
+// One bracket per position, issued on the entry bar and never re-issued: an exit order
+// that is re-sent with new levels moves the stop of a position that is already open,
+// which is how a first draft of this file turned a 20-bar holding window into a 40-point
+// loss on a 3-point stop.
+strategy("HB 3-1-2 mechanical (parity run)", shorttitle = "HB312-M",
+     overlay = true, process_orders_on_close = false, initial_capital = 100000,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 100,
+     commission_type = strategy.commission.percent, commission_value = 0.02,
+     max_boxes_count = 0, max_labels_count = 0, max_lines_count = 0)
+
+int    K       = input.int(20, "Anchor bars", minval = 5, maxval = 120)
+float  brkBps  = input.float(0.0, "Break through the 1's edge (bps)", minval = 0, maxval = 100)
+int    maxHold = input.int(20, "Bars before the time exit", minval = 2, maxval = 60)
+string stopM   = input.string("range", "Stop", options = ["range", "one"])
+
+float edge = brkBps / 10000.0
+
+var bool  active = false
+var float b3hi   = na
+var float b3lo   = na
+var int   phase  = 0
+var float sHi    = na
+var float sLo    = na
+var float oneHi  = na
+var float oneLo  = na
+var int   evDir  = 0
+var float runHi  = na
+var float runLo  = na
+var int   runHiB = na
+var int   runLoB = na
+
+// Order bookkeeping: a signal is submitted on one bar and filled on the next open, so
+// the bracket can only be placed once the position actually exists.
+var int   pendDir  = 0
+var float pendTarg = na
+var float pendStop = na
+var int   entryBar  = na
+var int   busyUntil = -1
+var bool  wasIn     = false
+
+// One position at a time, latched on the bar index rather than a boolean: the engine
+// re-evaluates a bar more than once while it processes orders, so a plain latch can be
+// re-set on the second pass. A bar index is idempotent under that re-run.
+bool inNow   = strategy.position_size != 0
+bool flatNow = not inNow and bar_index > busyUntil
+
+if wasIn and not inNow
+    busyUntil := math.max(busyUntil, bar_index)
+    entryBar := na
+wasIn := inNow
+
+// ---- the range, re-anchored whenever a side of it is taken out -------------
+bool upRes = active and high > b3hi
+bool dnRes = active and low < b3lo
+
+if not active and bar_index > K + 2
+    float hi = high[2]
+    float lo = low[2]
+    for k = 3 to K + 1
+        hi := math.max(hi, high[k])
+        lo := math.min(lo, low[k])
+    b3hi := hi
+    b3lo := lo
+    active := true
+    phase := 0
+    evDir := 0
+    sHi := na
+    sLo := na
+    runHi := na
+    runLo := na
+
+// ---- a side of the range breaks: the last break of the 1 if one is boxed ----
+if active and (upRes or dnRes)
+    if phase == 1 and flatNow and pendDir == 0
+        int d = upRes and not dnRes ? 1 : dnRes and not upRes ? -1 : close > oneHi ? 1 : -1
+        float stopP = stopM == "range" ? (d == 1 ? b3lo : b3hi) : (d == 1 ? oneLo : oneHi)
+        float targP = d == 1 ? b3hi : b3lo
+        if (d == 1 and stopP < close and targP > close) or (d == -1 and stopP > close and targP < close)
+            pendDir := d
+            pendTarg := targP
+            pendStop := stopP
+    active := false
+
+// ---- the 1 expands when both sides are taken out, each one turned -----------
+if active and phase == 1 and evDir != 0
+    if high >= oneHi * (1 + edge) and (na(runHi) or high > runHi)
+        runHi := high
+        runHiB := bar_index
+    if low <= oneLo * (1 - edge) and (na(runLo) or low < runLo)
+        runLo := low
+        runLoB := bar_index
+    if not na(runHi) and not na(runLo) and runHiB < bar_index and runLoB < bar_index
+        oneHi := runHi
+        oneLo := runLo
+        runHi := na
+        runLo := na
+        evDir := 0
+
+// ---- a break of the 1 opens the trade -------------------------------------
+if active and phase == 1
+    bool brkUp = high >= oneHi * (1 + edge)
+    bool brkDn = low <= oneLo * (1 - edge)
+    int newDir = 0
+    if evDir == 0
+        newDir := brkUp and brkDn ? (close > oneHi ? 1 : close < oneLo ? -1 : 0) : brkUp ? 1 : brkDn ? -1 : 0
+    else if (evDir == 1 and brkDn and not brkUp) or (evDir == -1 and brkUp and not brkDn)
+        newDir := -evDir
+    if newDir != 0
+        evDir := newDir
+        if flatNow and pendDir == 0
+            float stopP = stopM == "range" ? (newDir == 1 ? b3lo : b3hi) : (newDir == 1 ? oneLo : oneHi)
+            float targP = newDir == 1 ? b3hi : b3lo
+            if (newDir == 1 and stopP < close and targP > close) or (newDir == -1 and stopP > close and targP < close)
+                pendDir := newDir
+                pendTarg := targP
+                pendStop := stopP
+
+// ---- the 1: first swing high and first swing low inside the range -----------
+if active and phase == 0
+    if not na(sHi) and high > sHi
+        sHi := na
+    if not na(sLo) and low < sLo
+        sLo := na
+    if na(sHi) and high[1] > high[2] and high[1] > high and high[1] < b3hi
+        sHi := high[1]
+    if na(sLo) and low[1] < low[2] and low[1] < low and low[1] > b3lo
+        sLo := low[1]
+    if not na(sHi) and not na(sLo)
+        oneHi := sHi
+        oneLo := sLo
+        phase := 1
+        runHi := na
+        runLo := na
+
+// ---- submit the signal ----------------------------------------------------
+if pendDir != 0 and flatNow
+    if pendDir == 1
+        strategy.entry("L", strategy.long)
+    else
+        strategy.entry("S", strategy.short)
+    busyUntil := bar_index + 1
+
+// ---- one bracket, on the bar the position appears --------------------------
+if strategy.position_size != 0 and na(entryBar) and pendDir != 0
+    entryBar := bar_index
+    if strategy.position_size > 0
+        strategy.exit("xL", "L", limit = pendTarg, stop = pendStop)
+    else
+        strategy.exit("xS", "S", limit = pendTarg, stop = pendStop)
+    pendDir := 0
+
+// ---- the time exit ---------------------------------------------------------
+if strategy.position_size != 0 and not na(entryBar) and bar_index - entryBar >= maxHold
+    strategy.close_all("time")
+
+plot(b3hi, "range high", color = color.new(color.gray, 60), style = plot.style_linebr)
+plot(b3lo, "range low", color = color.new(color.gray, 60), style = plot.style_linebr)

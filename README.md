@@ -1,1 +1,44 @@
 # strategy-reviews
+
+Reviews of published TradingView scripts: the source recovered and checked for integrity,
+the claims read against a doctrine corpus, the rule measured on real bars, and the figures
+and record that let a reader recompute the verdict. One folder per script.
+
+| Review | Author / script | Verdict | Folder |
+| --- | --- | --- | --- |
+| Hardwaybets 3-1-2 The Strat Structure | hardwaybets, open source, Pine v6, read 2026-12-15 | inconclusive: mean +0.07R per break, 95% CI −0.10 to +0.28, n = 121; realised 69.4% against the 74.2% its own geometry needs | [hb312-the-strat-structure](hb312-the-strat-structure/) |
+
+## What a review contains
+
+Each folder holds the recovered source with its provenance and hash, the article's claims in
+its own words, a report that reads those claims against the doctrine sources and against
+measured outcomes, the study record with the per-event numbers behind the headline, the
+sensitivity table of every variant tried, the figure drawn from the record, the Pine parity
+run on identical bars, and the code and tests needed to reproduce the measurement.
+
+The verdicts are not ratings. A script can be a good drawing tool and a poor rule at once;
+"inconclusive" means the interval on the deciding statistic covers zero on the sample
+measured, not that the script is worthless. Where a review says a claim fails, the failure is
+arithmetic — the realised hit rate against the break-even rate its own printed ratio requires
+— not an opinion about the author.
+
+## Method in one paragraph
+
+A script is taken at its highest available tier: open source is read, closed source is
+rebuilt from the description and labelled as a reconstruction. Claims are quoted with the
+date they were read. Doctrine comes from a NotebookLM notebook of the primary texts, queried
+with narrow questions and answered with chapter-level citations, never asserted from memory.
+The rule is then stated as a spec — range, signal, entry, stop, target, costs — and run on
+adjusted daily bars from London Strategic Edge, with fills at the next open, a stop-first
+reading when a bar touches both levels, and a block-bootstrap interval as the deciding
+statistic. Every variant tried is published, and the deflated Sharpe ratio is computed over
+that count of trials. A record that fails its checksum or its numeric consistency is not
+published.
+
+## Provenance
+
+Studies are produced with `marketview-research` (private), whose desk schema validates each
+record and stamps a checksum over its provenance; the code that ran a study is copied into
+the review folder so the folder stands alone. TradingView sources are recovered and their
+integrity checked before use; Pine is executed in MarketView Terminal's own engine for the
+parity runs. Doctrine answers are archived as JSON next to the report that cites them.
