@@ -168,7 +168,7 @@ so a later engine change can be separated from a later script change.
 
 | File | What it is |
 | --- | --- |
-| [`alma.pine`](alma.pine) | The indicator, Pine v6, 63 lines |
+| [`alma.pine`](alma.pine) | The indicator, Pine v6, 62 lines |
 | [`parity_talib.json`](parity_talib.json) | Per-bar comparison against TA-Lib's reference output |
 | [`behaviour.json`](behaviour.json) | Step response, kernel weights, AAPL noise ratio |
 | [`range_check.json`](range_check.json) | Window-range test: 2,503 bars, 0 violations |
