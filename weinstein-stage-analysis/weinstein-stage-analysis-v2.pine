@@ -192,7 +192,11 @@ stageCalc(float benchClose) =>
 // The previous completed stage bar is used, with lookahead on, which is the pattern that
 // makes historical and real-time values identical: nothing here can see a bar that had
 // not closed when the value was current.
-float benchHtf = request.security(benchSym, htf, close[1], lookahead = barmerge.lookahead_on)
+// When the RS proxy is off, the benchmark series is not requested at all: a script that
+// demands a symbol it does not use refuses to load on any chart whose data provider lacks
+// that symbol. Requesting the chart symbol itself is free and always resolves.
+string benchSeries = useRS ? benchSym : syminfo.tickerid
+float benchHtf = request.security(benchSeries, htf, close[1], lookahead = barmerge.lookahead_on)
 [stageId, slowMa, fastMa, quality, qualityMax, volOkHtf, nearHighHtf, offLowHtf, rsOkHtf] = request.security(syminfo.tickerid, htf, stageCalc(benchHtf), lookahead = barmerge.lookahead_on)
 
 // =============================================================================
@@ -223,8 +227,10 @@ plot(showMa ? fastMa : na, title = "Fast MA", color = maFastColor, linewidth = m
 plot(stageId, title = "Stage", display = display.data_window + display.status_line)
 plot(showScore ? quality : na, title = "Trend Template score", display = display.data_window)
 plot(showScore ? qualityMax : na, title = "Trend Template score, maximum", display = display.data_window)
-plot(showScore and volOkHtf ? 1 : 0, title = "Volume expansion", display = display.data_window)
-plot(showScore and rsOkHtf ? 1 : 0, title = "RS proxy positive", display = display.data_window)
+// na rather than 0 when the volume test is switched off: a zero would read as "tested,
+// failed" in the Data Window when nothing was tested.
+plot(showScore and useVolume ? (volOkHtf ? 1 : 0) : na, title = "Volume expansion", display = display.data_window)
+plot(showScore and useRS ? (rsOkHtf ? 1 : 0) : na, title = "RS proxy positive", display = display.data_window)
 
 bool stageChanged = stageId != stageId[1] and stageId > 0
 if showLabels and stageChanged and barstate.isconfirmed and not na(stageColor)

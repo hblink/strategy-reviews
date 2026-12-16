@@ -66,9 +66,33 @@ v2 implements the six bar-computable Trend Template checks as a 0–6 score in t
 5. Trend Template score, volume context, optional RS proxy (F5).
 6. Labels and alerts gated on `barstate.isconfirmed`; a score-threshold alert.
 
+## Measured, in the terminal's own engine
+
+The script was run through MarketView Terminal's Pine engine (`server/pine.mjs`), not read and guessed at. Two questions, two answers, both on 2,511 daily bars from Yahoo via the terminal's data path, AAPL and NTRS, 2016-12-16 to 2026-12-16. Numbers in `parity.json`.
+
+**Is `legacy` a faithful reproduction?** Yes, exactly. With `stageModel = "legacy"`, `slowLen = 30` and the band at 5%, v2's stage series is identical to the original's on **2,511 of 2,511 bars, on both symbols**. The reproduction is not approximate, which is what makes the next comparison meaningful: any difference below is the doctrine model, not a transcription error.
+
+**What does the doctrine model change?** Same slow average (40 stage bars), same band, only the stage logic differs:
+
+| | AAPL | NTRS |
+|---|---|---|
+| Bars where the two models disagree | 666 (26.5%) | 859 (34.2%) |
+| … doctrine says 2, original says 3 | 373 | 401 |
+| … doctrine says 3, original says 2 | 0 | 0 |
+| Stage 3 bars, original | 669 | 663 |
+| Stage 3 bars, doctrine | 82 | 58 |
+| Stage transitions, original | 72 | 79 |
+| Stage transitions, doctrine | 26 | 18 |
+
+The asymmetry is the finding. Every disagreement runs one way: the original calls an advance "distribution", never the reverse, because its stage 3 is the complement of its stage 2. On AAPL that is 373 sessions — fifteen months of trading — painted as a topping phase while the 40-week average was still rising. The original also changes state 2.8× more often on AAPL and 4.4× more often on NTRS, which is the whipsaw the residual-state design produces and the doctrine's flat-average test suppresses.
+
+![AAPL, doctrine model, last 180 daily bars](doctrine-aapl.png)
+
+What this does **not** say: nothing here measures returns. Fewer stage-3 labels is not a better signal, and no backtest was run. The claim is narrow and checkable — the original's stage 3 is not the phase its citation describes, and the difference is large enough to see on a chart.
+
 ## What this review does not establish
 
-- **No engine run.** The sandbox has no MarketView Terminal checkout, so v2 is checked for Pine v6 structure (version header, single declaration, bracket balance, no truncation, no NBSP) and by reading — not executed. A parity run on a named ticker is the next step and would be the first time anyone knows the script compiles.
+- **No strategy backtest.** The indicator was compiled and run (see above), which settles whether it loads and what it labels. It does not settle whether trading stage 2 beats holding, and no such test was run.
 - **No measured edge.** No backtest was run. Nothing here says stage 2 outperforms stage 4, and the notebook's own measurement sources (Bailey & López de Prado on deflated Sharpe and PBO) are the reason not to assert it from a chart.
 - **The RS proxy is not the IBD rating.** It is a benchmark ratio above its own 52-bar average, closer to Mansfield than to Minervini's criterion 8.
 - **Weinstein is not in the notebook.** The script cites a book the corpus does not hold. Minervini is the notebook's authority and he is a faithful secondary source for these stages, but a review that claims to check Weinstein's own text against this code would be lying about its sources.
@@ -92,3 +116,5 @@ Each JSON carries the answer, the question as asked, and the notebook's own `cit
 - `claims.md` — the article's claims quoted with verdicts, one line of evidence each.
 - `provenance.json` — retrieval record and both hashes.
 - `doctrine/` — six answers as returned, plus readable `.md` renderings.
+- `parity.json` — engine output for both symbols: parity check, stage counts, transitions, disagreement.
+- `doctrine-aapl.png` — the v2 doctrine model rendered by the terminal's own chart engine.

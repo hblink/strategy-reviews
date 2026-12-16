@@ -1,0 +1,92 @@
+{
+  "generated": "2026-12-16T09:38:12.510Z",
+  "engine": "marketview-terminal server/pine.mjs",
+  "symbols": {
+    "AAPL": {
+      "bars": 2511,
+      "parity_legacy30_vs_original": {
+        "identical": 2511,
+        "share": 1
+      },
+      "original": {
+        "counts": {
+          "0": 144,
+          "1": 254,
+          "2": 1214,
+          "3": 669,
+          "4": 230
+        },
+        "transitions": 72
+      },
+      "doctrine": {
+        "counts": {
+          "0": 203,
+          "1": 103,
+          "2": 1755,
+          "3": 82,
+          "4": 368
+        },
+        "transitions": 26
+      },
+      "legacy40": {
+        "counts": {
+          "0": 188,
+          "1": 288,
+          "2": 1393,
+          "3": 417,
+          "4": 225
+        },
+        "transitions": 65
+      },
+      "doctrine_vs_legacy40": {
+        "disagree": 666,
+        "share": 0.2652,
+        "doctrine2_legacy3": 373,
+        "doctrine3_legacy2": 0
+      }
+    },
+    "NTRS": {
+      "bars": 2511,
+      "parity_legacy30_vs_original": {
+        "identical": 2511,
+        "share": 1
+      },
+      "original": {
+        "counts": {
+          "0": 139,
+          "1": 506,
+          "2": 796,
+          "3": 663,
+          "4": 407
+        },
+        "transitions": 79
+      },
+      "doctrine": {
+        "counts": {
+          "0": 183,
+          "1": 79,
+          "2": 1334,
+          "3": 58,
+          "4": 857
+        },
+        "transitions": 18
+      },
+      "legacy40": {
+        "counts": {
+          "0": 213,
+          "1": 386,
+          "2": 923,
+          "3": 457,
+          "4": 532
+        },
+        "transitions": 72
+      },
+      "doctrine_vs_legacy40": {
+        "disagree": 859,
+        "share": 0.3421,
+        "doctrine2_legacy3": 401,
+        "doctrine3_legacy2": 0
+      }
+    }
+  }
+}

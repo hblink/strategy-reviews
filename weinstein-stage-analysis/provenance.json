@@ -1,11 +1,13 @@
 {
   "url": "https://www.tradingview.com/script/FliTL63W-Weinstein-Stage-Analysis/",
-  "title": "Weinstein Stage Analysis — Indicator by iLanat8 — TradingView",
+  "title": "Weinstein Stage Analysis \u2014 Indicator by iLanat8 \u2014 TradingView",
   "author": "iLanat8",
   "licence": "Mozilla Public License 2.0",
-  "badges": ["open-source"],
+  "badges": [
+    "open-source"
+  ],
   "access": "open",
-  "tier": "A — open source, body recovered",
+  "tier": "A \u2014 open source, body recovered",
   "retrieved": "2026-12-16T08:57:04.160664+00:00",
   "source": {
     "lines": 110,
@@ -17,18 +19,22 @@
     "sha256": "69b7a7a0ac649578652b009833a81c41435b38e80fa2054bbcfc96931a77a00f",
     "integrity_warnings": [],
     "redistributed": false,
-    "local_capture": ["source.pine", "source_raw.txt", "page.png"],
+    "local_capture": [
+      "source.pine",
+      "source_raw.txt",
+      "page.png"
+    ],
     "note": "Captured with the browser grabber, checked for truncation, NBSP and bracket balance. The body is not stored in this repository; it is cited by line number and hash only."
   },
   "derivative": {
     "path": "weinstein-stage-analysis-v2.pine",
-    "lines": 247,
-    "bytes": 15625,
+    "lines": 252,
+    "bytes": 16122,
     "version": "6",
-    "sha256": "789c69045f81afa15a9a3a6d03273226953c19585354f509aeb559c997c2a6e6",
+    "sha256": "d2673068eafbbf9e5853df2325a19f46a5a6816937b41072527bef2c3659705f",
     "integrity_check": "PASS (version, single declaration, bracket balance, no truncation, no NBSP)",
-    "executed": false,
-    "execution_note": "No MarketView Terminal checkout in the reviewing sandbox, so this file is structure-checked and read, not run. A parity run on a named ticker is the next step."
+    "executed": true,
+    "execution_note": "Run through marketview-terminal server/pine.mjs on 2,511 daily bars for AAPL and NTRS. Compiles, and legacy mode reproduces the original exactly (2,511/2,511 bars)."
   },
   "doctrine": {
     "notebook_id": "a37e3fda-4f93-41f3-a357-b8c2fb794299",
@@ -38,12 +44,12 @@
     "questions": 6,
     "answers_dir": "doctrine/",
     "weinstein_present": false,
-    "nearest_authority": "Minervini, Trade Like a Stock Market Wizard, ch. 5 (pp. 65-79) — adopts Weinstein's four stages and gives stage 2 a mechanical qualifier"
+    "nearest_authority": "Minervini, Trade Like a Stock Market Wizard, ch. 5 (pp. 65-79) \u2014 adopts Weinstein's four stages and gives stage 2 a mechanical qualifier"
   },
   "review": {
     "findings": 7,
     "claims_quoted": 19,
-    "measured": false,
-    "measured_note": "No backtest and no engine run. Nothing here claims an edge for any stage."
+    "measured": true,
+    "measured_note": "Stage labels compared, not returns: 26.5% (AAPL) and 34.2% (NTRS) of bars differ between the two stage models, every disagreement in one direction."
   }
 }
