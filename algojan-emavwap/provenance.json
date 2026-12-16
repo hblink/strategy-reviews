@@ -1,0 +1,40 @@
+{
+  "subject": "EMA 11 + VWAP (algojan rule)",
+  "kind": "reimplementation of a described rule, measured",
+  "written": "2026-12-16",
+  "source_post": {
+    "author": "@algojan",
+    "url": "https://x.com/algojan/status/2133185374495092767",
+    "id": "2133185374495092767",
+    "posted": "2026-12-16T13:00:00Z",
+    "language": "en",
+    "retrieved_with": "getxapi skill (thread, replies, user-tweets)",
+    "thread": {"length": 2, "complete": true, "second_tweet": "https://roboquant.dev/free-strategy-access/algo-jan"},
+    "tradingview_link": "none present in the thread, the 5 replies, or 22 recent posts"
+  },
+  "reference_script": {
+    "title": "EMA 9 + VWAP Strategy with ATR Trailing Stop - WIN THE TRADE",
+    "url": "https://www.tradingview.com/script/EHADtuFr-EMA-9-VWAP-Strategy-with-ATR-Trailing-Stop-WIN-THE-TRADE/",
+    "sha256": "25dead823b2682dc71068d748218841c1d86156d6cc09a0cdcf4ec36d03518e4",
+    "lines": 53,
+    "pine_version": "5",
+    "redistributed": false,
+    "note": "not the same strategy: it enters on an EMA/VWAP crossover and exits on an ATR trail; only the trail was carried over, as an off-by-default input"
+  },
+  "engine": {
+    "name": "MarketView Terminal Pine engine (server/pine.mjs)",
+    "repo": "hblink/marketview-terminal",
+    "revision": "434ae82b4f7a558eba5b9d95caa2e41e17fe887f",
+    "harnesses": ["algojan_backtest.mjs", "algojan_finalise.mjs"]
+  },
+  "data": {
+    "es": "ES=F 5-minute, Yahoo chart API, 13,409 bars, 2026-10-07..2026-12-16",
+    "spy": "SPY 5-minute, Yahoo chart API, 4,557 bars, 2026-09-23..2026-12-16",
+    "limit": "Yahoo caps 5-minute history at 60 days; the London Strategic Edge plan here has no intraday, so the 2023-2026 window is not reproducible"
+  },
+  "costs": {
+    "es": "MES economics: 5 USD per point, 5 USD round trip (1 tick slippage + commission per side)",
+    "spy": "1 share, 0.02 USD round trip",
+    "why_outside_engine": "this engine's slippage parameter is a price unit per side, not a tick; slippage=1 charged a full index point each way"
+  }
+}

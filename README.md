@@ -9,6 +9,7 @@ and record that let a reader recompute the verdict. One folder per script.
 | Hardwaybets 3-1-2 The Strat Structure | hardwaybets, open source, Pine v6, read 2026-12-15 | inconclusive: mean +0.07R per break, 95% CI −0.10 to +0.28, n = 121; realised 69.4% against the 74.2% its own geometry needs | [hb312-the-strat-structure](hb312-the-strat-structure/) |
 | Weinstein Stage Analysis | iLanat8, open source, Pine v6, read 2026-12-16 | not measured — code review and rewrite: the original maps the higher timeframe with lookahead and calls every pullback inside an advance Stage 3; v2 removes the repaint, implements stages 1 and 3 as a flat average with price near it, and adds a Trend Template score | [weinstein-stage-analysis](weinstein-stage-analysis/) |
 | Arnaud Legoux Moving Average | Legoux & Kouzis-Loukas, 2009; our own Pine v6 implementation, written 2026-12-16 | parity: worst 5.27e-9 against TA-Lib's reference output on 244 bars, 0 warm-up violations; lag 2 bars against the SMA's 4 on a step; noise 1.43x the SMA's, not the 2x its description claims; a smoother, no strategy claim | [alma](alma/) |
+| EMA 11 + VWAP (algojan) | @algojan, described rule, reimplemented Pine v6, read 2026-12-16 | negative on ES: 213 trades, 27.2% win rate, PF 1.095, gross +$245 against $1,065 of costs, net -$820; SPY +$15 over 173 trades; 0 of 24 settings profitable on ES; the stated 56.6% win rate and 396 trades do not reproduce | [algojan-emavwap](algojan-emavwap/) |
 
 ## What a review contains
 

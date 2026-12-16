@@ -1,0 +1,19 @@
+{
+  "url": "https://www.tradingview.com/script/EHADtuFr-EMA-9-VWAP-Strategy-with-ATR-Trailing-Stop-WIN-THE-TRADE/",
+  "title": "EMA 9 + VWAP Strategy with ATR Trailing Stop - WIN THE TRADE by winthetrade_ \u2014 TradingView",
+  "badges": [
+    "open-source"
+  ],
+  "access": "open",
+  "retrieved": "2026-12-16T15:18:48.015602+00:00",
+  "source_raw": "/home/ubuntu/reviews/algojan-emavwap/tvref/source_raw.txt",
+  "source_pine": "/home/ubuntu/reviews/algojan-emavwap/tvref/source.pine",
+  "lines": 53,
+  "non_empty_lines": 41,
+  "bytes": 2698,
+  "parens_open": 26,
+  "parens_close": 26,
+  "version": "5",
+  "sha256": "25dead823b2682dc71068d748218841c1d86156d6cc09a0cdcf4ec36d03518e4",
+  "warnings": []
+}

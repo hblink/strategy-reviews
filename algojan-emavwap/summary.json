@@ -1,0 +1,63 @@
+{
+  "generated": "2026-12-16T15:32:11.004Z",
+  "runs": {
+    "ES=F": {
+      "bars": 13409,
+      "first": 1791345900,
+      "last": 1797433796,
+      "settings": {
+        "anchor": "Day",
+        "entryMode": "Cross",
+        "oneWinner": true,
+        "useAtrStop": false
+      },
+      "grossPoints": 49,
+      "netUsd": -820,
+      "costPerTrade": 5,
+      "multiplier": 5,
+      "trades": 213,
+      "wins": 58,
+      "losses": 152,
+      "winRatePct": 27.2,
+      "profitFactor": 1.095,
+      "maxDrawdownUsd": 690,
+      "buyHoldPnlUsd": -14126.92,
+      "tradesPerWeek": 21.2,
+      "reference": {
+        "trades": 371,
+        "winRatePct": 96.5,
+        "profitFactor": 8.15,
+        "note": "declares default_qty_type=percent_of_equity, 100% - its P&L is not comparable, only count and hit rate are"
+      }
+    },
+    "SPY": {
+      "bars": 4557,
+      "first": 1790170200,
+      "last": 1797434399,
+      "settings": {
+        "anchor": "Day",
+        "entryMode": "Cross",
+        "oneWinner": true,
+        "useAtrStop": false
+      },
+      "grossPoints": 18.05,
+      "netUsd": 14.59,
+      "costPerTrade": 0.02,
+      "multiplier": 1,
+      "trades": 173,
+      "wins": 49,
+      "losses": 123,
+      "winRatePct": 28.3,
+      "profitFactor": 1.183,
+      "maxDrawdownUsd": 42.63,
+      "buyHoldPnlUsd": -2537.25,
+      "tradesPerWeek": 14.4,
+      "reference": {
+        "trades": 138,
+        "winRatePct": 95.7,
+        "profitFactor": 23.994,
+        "note": "declares default_qty_type=percent_of_equity, 100% - its P&L is not comparable, only count and hit rate are"
+      }
+    }
+  }
+}

@@ -1,0 +1,125 @@
+//@version=6
+// EMA 11 + VWAP, as described by @algojan in the post of 2026-12-16
+// (https://x.com/algojan/status/2133185374495092767). The rules, in his words:
+//
+//   "When the EMA 11 is above the VWAP and a candle closes above the EMA, it buys.
+//    Below the VWAP with a close below, it sells. A close back through the EMA gets
+//    you out, and after one winner it's done for the day."
+//
+// The post does not say which VWAP — daily, weekly or session — nor which session.
+// Two commenters asked within 90 minutes and got no answer, so the anchor is an
+// input rather than a guess, and the backtest reports every setting it tried.
+//
+// The ATR trailing stop is not his rule. It comes from the TradingView script the
+// brief pointed at (EHADtuFr, "EMA 9 + VWAP Strategy with ATR Trailing Stop"), which
+// enters on an EMA/VWAP cross rather than a close through the EMA. It is off by
+// default so the measured result is his rule, not a hybrid.
+//
+// Position state is read from `strategy.position_size`, not from a script variable:
+// an earlier version tracked its own `pos` flag, the flag and the broker disagreed
+// after the first exit, and the strategy then took 3 trades in 13,409 bars instead
+// of hundreds. The broker is the only account of what is open.
+strategy("EMA 11 + VWAP (algojan rules)", "EMA11+VWAP", overlay = true,
+     initial_capital = 25000,
+     default_qty_type = strategy.fixed, default_qty_value = 1,
+     // Costs are applied in the report, not here: this engine's `slippage` is a
+     // price unit per side, not a tick, so `slippage = 1` on an index future
+     // charged a full point each way and turned every trade into a loss. The
+     // ledger below is gross price movement in points; the review converts it to
+     // MES dollars and subtracts an explicit per-trade cost.
+     commission_type = strategy.commission.cash_per_order, commission_value = 0,
+     slippage = 0, process_orders_on_close = true,
+     calc_on_every_tick = false, max_bars_back = 500)
+
+// ------------------------------------------------------------------ inputs
+emaLen     = input.int(11, "EMA length", minval = 1, maxval = 200)
+anchor     = input.string("Day", "VWAP anchor", options = ["Day", "Week", "Month"],
+     tooltip = "Where the VWAP resets. The post never says which; 'Day' is the common reading on an intraday chart.")
+entryMode  = input.string("Cross", "Entry trigger", options = ["Cross", "State"],
+     tooltip = "Cross: the bar that closes through the EMA (his wording). State: any close beyond it while the filter holds, which trades far more often.")
+oneWinner  = input.bool(true, "Stop after one winner per day",
+     tooltip = "His 'after one winner it's done for the day'. The win is the broker's own closed-trade profit, after commission and slippage.")
+useAtrStop = input.bool(false, "ATR trailing stop (from the reference script, not his rule)", group = "Reference extras")
+atrLen     = input.int(14, "ATR length", minval = 1, group = "Reference extras")
+atrMult    = input.float(2.0, "ATR multiplier", minval = 0.1, step = 0.1, group = "Reference extras")
+sessStart  = input.int(0, "Session start hour (exchange time, 0 = no filter)", minval = 0, maxval = 23, group = "Session")
+sessEnd    = input.int(24, "Session end hour (exclusive, 24 = no filter)", minval = 0, maxval = 24, group = "Session")
+
+// ------------------------------------------------------------------ anchored VWAP
+// Reset flags come from calendar fields rather than `timeframe.change`, so the
+// script behaves the same here as on TradingView.
+newDay   = ta.change(dayofmonth) != 0 or ta.change(month) != 0 or bar_index == 0
+newWeek  = ta.change(weekofyear) != 0 or bar_index == 0
+newMonth = ta.change(month) != 0 or bar_index == 0
+reset = anchor == "Day" ? newDay : anchor == "Week" ? newWeek : newMonth
+
+var float cumPV  = 0.0
+var float cumVol = 0.0
+if reset
+    cumPV  := 0.0
+    cumVol := 0.0
+cumPV  += hlc3 * volume
+cumVol += volume
+vwap = cumVol > 0 ? cumPV / cumVol : na
+
+ema = ta.ema(close, emaLen)
+atr = ta.atr(atrLen)
+inSession = sessStart == 0 and sessEnd == 24 ? true : hour >= sessStart and hour < sessEnd
+
+// ------------------------------------------------------------------ the one-winner latch
+// A "winner" is a closed trade with positive profit as the broker books it. The
+// latch clears on the first bar of a new day.
+var int  lastClosed = 0
+var bool wonToday   = false
+
+// The reset keys off `ta.change(dayofmonth)`, which this engine evaluates
+// correctly. An earlier version keyed off `year * 10000 + month * 100 + dayofmonth`
+// and `year` came back na, so the key was always na, the latch never cleared, and
+// the strategy stopped trading after its first winning day.
+if ta.change(dayofmonth) != 0 or ta.change(month) != 0 or bar_index == 0
+    wonToday := false
+
+if strategy.closedtrades > lastClosed
+    if strategy.closedtrades.profit(strategy.closedtrades - 1) > 0
+        wonToday := true
+    lastClosed := strategy.closedtrades
+
+// ------------------------------------------------------------------ trailing stop state
+var float trail = na
+if strategy.position_size == 0
+    trail := na
+
+// ------------------------------------------------------------------ exits first
+// "A close back through the EMA gets you out": a long leaves on a close below the
+// EMA, a short on a close above it. The ATR trail, when enabled, can only tighten.
+if strategy.position_size > 0
+    if useAtrStop
+        trail := math.max(nz(trail, close - atr * atrMult), close - atr * atrMult)
+    if close < ema or (useAtrStop and close < trail)
+        strategy.close("Long", comment = close < ema ? "EMA exit" : "ATR trail")
+
+if strategy.position_size < 0
+    if useAtrStop
+        trail := math.min(nz(trail, close + atr * atrMult), close + atr * atrMult)
+    if close > ema or (useAtrStop and close > trail)
+        strategy.close("Short", comment = close > ema ? "EMA exit" : "ATR trail")
+
+// ------------------------------------------------------------------ entries
+bool flat        = strategy.position_size == 0
+bool filterLong  = not na(vwap) and ema > vwap
+bool filterShort = not na(vwap) and ema < vwap
+bool trigLong    = entryMode == "Cross" ? ta.crossover(close, ema)  : close > ema
+bool trigShort   = entryMode == "Cross" ? ta.crossunder(close, ema) : close < ema
+bool allowed     = inSession and flat and not (oneWinner and wonToday)
+
+if allowed and trigLong and filterLong
+    strategy.entry("Long", strategy.long)
+
+if allowed and trigShort and filterShort
+    strategy.entry("Short", strategy.short)
+
+// ------------------------------------------------------------------ drawing
+plot(ema, "EMA", color = color.new(color.orange, 0), linewidth = 2)
+plot(vwap, "VWAP", color = color.new(color.blue, 0), linewidth = 2)
+plot(useAtrStop ? trail : na, "ATR trail", color = color.new(color.gray, 0), style = plot.style_linebr)
+plot(wonToday ? 1 : 0, "Winner taken today", display = display.data_window)
