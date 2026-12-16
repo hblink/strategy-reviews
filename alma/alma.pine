@@ -1,0 +1,62 @@
+//@version=6
+// Arnaud Legoux Moving Average (ALMA) — implementation of the authors' operational form.
+//
+// Definition (Legoux & Kouzis-Loukas, 2009; formula as implemented in TA-Lib's ALMA):
+//   N = window, m = floor(offset * (N - 1)), s = N / sigma
+//   g[j] = exp(-(j - m)^2 / (2 * s^2)),  j = 0 .. N-1, j = 0 is the OLDEST bar of the window
+//   ALMA = sum_j (g[j] / sum_k g[k]) * x[t - N + 1 + j]
+// The weights are normalised, so the line stays inside the range of its window, and the
+// first value is available only at bar N-1.
+//
+// Two things this script refuses to hide:
+//   * sigma divides the window, so a LARGER sigma narrows the bell and smooths less.
+//   * the peak is floored to a whole bar in the authors' code; unfloored is a common port
+//     variant, so it is an input rather than a silent choice.
+indicator("Arnaud Legoux Moving Average (ALMA)", "ALMA", overlay = true, max_bars_back = 500)
+
+// ---------------------------------------------------------------- inputs
+src       = input.source(close, "Source")
+len       = input.int(9, "Window", minval = 1, maxval = 1000,
+     tooltip = "Bars in the weighted window. Default 9, the authors' default. Below about 5 the floored peak lands on an older bar.")
+offset    = input.float(0.85, "Offset", minval = 0.0, maxval = 1.0, step = 0.05,
+     tooltip = "Where the Gaussian peak sits: 0 = oldest bar of the window, 1 = newest. Higher cuts lag and passes more noise.")
+sigma     = input.float(6.0, "Sigma", minval = 0.01, step = 0.5,
+     tooltip = "Divides the window to set the bell's width: s = window / sigma. A LARGER sigma NARROWS the bell and smooths less — the opposite of what the name suggests.")
+floorPeak = input.bool(true, "Floor peak to a whole bar",
+     tooltip = "On: m = floor(offset*(N-1)), as in the authors' code. Off: m = offset*(N-1), a common port variant. Difference is sub-bar.")
+showSMA   = input.bool(false, "Overlay SMA of the same window", group = "Comparison",
+     tooltip = "For looking at lag against the plain average, not for trading.")
+colourBySlope = input.bool(true, "Colour by slope", group = "Style")
+
+// ---------------------------------------------------------------- kernel
+// One function, one window, no recursion: the weight of bar j is fixed by (N, offset, sigma)
+// alone, which is why the line is start-independent — a truncated history gives the same
+// value on bar t as a full one.
+alma(float s, int n, float off, float sig, bool flr) =>
+    float m  = flr ? math.floor(off * (n - 1)) : off * (n - 1)
+    float sd = n / sig
+    float num = 0.0
+    float den = 0.0
+    for i = 0 to n - 1
+        float w = math.exp(-math.pow(i - m, 2) / (2 * sd * sd))
+        num += w * s[n - 1 - i]
+        den += w
+    den == 0.0 ? na : num / den
+
+almaLine = alma(src, len, offset, sigma, floorPeak)
+
+// ---------------------------------------------------------------- plot
+rising  = almaLine > nz(almaLine[1], almaLine)
+lineCol = not colourBySlope ? color.new(color.teal, 0) : rising ? color.new(color.teal, 0) : color.new(color.maroon, 0)
+plot(almaLine, "ALMA", color = lineCol, linewidth = 2)
+plot(showSMA ? ta.sma(src, len) : na, "SMA", color = color.new(color.gray, 40), linewidth = 1)
+
+// ---------------------------------------------------------------- diagnostics
+slope = almaLine - almaLine[1]
+plot(slope, "ALMA slope", display = display.data_window)
+plot(len, "Window", display = display.data_window) // constant, documents N in the data window
+
+// ---------------------------------------------------------------- alerts
+alertcondition(ta.crossover(close, almaLine), "Close crossed above ALMA", "Close crossed above ALMA")
+alertcondition(ta.crossunder(close, almaLine), "Close crossed below ALMA", "Close crossed below ALMA")
+alertcondition(rising != rising[1], "ALMA slope flipped", "ALMA slope flipped")

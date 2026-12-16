@@ -1,0 +1,35 @@
+{
+  "step_test": {
+    "description": "close steps 100 -> 200 at bar 60; bars until the line reaches 150",
+    "ALMA": {
+      "bars_after_step": 2,
+      "value": 161.5805094078
+    },
+    "SMA": {
+      "bars_after_step": 4,
+      "value": 155.5555555556
+    }
+  },
+  "kernel": {
+    "peak_bar_index_from_oldest": 6,
+    "bars_back_from_now": 2,
+    "weights": [
+      0.000093,
+      0.001076,
+      0.007953,
+      0.037679,
+      0.114459,
+      0.222935,
+      0.278412,
+      0.222935,
+      0.114459
+    ]
+  },
+  "noise_aapl": {
+    "window": 9,
+    "alma_std": 1.2691,
+    "sma_std": 0.8856,
+    "ratio": 1.433,
+    "bars_compared": 2502
+  }
+}

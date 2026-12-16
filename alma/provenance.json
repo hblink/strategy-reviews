@@ -1,0 +1,44 @@
+{
+  "subject": "Arnaud Legoux Moving Average (ALMA)",
+  "kind": "original implementation, not a review of a third-party script",
+  "written": "2026-12-16",
+  "primary_source": {
+    "title": "Arnaud Legoux Moving Average (ALMA)",
+    "publisher": "TA-Lib",
+    "url": "https://ta-lib.org/functions/alma.html",
+    "read": "2026-12-16",
+    "reference_data": "https://ta-lib.org/functions/alma.csv",
+    "reference_data_sha256": "17e070a269ff9890c59e7f5f3f0f8d4ec8a75f5394e88c8791106261cd0174d5"
+  },
+  "original_paper": {
+    "authors": ["Arnaud Legoux", "Dimitris Kouzis-Loukas"],
+    "title": "ALMA; In search for the perfect Moving Average",
+    "date": "2009-11",
+    "note": "cited via TA-Lib; TA-Lib states the paper's summary formula uses a different parameterisation from the authors' code, and implements the code's form"
+  },
+  "doctrine_notebook": {
+    "id": "a37e3fda-4f93-41f3-a357-b8c2fb794299",
+    "name": "Secrets of the Trading Pros",
+    "sources": 20,
+    "finding": "no source discusses ALMA, Gaussian-weighted averages, or Legoux and Kouzis-Loukas; recorded rather than papered over",
+    "answers": ["doctrine/q1_alma_coverage.json", "doctrine/q2_ma_parameter_budget.json"]
+  },
+  "artifacts": {
+    "alma.pine": "3d5dd27125b8022c73b5e2c2d1f940f3aaf102b1e6d5fe7d015c7a44e042c838",
+    "parity_talib.json": "cf7cf2d461ac6ac7df117b6f7c84febf902db9182fe6f4e265c55cf75df747fc",
+    "behaviour.json": "9b7668d92f966e55b90b1f58c62ab88fb40d0ef2dcbd89e7162371f7830927b4",
+    "range_check.json": "b7713c219162e1fc736368c30c7be8ab9622acc76465e5224926b2f3eee84b3a"
+  },
+  "engine": {
+    "name": "MarketView Terminal Pine engine (server/pine.mjs)",
+    "repo": "hblink/marketview-terminal",
+    "revision": "434ae82b4f7a558eba5b9d95caa2e41e17fe887f",
+    "harnesses": ["parity_alma.mjs", "alma_behaviour.mjs"]
+  },
+  "data": {
+    "parity_bars": "IBM daily 1999, 252 bars, as published with the TA-Lib reference CSV",
+    "noise_bars": "AAPL daily 2016-12-16..2026-12-16, 2,511 bars, Yahoo chart API",
+    "step_bars": "synthetic, 120 bars, 100 then 200 at bar 60"
+  },
+  "licence": "this folder's Pine script is original work, published under the repo licence"
+}

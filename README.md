@@ -8,6 +8,7 @@ and record that let a reader recompute the verdict. One folder per script.
 | --- | --- | --- | --- |
 | Hardwaybets 3-1-2 The Strat Structure | hardwaybets, open source, Pine v6, read 2026-12-15 | inconclusive: mean +0.07R per break, 95% CI −0.10 to +0.28, n = 121; realised 69.4% against the 74.2% its own geometry needs | [hb312-the-strat-structure](hb312-the-strat-structure/) |
 | Weinstein Stage Analysis | iLanat8, open source, Pine v6, read 2026-12-16 | not measured — code review and rewrite: the original maps the higher timeframe with lookahead and calls every pullback inside an advance Stage 3; v2 removes the repaint, implements stages 1 and 3 as a flat average with price near it, and adds a Trend Template score | [weinstein-stage-analysis](weinstein-stage-analysis/) |
+| Arnaud Legoux Moving Average | Legoux & Kouzis-Loukas, 2009; our own Pine v6 implementation, written 2026-12-16 | parity: worst 5.27e-9 against TA-Lib's reference output on 244 bars, 0 warm-up violations; lag 2 bars against the SMA's 4 on a step; noise 1.43x the SMA's, not the 2x its description claims; a smoother, no strategy claim | [alma](alma/) |
 
 ## What a review contains
 
@@ -21,6 +22,11 @@ needed to reproduce the measurement.
 The Weinstein review is the first that does not redistribute the recovered source: the body
 is cited by line number and hash, and only the derivative script is stored, under the
 licence it inherits.
+
+The ALMA folder is the first with no third-party script to review at all: the indicator is
+written from the published formula, and the check is against TA-Lib's reference output for the
+same function - the input bars and the expected line published beside each other - rather than
+against a claim in a description.
 
 The verdicts are not ratings. A script can be a good drawing tool and a poor rule at once;
 "inconclusive" means the interval on the deciding statistic covers zero on the sample
