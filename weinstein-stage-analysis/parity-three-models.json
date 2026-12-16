@@ -1,0 +1,119 @@
+{
+  "generated": "2026-12-16T09:47:44.375Z",
+  "engine": "marketview-terminal server/pine.mjs",
+  "bars": "Yahoo daily via terminal path",
+  "symbols": {
+    "AAPL": {
+      "bars": 2511,
+      "parity_legacy30_vs_original": {
+        "identical": 2511,
+        "share": 1
+      },
+      "original": {
+        "counts": {
+          "0": 144,
+          "1": 254,
+          "2": 1214,
+          "3": 669,
+          "4": 230
+        },
+        "transitions": 72
+      },
+      "doctrine40": {
+        "counts": {
+          "0": 203,
+          "1": 103,
+          "2": 1755,
+          "3": 82,
+          "4": 368
+        },
+        "transitions": 26
+      },
+      "weinstein30": {
+        "counts": {
+          "0": 135,
+          "1": 1489,
+          "2": 191,
+          "3": 10,
+          "4": 686
+        },
+        "transitions": 15
+      },
+      "disagreements": {
+        "weinstein_vs_original": {
+          "bars": 1978,
+          "share": 0.7877
+        },
+        "weinstein_vs_doctrine": {
+          "bars": 1813,
+          "share": 0.722
+        },
+        "doctrine_vs_original": {
+          "bars": 1020,
+          "share": 0.4062
+        }
+      },
+      "stage2_share": {
+        "original": 0.4834727200318598,
+        "doctrine40": 0.6989247311827957,
+        "weinstein30": 0.0760653126244524
+      }
+    },
+    "NTRS": {
+      "bars": 2511,
+      "parity_legacy30_vs_original": {
+        "identical": 2511,
+        "share": 1
+      },
+      "original": {
+        "counts": {
+          "0": 139,
+          "1": 506,
+          "2": 796,
+          "3": 663,
+          "4": 407
+        },
+        "transitions": 79
+      },
+      "doctrine40": {
+        "counts": {
+          "0": 183,
+          "1": 79,
+          "2": 1334,
+          "3": 58,
+          "4": 857
+        },
+        "transitions": 18
+      },
+      "weinstein30": {
+        "counts": {
+          "0": 144,
+          "1": 1258,
+          "2": 367,
+          "3": 6,
+          "4": 736
+        },
+        "transitions": 13
+      },
+      "disagreements": {
+        "weinstein_vs_original": {
+          "bars": 1526,
+          "share": 0.6077
+        },
+        "weinstein_vs_doctrine": {
+          "bars": 1195,
+          "share": 0.4759
+        },
+        "doctrine_vs_original": {
+          "bars": 1213,
+          "share": 0.4831
+        }
+      },
+      "stage2_share": {
+        "original": 0.31700517722023097,
+        "doctrine40": 0.5312624452409399,
+        "weinstein30": 0.1461569095977698
+      }
+    }
+  }
+}

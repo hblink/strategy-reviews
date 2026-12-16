@@ -28,28 +28,29 @@
   },
   "derivative": {
     "path": "weinstein-stage-analysis-v2.pine",
-    "lines": 252,
-    "bytes": 16122,
+    "lines": 283,
+    "bytes": 18376,
     "version": "6",
-    "sha256": "d2673068eafbbf9e5853df2325a19f46a5a6816937b41072527bef2c3659705f",
+    "sha256": "793ab024ef5b50a8766f17c988ca55ff2f796bd96e83a0ac2c0570fb87c3cf4d",
     "integrity_check": "PASS (version, single declaration, bracket balance, no truncation, no NBSP)",
     "executed": true,
-    "execution_note": "Run through marketview-terminal server/pine.mjs on 2,511 daily bars for AAPL and NTRS. Compiles, and legacy mode reproduces the original exactly (2,511/2,511 bars)."
+    "execution_note": "Run through marketview-terminal server/pine.mjs on 2,511 daily bars for AAPL and NTRS. Three stage models; legacy reproduces the original exactly (2,511/2,511)."
   },
   "doctrine": {
     "notebook_id": "a37e3fda-4f93-41f3-a357-b8c2fb794299",
     "notebook_title": "Secrets of the Trading Pros",
-    "sources": 19,
+    "sources": 20,
     "asked": "2026-12-16",
-    "questions": 6,
+    "questions": 9,
     "answers_dir": "doctrine/",
-    "weinstein_present": false,
-    "nearest_authority": "Minervini, Trade Like a Stock Market Wizard, ch. 5 (pp. 65-79) \u2014 adopts Weinstein's four stages and gives stage 2 a mechanical qualifier"
+    "weinstein_present": true,
+    "nearest_authority": "Minervini, Trade Like a Stock Market Wizard, ch. 5 (pp. 65-79) \u2014 adopts Weinstein's four stages and gives stage 2 a mechanical qualifier",
+    "weinstein_form": "Bookey summary of Secrets for Profiting in Bull and Bear Markets, not the book itself"
   },
   "review": {
-    "findings": 7,
+    "findings": 8,
     "claims_quoted": 19,
     "measured": true,
-    "measured_note": "Stage labels compared, not returns: 26.5% (AAPL) and 34.2% (NTRS) of bars differ between the two stage models, every disagreement in one direction."
+    "measured_note": "Stage labels, not returns. Three models compared on 2,511 daily bars for two symbols; the volume-gated Weinstein reading collapses stage 2 to 0-14% and is reported as a sensitivity, not a default."
   }
 }

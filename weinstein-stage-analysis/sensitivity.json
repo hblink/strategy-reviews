@@ -1,0 +1,110 @@
+[
+  {
+    "symbol": "AAPL",
+    "variant": "original",
+    "stage2": 0.4835,
+    "stage3": 0.2664,
+    "stage4": 0.0916,
+    "stage1": 0.1012,
+    "transitions": 72
+  },
+  {
+    "symbol": "AAPL",
+    "variant": "doctrine (40w)",
+    "stage2": 0.6989,
+    "stage3": 0.0327,
+    "stage4": 0.1466,
+    "stage1": 0.041,
+    "transitions": 26
+  },
+  {
+    "symbol": "AAPL",
+    "variant": "weinstein structural",
+    "stage2": 0.6456,
+    "stage3": 0.0303,
+    "stage4": 0.2107,
+    "stage1": 0.0597,
+    "transitions": 23
+  },
+  {
+    "symbol": "AAPL",
+    "variant": "weinstein +vol10 x2.0",
+    "stage2": 0,
+    "stage3": 0,
+    "stage4": 0.2732,
+    "stage1": 0.673,
+    "transitions": 13
+  },
+  {
+    "symbol": "AAPL",
+    "variant": "weinstein +vol50 x2.0",
+    "stage2": 0.0741,
+    "stage3": 0.006,
+    "stage4": 0.2732,
+    "stage1": 0.593,
+    "transitions": 15
+  },
+  {
+    "symbol": "AAPL",
+    "variant": "weinstein +vol10 x1.5",
+    "stage2": 0.4126,
+    "stage3": 0.0263,
+    "stage4": 0.2549,
+    "stage1": 0.2525,
+    "transitions": 20
+  },
+  {
+    "symbol": "NTRS",
+    "variant": "original",
+    "stage2": 0.317,
+    "stage3": 0.264,
+    "stage4": 0.1621,
+    "stage1": 0.2015,
+    "transitions": 79
+  },
+  {
+    "symbol": "NTRS",
+    "variant": "doctrine (40w)",
+    "stage2": 0.5313,
+    "stage3": 0.0231,
+    "stage4": 0.3413,
+    "stage1": 0.0315,
+    "transitions": 18
+  },
+  {
+    "symbol": "NTRS",
+    "variant": "weinstein structural",
+    "stage2": 0.5141,
+    "stage3": 0.045,
+    "stage4": 0.2784,
+    "stage1": 0.1051,
+    "transitions": 20
+  },
+  {
+    "symbol": "NTRS",
+    "variant": "weinstein +vol10 x2.0",
+    "stage2": 0.1406,
+    "stage3": 0.008,
+    "stage4": 0.2931,
+    "stage1": 0.501,
+    "transitions": 13
+  },
+  {
+    "symbol": "NTRS",
+    "variant": "weinstein +vol50 x2.0",
+    "stage2": 0.1406,
+    "stage3": 0.008,
+    "stage4": 0.2931,
+    "stage1": 0.501,
+    "transitions": 13
+  },
+  {
+    "symbol": "NTRS",
+    "variant": "weinstein +vol10 x1.5",
+    "stage2": 0.2083,
+    "stage3": 0.039,
+    "stage4": 0.2931,
+    "stage1": 0.4022,
+    "transitions": 17
+  }
+]

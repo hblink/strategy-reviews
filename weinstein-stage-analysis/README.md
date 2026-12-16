@@ -90,12 +90,45 @@ The asymmetry is the finding. Every disagreement runs one way: the original call
 
 What this does **not** say: nothing here measures returns. Fewer stage-3 labels is not a better signal, and no backtest was run. The claim is narrow and checkable — the original's stage 3 is not the phase its citation describes, and the difference is large enough to see on a chart.
 
+## The book arrived — and it is a summary
+
+The notebook now holds a 20th source, *Stan Weinstein's Secrets For Profiting In Bull and Bear Markets*. It is a **Bookey summary**, not the book: the notebook's own answer says so, and the citations come back as "Chapter 4 | Quotes From Pages -187", which is the summary's format. That matters for what follows. A summary can be quoted; it cannot be checked against Weinstein's own sentences, and the page numbers it gives are the summary's.
+
+What it does pin down, and the previous review could not:
+
+- "Eschew stocks below their 30-week moving averages."
+- "Do not trust lackluster volume on breakouts."
+- "A substantial increase in volume is essential, ideally more than double the previous average trading levels."
+- Buying a breakout above a base while the stock is "still below its declining 30-week MA" is named as a common amateur mistake.
+
+So the operative average is Weinstein's **30-week**, not the 40-week line Minervini adds, and stage 2 is a **breakout**, not merely a position above a rising average. v2 now has a third model, `weinstein`, that requires the close to clear the prior base's high (`baseLen`, default 30 stage bars) while the 30-week average rises, with the volume rule as a switch.
+
+### Three models, same bars, same engine
+
+Share of bars in each stage, AAPL and NTRS, 2,511 daily bars:
+
+| Model | AAPL s2 | AAPL s3 | NTRS s2 | NTRS s3 | Transitions AAPL / NTRS |
+|---|---|---|---|---|---|
+| Original | 48.4% | 26.6% | 31.7% | 26.4% | 72 / 79 |
+| doctrine (Minervini, 40w) | 69.9% | 3.3% | 53.1% | 2.3% | 26 / 18 |
+| weinstein structural (30w + breakout) | 64.6% | 3.0% | 51.4% | 4.5% | 23 / 20 |
+| weinstein + 2× volume (50-bar avg) | 7.4% | 0.6% | 14.1% | 0.8% | 15 / 13 |
+| weinstein + 2× volume (10-bar avg) | 0.0% | 0.0% | 14.1% | 0.8% | 13 / 13 |
+
+Two findings, and the second is the one worth keeping.
+
+**The structural reading agrees with Minervini.** Add the breakout and drop the average to 30 weeks, and stage 2 lands within 5 points of the doctrine model on both symbols, while stage 3 stays near 3%. The two authorities are describing the same object, as Minervini says he is.
+
+**The numeric volume rule does not survive contact with weekly bars.** Taken literally — "more than double the previous average" — AAPL has **no stage 2 at all in ten years** against a 10-bar volume average, and 7.4% against a 50-bar one; stage 1, the "basing" label, swells to 59–67% of the sample. NTRS keeps 14%. A rule that turns a decade-long uptrend into a permanent base is not a rule that can be applied as written, and the summary gives no window, no reference period, and no definition of "average". The script therefore makes volume a switch (`requireVolForStage2`), reports it as evidence, and this table is the argument for leaving it off by default.
+
+Full numbers: `parity-three-models.json`, `sensitivity.json`.
+
 ## What this review does not establish
 
 - **No strategy backtest.** The indicator was compiled and run (see above), which settles whether it loads and what it labels. It does not settle whether trading stage 2 beats holding, and no such test was run.
 - **No measured edge.** No backtest was run. Nothing here says stage 2 outperforms stage 4, and the notebook's own measurement sources (Bailey & López de Prado on deflated Sharpe and PBO) are the reason not to assert it from a chart.
 - **The RS proxy is not the IBD rating.** It is a benchmark ratio above its own 52-bar average, closer to Mansfield than to Minervini's criterion 8.
-- **Weinstein is not in the notebook.** The script cites a book the corpus does not hold. Minervini is the notebook's authority and he is a faithful secondary source for these stages, but a review that claims to check Weinstein's own text against this code would be lying about its sources.
+- **The Weinstein source is a summary, not the book.** The corpus now holds a Bookey summary of *Secrets for Profiting in Bull and Bear Markets*. Its rules can be quoted and implemented, but nothing here checks Weinstein's own sentences or page numbers, and the volume rule in particular is the summary's paraphrase.
 
 ## Doctrine questions
 
@@ -107,6 +140,9 @@ What this does **not** say: nothing here measures returns. Fewer stage-3 labels 
 | `q4_relative_strength.json` | RS criteria; George & Hwang and Jegadeesh & Titman evidence | 10,543 chars | 36 |
 | `q5_false_breakouts.json` | Failure rates, false breaks, confirmation delays | 9,081 chars | 30 |
 | `q6_measurement_and_costs.json` | What a small-sample test must report; realistic equity costs | 11,974 chars | 32 |
+| `q7_weinstein_stages.json` | Weinstein's stage criteria, from the book now in the notebook | 13,000 chars | 20 |
+| `q8_weinstein_breakout.json` | His stage 2 buy rules: base, resistance, volume, RS, stop | 14,000 chars | 24 |
+| `q9_weinstein_ma_volume.json` | The 30-week average's slope, and volume in stage 1 vs the breakout | 13,000 chars | 22 |
 
 Each JSON carries the answer, the question as asked, and the notebook's own `cited_text` with source ids, so a quotation here can be traced to the page without trusting this repository.
 
@@ -118,3 +154,4 @@ Each JSON carries the answer, the question as asked, and the notebook's own `cit
 - `doctrine/` — six answers as returned, plus readable `.md` renderings.
 - `parity.json` — engine output for both symbols: parity check, stage counts, transitions, disagreement.
 - `doctrine-aapl.png` — the v2 doctrine model rendered by the terminal's own chart engine.
+- `parity-three-models.json`, `sensitivity.json` — the three-model comparison and the volume-rule sensitivity behind the tables above.

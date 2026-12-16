@@ -41,8 +41,8 @@ string grpAlert = "Alerts"
 
 string htf      = input.timeframe("W", "Stage timeframe", group = grpStage,
      tooltip = "Stages are computed on this timeframe and mapped onto the chart. Weekly with a 30-bar line is Weinstein's classic setting. Set the chart to the same timeframe for an exact reading of every filter.")
-string stageModel = input.string("doctrine", "Stage model", options = ["doctrine", "legacy"], group = grpStage,
-     tooltip = "doctrine: stages 1 and 3 require a flattening average, and a pullback inside an advance stays stage 2. legacy: reproduces the original script's state machine exactly, for comparison.")
+string stageModel = input.string("doctrine", "Stage model", options = ["doctrine", "weinstein", "legacy"], group = grpStage,
+     tooltip = "doctrine: Minervini's reading - stages 1 and 3 require a flattening average, a pullback inside an advance stays stage 2. weinstein: stage 2 needs a breakout above the prior base on at least double volume, above a rising 30-week average. legacy: the original script's state machine, for comparison.")
 int fastLen     = input.int(30, "Fast MA length", minval = 1, group = grpStage,
      tooltip = "30 stage bars = Weinstein's 30-week line, Minervini's 150-day line on daily data.")
 int slowLen     = input.int(40, "Slow MA length", minval = 2, group = grpStage,
@@ -56,12 +56,16 @@ int slopeBars   = input.int(4, "Slope lookback, stage bars", minval = 1, group =
 float flatTol   = input.float(0.5, "Flat tolerance, % per lookback", minval = 0.0, step = 0.1, group = grpStage,
      tooltip = "Change in the slow average over the slope lookback, as a percentage of its own level, below which the average counts as flat rather than rising or falling.")
 
+int baseLen     = input.int(30, "Base lookback, stage bars", minval = 2, group = grpStage,
+     tooltip = "Length of the resistance line a Weinstein stage 2 breakout must clear: the highest high of the prior base. Only used by the weinstein model.")
 bool useVolume  = input.bool(false, "Use volume in the quality score", group = grpQual,
      tooltip = "Neither Minervini nor Coulling gives a numeric volume threshold: Coulling is explicitly subjective, Minervini asks for expanding volume at a pivot without a percentage. The multiplier below is this script's operationalisation, not a quotation.")
 int volAvgLen   = input.int(50, "Volume average length, stage bars", minval = 2, group = grpQual,
      tooltip = "Minervini measures base contraction against a 50-day average.")
 float volMult   = input.float(1.0, "Volume multiple", minval = 0.1, step = 0.1, group = grpQual,
      tooltip = "Volume above this multiple of its average counts as expansion. 1.0 means 'above average', which is as far as the sources can be quoted.")
+float weinsteinVolMult = input.float(2.0, "Weinstein breakout volume multiple", minval = 0.1, step = 0.1, group = grpQual,
+     tooltip = "The summary in the notebook says a substantial increase in volume is essential, ideally more than double the previous average. Two is therefore the default for the weinstein model, and it is the summary's number, not Weinstein's own sentence.")
 bool requireVolForStage2 = input.bool(false, "Require volume expansion for stage 2", group = grpQual,
      tooltip = "Off by default: stage is a structural state, volume is evidence about the breakout. Turn on to test the stricter reading.")
 
@@ -130,6 +134,9 @@ stageCalc(float benchClose) =>
     bool nearSlow  = math.abs(close - maSlow) <= band
     float volAvg   = ta.sma(volume, volAvgLen)
     bool volOk     = not useVolume or na(volAvg) or volume > volAvg * volMult
+    float baseHigh = ta.highest(high, baseLen)[1]
+    bool breakout  = not na(baseHigh) and close > baseHigh
+    bool volWein   = not na(volAvg) and volume > volAvg * weinsteinVolMult
     float hi52     = ta.highest(close, 52)
     float lo52     = ta.lowest(close, 52)
     bool nearHigh  = close >= hi52 * (1 - pctFromHigh / 100.0)
@@ -154,6 +161,30 @@ stageCalc(float benchClose) =>
             stage := 1
         else
             stage := nz(stage[1], 0)
+    else if stageModel == "weinstein"
+        // Weinstein's stage 2 is a breakout, not merely a position above a rising average:
+        // the close must clear the prior base's high while the 30-week average rises. The
+        // volume rule is a separate switch, because a numeric threshold taken literally
+        // decides almost the whole classification - see the sensitivity table in README.md.
+        bool s2w = close > maSlow and rising and breakout and (volWein or not requireVolForStage2)
+        bool s4w = close < maSlow and falling
+        if s2w
+            stage := 2
+        else if s4w
+            stage := 4
+        else if stage == 2
+            // The breakout gates entry into stage 2; the average gates exit. Requiring a fresh
+            // double-volume breakout to stay in stage 2 parks a decade-long uptrend in "basing",
+            // which is what the first version of this model did.
+            stage := close < maSlow - band ? 3 : 2
+        else if stage == 4
+            stage := nearSlow and not falling ? 1 : 4
+        else if stage == 1
+            stage := close < maSlow and falling ? 4 : 1
+        else if stage == 3
+            stage := rising and close > maSlow ? 2 : 3
+        else
+            stage := flat and nearSlow ? 1 : (close < maSlow and falling ? 4 : 0)
     else
         bool s2 = close > maSlow and close > maFast and rising and (volOk or not requireVolForStage2)
         bool s4 = close < maSlow and close < maFast and falling
