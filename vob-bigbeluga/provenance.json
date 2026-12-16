@@ -1,0 +1,62 @@
+{
+  "url": "https://www.tradingview.com/script/5CpArShF-Volume-Order-Blocks-BigBeluga/",
+  "title": "Volume Order Blocks [BigBeluga] — Indicator by BigBeluga — TradingView",
+  "author": "BigBeluga",
+  "licence": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (stated in the source header)",
+  "badges": ["open-source"],
+  "access": "open",
+  "tier": "A — open source, body recovered",
+  "published": "2025-03-21",
+  "retrieved": "2026-12-16T16:16:08.766884+00:00",
+  "subject_origin": {
+    "kind": "third-party script, found via an X post",
+    "post": "https://x.com/FxTraderCourse/status/2132834263716499624",
+    "author": "@FxTraderCourse",
+    "posted": "2026-12-15T13:44:49Z",
+    "language": "ja",
+    "note": "the post names the script and describes how to read it; it is the source of the four claims tested here, not the script's author"
+  },
+  "source": {
+    "lines": 221,
+    "non_empty_lines": 158,
+    "bytes": 7657,
+    "version": "6",
+    "parens_open": 114,
+    "parens_close": 114,
+    "sha256": "55a4ce66f603e0abf915329b36c635535ce5072fa3deb58c545375cbb26ad509",
+    "integrity_warnings": [],
+    "redistributed": false,
+    "local_capture": ["source.pine", "source_raw.txt", "page.png"],
+    "note": "Captured with the browser grabber from the tradingview-article skill, checked for truncation, NBSP and bracket balance. The body is not stored in this repository; it is cited by line number and hash only, and is recoverable with the grabber command in README.md."
+  },
+  "description": {
+    "url": "https://www.tradingview.com/script/5CpArShF-Volume-Order-Blocks-BigBeluga/",
+    "read": "2026-12-16",
+    "quoted_in": "claims.md"
+  },
+  "measurement": {
+    "replication": "measure.py — Pine SMA-seeded EMA and RMA, 18-bar window, the script's clamping, its invalidation loop including na holes and the 15-zone cap",
+    "data": {
+      "ES 5m": "Yahoo chart API, 13,409 bars, 2026-10-07..2026-12-16",
+      "SPY 5m": "Yahoo chart API, 4,557 bars, 2026-09-23..2026-12-16"
+    },
+    "horizons_bars": [12, 24, 48],
+    "interval_method": "moving-block bootstrap, 12-bar blocks, 2,000 draws",
+    "zone_control": "geometry-matched band of median zone height with its ceiling at the same bar's low, no EMA-cross condition",
+    "records": ["measure_es.json", "measure_spy.json"]
+  },
+  "engine": {
+    "name": "MarketView Terminal Pine engine (server/pine.mjs)",
+    "repo": "hblink/marketview-terminal",
+    "harnesses": ["engine_run.mjs", "engine_probe.mjs"],
+    "result": "runs unmodified in 2.97 s on 13,409 bars: 2 plots, 1 cloud fill, 4 linefills, 12 lines, 30 labels; cloud colours and per-bar alpha correct",
+    "finding": "26 of 30 labels are na-price ghosts reading 'NaN% (NaN)', one visible inside the plot area; TradingView drops labels with an na price, the engine keeps them",
+    "record": "engine_run.json"
+  },
+  "figures": {
+    "vob-es-5m.png": "the indicator drawn from the replication: cloud, live zones, first touches",
+    "claim_tests.png": "the four claims with their bootstrap intervals",
+    "engine-original.png": "the engine's render of the unmodified script, ghost label included",
+    "page.png": "the article page as captured"
+  }
+}

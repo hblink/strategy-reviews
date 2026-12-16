@@ -1,0 +1,62 @@
+{
+  "plot only": {
+    "ok": true,
+    "plots": [
+      "#0:500"
+    ],
+    "fills": 0,
+    "drawings": null,
+    "warnings": []
+  },
+  "plot + fill": {
+    "ok": true,
+    "plots": [
+      "#0:500",
+      "#1:500"
+    ],
+    "fills": 1,
+    "drawings": null,
+    "warnings": []
+  },
+  "line.new on last bar": {
+    "ok": true,
+    "plots": [],
+    "fills": 0,
+    "drawings": null,
+    "warnings": []
+  },
+  "UDT + array of UDT": {
+    "ok": true,
+    "plots": [
+      "#0:500"
+    ],
+    "fills": 0,
+    "drawings": null,
+    "warnings": []
+  },
+  "linefill": {
+    "ok": true,
+    "plots": [
+      "#0:500"
+    ],
+    "fills": 0,
+    "drawings": null,
+    "warnings": []
+  },
+  "color.from_gradient": {
+    "ok": true,
+    "plots": [
+      "#0:483"
+    ],
+    "fills": 0,
+    "drawings": null,
+    "warnings": []
+  },
+  "label.new": {
+    "ok": true,
+    "plots": [],
+    "fills": 0,
+    "drawings": null,
+    "warnings": []
+  }
+}

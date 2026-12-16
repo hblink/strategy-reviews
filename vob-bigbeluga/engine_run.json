@@ -1,0 +1,34 @@
+{
+  "engine": "marketview-terminal/server/pine.mjs",
+  "bars": 13409,
+  "attempts": [
+    {
+      "label": "original",
+      "ok": true,
+      "ms": 3067,
+      "plots": [
+        {
+          "title": "",
+          "points": 13405
+        },
+        {
+          "title": "",
+          "points": 13392
+        }
+      ],
+      "fills": 1,
+      "lines": 12,
+      "boxes": 0,
+      "labels": 30,
+      "linefills": 4,
+      "fillColours": [
+        "#000000",
+        "#6626BA",
+        "#6626B9",
+        "#6526BA"
+      ],
+      "warnings": [],
+      "png": "engine-original.png"
+    }
+  ]
+}

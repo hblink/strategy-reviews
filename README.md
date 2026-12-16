@@ -55,3 +55,4 @@ record and stamps a checksum over its provenance; the code that ran a study is c
 the review folder so the folder stands alone. TradingView sources are recovered and their
 integrity checked before use; Pine is executed in MarketView Terminal's own engine for the
 parity runs. Doctrine answers are archived as JSON next to the report that cites them.
+| Volume Order Blocks [BigBeluga] | BigBeluga, open source, Pine v6, read 2026-12-16; brought up by @FxTraderCourse | negative on the four claims in that post: a touched bullish zone held 24 bars 41.6% of the time against 52.8% for a geometry-matched band on ES (z = -2.84, p = 0.0045) and 30.9% against 47.6% on SPY (p = 0.027); the green/purple cloud separates 24-bar returns by 1.44 bps (CI -2.34 to +5.11); the dip-buy flip returns -23.65 bps on SPY with a CI that excludes zero; the engine renders the script faithfully but keeps 26 na-price "NaN%" ghost labels | [vob-bigbeluga](vob-bigbeluga/) |
