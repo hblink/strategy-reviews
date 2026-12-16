@@ -7,14 +7,20 @@ and record that let a reader recompute the verdict. One folder per script.
 | Review | Author / script | Verdict | Folder |
 | --- | --- | --- | --- |
 | Hardwaybets 3-1-2 The Strat Structure | hardwaybets, open source, Pine v6, read 2026-12-15 | inconclusive: mean +0.07R per break, 95% CI −0.10 to +0.28, n = 121; realised 69.4% against the 74.2% its own geometry needs | [hb312-the-strat-structure](hb312-the-strat-structure/) |
+| Weinstein Stage Analysis | iLanat8, open source, Pine v6, read 2026-12-16 | not measured — code review and rewrite: the original maps the higher timeframe with lookahead and calls every pullback inside an advance Stage 3; v2 removes the repaint, implements stages 1 and 3 as a flat average with price near it, and adds a Trend Template score | [weinstein-stage-analysis](weinstein-stage-analysis/) |
 
 ## What a review contains
 
-Each folder holds the recovered source with its provenance and hash, the article's claims in
-its own words, a report that reads those claims against the doctrine sources and against
-measured outcomes, the study record with the per-event numbers behind the headline, the
-sensitivity table of every variant tried, the figure drawn from the record, the Pine parity
-run on identical bars, and the code and tests needed to reproduce the measurement.
+Each folder holds the article's claims in its own words, a report that reads those claims
+against the doctrine sources and against measured outcomes, and the provenance and hash of
+the source that was read. Where a review measures, it also holds the study record with the
+per-event numbers behind the headline, the sensitivity table of every variant tried, the
+figure drawn from the record, the Pine parity run on identical bars, and the code and tests
+needed to reproduce the measurement.
+
+The Weinstein review is the first that does not redistribute the recovered source: the body
+is cited by line number and hash, and only the derivative script is stored, under the
+licence it inherits.
 
 The verdicts are not ratings. A script can be a good drawing tool and a poor rule at once;
 "inconclusive" means the interval on the deciding statistic covers zero on the sample

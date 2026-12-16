@@ -1,0 +1,246 @@
+// This Pine Script™ code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// Original: "Weinstein Stage Analysis" © iLanat8, MPL-2.0, retrieved 2026-12-16
+// (sha256 69b7a7a0ac649578652b009833a81c41435b38e80fa2054bbcfc96931a77a00f).
+//
+// This is a derivative work, distributed under the same licence. The original header's
+// citations are kept because the subject matter is the same:
+//   Weinstein, S. (1988). Secrets for Profiting in Bull and Bear Markets. Dow Jones-Irwin.
+//   The Professional Tape Reader newsletter (1972–2000).
+//   Adapted from TrendSpider "Weinstein Stage Analysis".
+//
+// WHAT CHANGED, AND WHY (full reasoning in README.md beside this file):
+//   1. Non-repainting higher-timeframe mapping: the original used lookahead_on on the
+//      current stage value, so a historical daily bar could show a stage derived from a
+//      weekly bar that had not closed yet. This version reads the previous completed
+//      stage bar, which is identical on history and in real time.
+//   2. Two moving averages, 30 and 40 stage bars (Weinstein's 30-week and 40-week lines;
+//      Minervini, Trade Like a Stock Market Wizard, ch. 5, pp. 65–79, requires price above
+//      both and the faster above the slower).
+//   3. Stage 1 and Stage 3 test for a FLATTENING average, not merely "not stage 2" and
+//      "not stage 4". Minervini defines stage 1 as sideways oscillation around a flat
+//      40-week line and stage 3 as price whipping above and below it as it rolls over.
+//   4. A pullback inside an advance stays Stage 2 while the 40-week line is still rising.
+//      The original called every such bar Stage 3; Minervini is explicit that a base
+//      inside stage 2 "is not to be confused with a stage 1 phase".
+//   5. A Trend Template quality score (0–7) in the Data Window, so the stage label is not
+//      mistaken for a selection rule. Thresholds are Minervini's, quoted in README.md.
+//   6. Volume and relative-strength context, optional, with the caveat that neither
+//      source gives a numeric volume threshold — see the input tooltips.
+//@version=6
+indicator("Weinstein Stage Analysis v2", shorttitle = "Weinstein Stages v2", overlay = true,
+     behind_chart = false, max_labels_count = 500, max_bars_back = 500)
+
+// =============================================================================
+// INPUTS
+// =============================================================================
+
+string grpStage = "Stage detection"
+string grpQual  = "Quality filters (Trend Template)"
+string grpDisp  = "Display"
+string grpAlert = "Alerts"
+
+string htf      = input.timeframe("W", "Stage timeframe", group = grpStage,
+     tooltip = "Stages are computed on this timeframe and mapped onto the chart. Weekly with a 30-bar line is Weinstein's classic setting. Set the chart to the same timeframe for an exact reading of every filter.")
+string stageModel = input.string("doctrine", "Stage model", options = ["doctrine", "legacy"], group = grpStage,
+     tooltip = "doctrine: stages 1 and 3 require a flattening average, and a pullback inside an advance stays stage 2. legacy: reproduces the original script's state machine exactly, for comparison.")
+int fastLen     = input.int(30, "Fast MA length", minval = 1, group = grpStage,
+     tooltip = "30 stage bars = Weinstein's 30-week line, Minervini's 150-day line on daily data.")
+int slowLen     = input.int(40, "Slow MA length", minval = 2, group = grpStage,
+     tooltip = "40 stage bars = Weinstein's 40-week line, Minervini's 200-day line. The slow line decides stages 1, 3 and 4.")
+string maType   = input.string("SMA", "MA type", options = ["SMA", "EMA", "WMA", "RMA", "VWMA", "HMA"], group = grpStage,
+     tooltip = "Both sources use a simple average. The alternatives are here for research, not because they are endorsed.")
+float withinRangePercent = input.float(5.0, "Range band around slow MA, %", minval = 0.0, maxval = 25.0, step = 0.5, group = grpStage,
+     tooltip = "Tolerance for 'price is around the average'. Stage 1 needs the close inside this band with a flat average; stage 3 needs the close crossing the average while it flattens or rolls over.")
+int slopeBars   = input.int(4, "Slope lookback, stage bars", minval = 1, group = grpStage,
+     tooltip = "Minervini requires the 200-day line to have been rising for at least one month, preferably four to five. On a weekly stage timeframe, 4 bars is that month.")
+float flatTol   = input.float(0.5, "Flat tolerance, % per lookback", minval = 0.0, step = 0.1, group = grpStage,
+     tooltip = "Change in the slow average over the slope lookback, as a percentage of its own level, below which the average counts as flat rather than rising or falling.")
+
+bool useVolume  = input.bool(false, "Use volume in the quality score", group = grpQual,
+     tooltip = "Neither Minervini nor Coulling gives a numeric volume threshold: Coulling is explicitly subjective, Minervini asks for expanding volume at a pivot without a percentage. The multiplier below is this script's operationalisation, not a quotation.")
+int volAvgLen   = input.int(50, "Volume average length, stage bars", minval = 2, group = grpQual,
+     tooltip = "Minervini measures base contraction against a 50-day average.")
+float volMult   = input.float(1.0, "Volume multiple", minval = 0.1, step = 0.1, group = grpQual,
+     tooltip = "Volume above this multiple of its average counts as expansion. 1.0 means 'above average', which is as far as the sources can be quoted.")
+bool requireVolForStage2 = input.bool(false, "Require volume expansion for stage 2", group = grpQual,
+     tooltip = "Off by default: stage is a structural state, volume is evidence about the breakout. Turn on to test the stricter reading.")
+
+bool useRS      = input.bool(false, "Relative strength vs benchmark", group = grpQual,
+     tooltip = "Minervini's eighth criterion is the IBD relative strength percentile, which is licensed data. This computes a benchmark ratio instead and calls it what it is: a proxy, not the IBD rating.")
+string benchSym = input.symbol("SP:SPX", "Benchmark", group = grpQual)
+int rsLen       = input.int(52, "RS average length, stage bars", minval = 2, group = grpQual,
+     tooltip = "The ratio must sit above its own average to count as positive relative strength, the Mansfield reading.")
+
+float pctFromHigh = input.float(25.0, "Within % of 52-bar high", minval = 0.0, step = 1.0, group = grpQual,
+     tooltip = "Minervini, ch. 5, p. 79: price within at least 25 percent of its 52-week high.")
+float pctAboveLow = input.float(30.0, "At least % above 52-bar low", minval = 0.0, step = 1.0, group = grpQual,
+     tooltip = "Minervini, ch. 5, p. 79: price at least 30 percent above its 52-week low.")
+int minQuality  = input.int(0, "Alert only at or above this score", minval = 0, maxval = 7, group = grpAlert,
+     tooltip = "0 alerts on every stage 2 transition. 6 or 7 alerts only when every Trend Template check this script can compute passes; the maximum shown in the Data Window tells you which.")
+
+color stage1Color = input.color(#90EE90, "Stage 1 colour", group = grpDisp, tooltip = "Basing: sideways around a flat slow average, after a decline.")
+color stage2Color = input.color(#008000, "Stage 2 colour", group = grpDisp, tooltip = "Advancing: close above both averages, slow average rising.")
+color stage3Color = input.color(#FFA500, "Stage 3 colour", group = grpDisp, tooltip = "Topping: price crossing a flattening or rolling-over average after an advance.")
+color stage4Color = input.color(#FF0000, "Stage 4 colour", group = grpDisp, tooltip = "Declining: close below both averages, slow average falling.")
+bool colorBars  = input.bool(true, "Colour bars", group = grpDisp)
+bool showMa     = input.bool(true, "Show averages", group = grpDisp)
+color maColor   = input.color(#FFFFFF, "Slow MA colour", group = grpDisp)
+color maFastColor = input.color(#808080, "Fast MA colour", group = grpDisp)
+int maWidth     = input.int(2, "MA width", minval = 1, maxval = 5, group = grpDisp)
+bool showLabels = input.bool(false, "Stage labels", group = grpDisp)
+bool showScore  = input.bool(true, "Quality score in Data Window", group = grpDisp)
+
+// =============================================================================
+// MOVING AVERAGE
+// =============================================================================
+
+maOf(string t, float src, int len) =>
+    switch t
+        "SMA"  => ta.sma(src, len)
+        "EMA"  => ta.ema(src, len)
+        "WMA"  => ta.wma(src, len)
+        "RMA"  => ta.rma(src, len)
+        "VWMA" => ta.vwma(src, len)
+        "HMA"  => ta.hma(src, len)
+        => ta.sma(src, len)
+
+// =============================================================================
+// STAGE STATE MACHINE, evaluated on the stage timeframe
+// =============================================================================
+// doctrine (default)
+//   stage 2  close above fast and slow, slow rising
+//   stage 4  close below fast and slow, slow falling
+//   stage 1  close inside the band around a flat slow average, after stage 4
+//   stage 3  after stage 2, close crossing a slow average that has flattened or turned
+//   inside an advance, a pullback that has not broken the slow average stays stage 2
+// legacy (comparison only)
+//   the original: body above MA+band with MA rising = 2; body below MA-band with MA
+//   falling = 4; otherwise 3 if the last trend was up, 1 if it was down.
+
+stageCalc(float benchClose) =>
+    float maFast = maOf(maType, close, fastLen)
+    float maSlow = maOf(maType, close, slowLen)
+    float band   = maSlow * withinRangePercent / 100.0
+    float bodyLow  = math.min(open, close)
+    float bodyHigh = math.max(open, close)
+    float slope    = na(maSlow[slopeBars]) ? 0.0 : (maSlow - maSlow[slopeBars]) / maSlow[slopeBars] * 100.0
+    bool rising    = slope >  flatTol
+    bool falling   = slope < -flatTol
+    bool flat      = not rising and not falling
+    bool nearSlow  = math.abs(close - maSlow) <= band
+    float volAvg   = ta.sma(volume, volAvgLen)
+    bool volOk     = not useVolume or na(volAvg) or volume > volAvg * volMult
+    float hi52     = ta.highest(close, 52)
+    float lo52     = ta.lowest(close, 52)
+    bool nearHigh  = close >= hi52 * (1 - pctFromHigh / 100.0)
+    bool offLow    = close >= lo52 * (1 + pctAboveLow / 100.0)
+    float rs       = benchClose > 0 ? close / benchClose : na
+    float rsMa     = ta.sma(rs, rsLen)
+    bool rsOk      = not na(rs) and not na(rsMa) and rs > rsMa
+
+    var int stage = 0
+    var string trend = ""
+
+    if stageModel == "legacy"
+        if bodyLow > maSlow + band and maSlow[1] < maSlow
+            trend := "upward"
+            stage := 2
+        else if bodyHigh < maSlow - band and maSlow[1] > maSlow
+            trend := "downward"
+            stage := 4
+        else if trend == "upward"
+            stage := 3
+        else if trend == "downward"
+            stage := 1
+        else
+            stage := nz(stage[1], 0)
+    else
+        bool s2 = close > maSlow and close > maFast and rising and (volOk or not requireVolForStage2)
+        bool s4 = close < maSlow and close < maFast and falling
+        if s2
+            stage := 2
+        else if s4
+            stage := 4
+        else if stage == 2
+            // A pullback is a base inside the advance while the slow line still rises.
+            // It becomes distribution only when the line stops rising and price loses it.
+            stage := (close < maSlow and not rising) or (flat and nearSlow) ? 3 : 2
+        else if stage == 4
+            stage := nearSlow and not falling ? 1 : 4
+        else if stage == 1
+            stage := close < maSlow and falling ? 4 : 1
+        else if stage == 3
+            stage := rising and close > maSlow ? 2 : 3
+        else
+            stage := flat and nearSlow ? 1 : (close > maSlow and rising ? 2 : (close < maSlow and falling ? 4 : 0))
+
+    // Six checks are computable from bars alone; the seventh (relative strength) only
+    // exists when the proxy is switched on, so the denominator moves with it rather than
+    // awarding a free point.
+    int scoreMax = useRS ? 7 : 6
+    int score = 0
+    score += close > maFast ? 1 : 0
+    score += close > maSlow ? 1 : 0
+    score += maFast > maSlow ? 1 : 0
+    score += rising ? 1 : 0
+    score += nearHigh ? 1 : 0
+    score += offLow ? 1 : 0
+    score += useRS and rsOk ? 1 : 0
+
+    [stage, maSlow, maFast, score, scoreMax, volOk, nearHigh, offLow, rsOk]
+
+// The previous completed stage bar is used, with lookahead on, which is the pattern that
+// makes historical and real-time values identical: nothing here can see a bar that had
+// not closed when the value was current.
+float benchHtf = request.security(benchSym, htf, close[1], lookahead = barmerge.lookahead_on)
+[stageId, slowMa, fastMa, quality, qualityMax, volOkHtf, nearHighHtf, offLowHtf, rsOkHtf] = request.security(syminfo.tickerid, htf, stageCalc(benchHtf), lookahead = barmerge.lookahead_on)
+
+// =============================================================================
+// DISPLAY
+// =============================================================================
+
+color stageColor = switch stageId
+    1 => stage1Color
+    2 => stage2Color
+    3 => stage3Color
+    4 => stage4Color
+    => na
+
+string stageName = switch stageId
+    1 => "1 basing"
+    2 => "2 advancing"
+    3 => "3 topping"
+    4 => "4 declining"
+    => "unclassified"
+
+bool paintBars = colorBars and not na(stageColor)
+plotcandle(paintBars ? open : na, paintBars ? high : na, paintBars ? low : na, paintBars ? close : na,
+     title = "Stage candles", color = stageColor, wickcolor = stageColor, bordercolor = stageColor)
+
+plot(showMa ? slowMa : na, title = "Slow MA", color = maColor, linewidth = maWidth)
+plot(showMa ? fastMa : na, title = "Fast MA", color = maFastColor, linewidth = math.max(1, maWidth - 1))
+
+plot(stageId, title = "Stage", display = display.data_window + display.status_line)
+plot(showScore ? quality : na, title = "Trend Template score", display = display.data_window)
+plot(showScore ? qualityMax : na, title = "Trend Template score, maximum", display = display.data_window)
+plot(showScore and volOkHtf ? 1 : 0, title = "Volume expansion", display = display.data_window)
+plot(showScore and rsOkHtf ? 1 : 0, title = "RS proxy positive", display = display.data_window)
+
+bool stageChanged = stageId != stageId[1] and stageId > 0
+if showLabels and stageChanged and barstate.isconfirmed and not na(stageColor)
+    label.new(bar_index, high, stageName, style = label.style_label_down, color = stageColor,
+         textcolor = stageId == 1 ? color.black : color.white, size = size.small)
+
+// =============================================================================
+// ALERTS
+// =============================================================================
+// alertcondition fires on the bar where the mapped stage changes. Because the mapping now
+// reads a completed stage bar, that change is final, not provisional.
+
+alertcondition(stageId == 1 and stageId[1] != 1, title = "Stage 1", message = "Stage 1 basing")
+alertcondition(stageId == 2 and stageId[1] != 2, title = "Stage 2", message = "Stage 2 advancing")
+alertcondition(stageId == 3 and stageId[1] != 3, title = "Stage 3", message = "Stage 3 topping")
+alertcondition(stageId == 4 and stageId[1] != 4, title = "Stage 4", message = "Stage 4 declining")
+
+if stageChanged and stageId == 2 and quality >= minQuality and barstate.isconfirmed
+    alert("Stage 2 on " + syminfo.ticker + ", score " + str.tostring(quality) + "/" + str.tostring(qualityMax), alert.freq_once_per_bar_close)

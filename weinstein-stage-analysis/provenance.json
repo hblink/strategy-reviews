@@ -1,0 +1,49 @@
+{
+  "url": "https://www.tradingview.com/script/FliTL63W-Weinstein-Stage-Analysis/",
+  "title": "Weinstein Stage Analysis — Indicator by iLanat8 — TradingView",
+  "author": "iLanat8",
+  "licence": "Mozilla Public License 2.0",
+  "badges": ["open-source"],
+  "access": "open",
+  "tier": "A — open source, body recovered",
+  "retrieved": "2026-12-16T08:57:04.160664+00:00",
+  "source": {
+    "lines": 110,
+    "non_empty_lines": 91,
+    "bytes": 6431,
+    "version": "6",
+    "parens_open": 51,
+    "parens_close": 51,
+    "sha256": "69b7a7a0ac649578652b009833a81c41435b38e80fa2054bbcfc96931a77a00f",
+    "integrity_warnings": [],
+    "redistributed": false,
+    "local_capture": ["source.pine", "source_raw.txt", "page.png"],
+    "note": "Captured with the browser grabber, checked for truncation, NBSP and bracket balance. The body is not stored in this repository; it is cited by line number and hash only."
+  },
+  "derivative": {
+    "path": "weinstein-stage-analysis-v2.pine",
+    "lines": 247,
+    "bytes": 15625,
+    "version": "6",
+    "sha256": "789c69045f81afa15a9a3a6d03273226953c19585354f509aeb559c997c2a6e6",
+    "integrity_check": "PASS (version, single declaration, bracket balance, no truncation, no NBSP)",
+    "executed": false,
+    "execution_note": "No MarketView Terminal checkout in the reviewing sandbox, so this file is structure-checked and read, not run. A parity run on a named ticker is the next step."
+  },
+  "doctrine": {
+    "notebook_id": "a37e3fda-4f93-41f3-a357-b8c2fb794299",
+    "notebook_title": "Secrets of the Trading Pros",
+    "sources": 19,
+    "asked": "2026-12-16",
+    "questions": 6,
+    "answers_dir": "doctrine/",
+    "weinstein_present": false,
+    "nearest_authority": "Minervini, Trade Like a Stock Market Wizard, ch. 5 (pp. 65-79) — adopts Weinstein's four stages and gives stage 2 a mechanical qualifier"
+  },
+  "review": {
+    "findings": 7,
+    "claims_quoted": 19,
+    "measured": false,
+    "measured_note": "No backtest and no engine run. Nothing here claims an edge for any stage."
+  }
+}
