@@ -96,6 +96,9 @@ on the identical bars (`pine-ledger.json`, `nq-wr4-pine.png`):
 Two independent engines, same 191 fills on the same dates. The remaining differences are the
 cost model, not the rule.
 
+The PNG the engine renders is its last 180 bars; the ledger and the 191 fills behind the table
+above are the full 6,304.
+
 ## Files
 
 | File | What it is |
