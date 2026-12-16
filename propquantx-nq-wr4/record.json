@@ -1,0 +1,153 @@
+{
+  "subject": "@PropQuantX NQ 4-day Williams %R dip rule",
+  "rule": {
+    "entry": "close > SMA200 and Williams %R(4) < -90.0",
+    "exit": "first close with %R > -20.0, else 10 bars",
+    "sizing": "one position at a time, no stop, fills at the close"
+  },
+  "data": {
+    "symbol": "NQ%3DF",
+    "interval": "1d",
+    "bars": 6304,
+    "from": "2002-01-02",
+    "to": "2026-12-15",
+    "wr_mode": "hl",
+    "sha256": "8b8aa4d6bdcdfa51"
+  },
+  "windows": {
+    "2003-2017": {
+      "label": "2003-2017",
+      "trades": 125,
+      "win_rate": 0.776,
+      "profit_factor": 2.714,
+      "mean_ret": 0.00825,
+      "median_ret": 0.01301,
+      "total_points": 2721.67,
+      "avg_bars": 5.36,
+      "signal_exits": 115,
+      "sharpe": 0.659,
+      "usd_at_20_per_point": 54433.4,
+      "usd_at_2_per_point": 5443.34
+    },
+    "2018-2026": {
+      "label": "2018-2026",
+      "trades": 66,
+      "win_rate": 0.7879,
+      "profit_factor": 3.51,
+      "mean_ret": 0.01373,
+      "median_ret": 0.01851,
+      "total_points": 13298.43,
+      "avg_bars": 4.77,
+      "signal_exits": 64,
+      "sharpe": 0.641,
+      "usd_at_20_per_point": 265968.59,
+      "usd_at_2_per_point": 26596.86
+    },
+    "2003-2026": {
+      "label": "2003-2026",
+      "trades": 191,
+      "win_rate": 0.7801,
+      "profit_factor": 3.326,
+      "mean_ret": 0.01014,
+      "median_ret": 0.01421,
+      "total_points": 16020.1,
+      "avg_bars": 5.16,
+      "signal_exits": 179,
+      "sharpe": 0.919,
+      "usd_at_20_per_point": 320401.99,
+      "usd_at_2_per_point": 32040.2
+    }
+  },
+  "per_trade": {
+    "mean": 0.010144255581925792,
+    "ci": [
+      0.00643040774662863,
+      0.01361446882091853
+    ],
+    "t": 5.660157308759717,
+    "n": 191,
+    "reps": 4000,
+    "seed": 7
+  },
+  "exposure": 0.1559,
+  "benchmark": {
+    "buy_hold_sharpe": 0.596,
+    "buy_hold_cagr": 0.117
+  },
+  "conditional": {
+    "point": 58.48084685603176,
+    "ci_low": 25.43648785590559,
+    "ci_high": 93.73252694326486,
+    "p_value": 0.0005,
+    "n": 6299,
+    "block": 21,
+    "reps": 4000
+  },
+  "significance": {
+    "sharpe": 0.919,
+    "sharpe_t": 4.599,
+    "psr": 1.0,
+    "dsr": 0.9645,
+    "benchmark_sharpe": 0.553,
+    "min_track_record_years": 20.76,
+    "dsr_at_2000_trials": 0.8716
+  },
+  "max_drawdown": -0.227,
+  "tail": {
+    "worst_trade": -0.1157,
+    "worst_trade_dates": [
+      "2011-07-27",
+      "2011-08-10"
+    ],
+    "longest_losing_streak": 3,
+    "worst_intratrade_excursion": -0.1635,
+    "trades_3pct_underwater": 44
+  },
+  "sensitivity": {
+    "entry -85 hold 5": {
+      "trades": 275,
+      "mean_ret": 0.00498,
+      "profit_factor": 1.648
+    },
+    "entry -85 hold 10": {
+      "trades": 254,
+      "mean_ret": 0.00757,
+      "profit_factor": 2.151
+    },
+    "entry -85 hold 15": {
+      "trades": 249,
+      "mean_ret": 0.00802,
+      "profit_factor": 2.394
+    },
+    "entry -90 hold 5": {
+      "trades": 201,
+      "mean_ret": 0.00729,
+      "profit_factor": 2.063
+    },
+    "entry -90 hold 10": {
+      "trades": 191,
+      "mean_ret": 0.01014,
+      "profit_factor": 2.844
+    },
+    "entry -90 hold 15": {
+      "trades": 188,
+      "mean_ret": 0.01023,
+      "profit_factor": 2.941
+    },
+    "entry -95 hold 5": {
+      "trades": 115,
+      "mean_ret": 0.00739,
+      "profit_factor": 2.073
+    },
+    "entry -95 hold 10": {
+      "trades": 112,
+      "mean_ret": 0.01089,
+      "profit_factor": 2.954
+    },
+    "entry -95 hold 15": {
+      "trades": 110,
+      "mean_ret": 0.01137,
+      "profit_factor": 3.251
+    }
+  }
+}

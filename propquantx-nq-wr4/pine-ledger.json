@@ -1,0 +1,1372 @@
+{
+ "engine": {
+  "netProfit": 15061.280000000035,
+  "grossProfit": 22159.63000000003,
+  "grossLoss": 7098.349999999997,
+  "openProfit": 0,
+  "maxDrawdown": 2206.0499999999884,
+  "maxRunup": 15685.620000000039,
+  "equityPeak": 115096.32000000004
+ },
+ "stats": {
+  "trades": 191,
+  "openTrades": 0,
+  "wins": 147,
+  "losses": 44,
+  "winRate": 0.7696335078534031,
+  "grossProfit": 22159.63000000003,
+  "grossLoss": 7098.349999999997,
+  "profitFactor": 3.121800136651481,
+  "netProfit": 15061.280000000035,
+  "initialCapital": 100000,
+  "equityFinal": 115061.28000000003,
+  "returnPct": 0.15061280000000027,
+  "maxDrawdown": 2206.0499999999884,
+  "maxDrawdownPct": 0.019587475451837907,
+  "maxRunup": 15685.620000000039,
+  "sharpe": -0.5749346412830475,
+  "sortino": -0.6057975613303859,
+  "cagr": 0.5634993586835835,
+  "buyAndHoldPnl": 2352214.7408119924,
+  "maxContractsHeld": 1
+ },
+ "trades": [
+  {
+   "entryTime": 1048464000,
+   "exitTime": 1049241600,
+   "profit": 6.980000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1049846400,
+   "exitTime": 1050364800,
+   "profit": 28.480000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1052352000,
+   "exitTime": 1052697600,
+   "profit": 36.98000000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1053302400,
+   "exitTime": 1053993600,
+   "profit": 53.48000000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1056412800,
+   "exitTime": 1056585600,
+   "profit": 17.480000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1058400000,
+   "exitTime": 1058918400,
+   "profit": 12.980000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1060041600,
+   "exitTime": 1060646400,
+   "profit": 21.480000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1063152000,
+   "exitTime": 1063670400,
+   "profit": 40.48000000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1064361600,
+   "exitTime": 1064966400,
+   "profit": -9.019999999999982,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1066348800,
+   "exitTime": 1067299200,
+   "profit": 24.980000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1068422400,
+   "exitTime": 1069632000,
+   "profit": -6.019999999999982,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1070928000,
+   "exitTime": 1071100800,
+   "profit": 29.980000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1075161600,
+   "exitTime": 1076025600,
+   "profit": -30.519999999999982,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1078704000,
+   "exitTime": 1079481600,
+   "profit": -13.519999999999982,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1081987200,
+   "exitTime": 1082592000,
+   "profit": 22.980000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1086220800,
+   "exitTime": 1086566400,
+   "profit": 42.98000000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1087516800,
+   "exitTime": 1087862400,
+   "profit": 17.13000000000011,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1102377600,
+   "exitTime": 1102896000,
+   "profit": 24.480000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1104883200,
+   "exitTime": 1106006400,
+   "profit": 5.480000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1106092800,
+   "exitTime": 1107129600,
+   "profit": -23.519999999999982,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1107907200,
+   "exitTime": 1108339200,
+   "profit": 23.480000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1108598400,
+   "exitTime": 1109289600,
+   "profit": 1.9800000000000182,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1110931200,
+   "exitTime": 1112140800,
+   "profit": 7.480000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1118102400,
+   "exitTime": 1118966400,
+   "profit": 14.940000000000055,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1119484800,
+   "exitTime": 1120694400,
+   "profit": -20.019999999999982,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1123200000,
+   "exitTime": 1124409600,
+   "profit": -33.01999999999998,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1124841600,
+   "exitTime": 1125446400,
+   "profit": 13.980000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1126656000,
+   "exitTime": 1127865600,
+   "profit": -15.519999999999982,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1128470400,
+   "exitTime": 1129507200,
+   "profit": -31.519999999999982,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1133222400,
+   "exitTime": 1133395200,
+   "profit": 17.980000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1134950400,
+   "exitTime": 1135296000,
+   "profit": 15.480000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1135814400,
+   "exitTime": 1136246400,
+   "profit": 19.980000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1137715200,
+   "exitTime": 1138320000,
+   "profit": 31.980000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1138838400,
+   "exitTime": 1139961600,
+   "profit": -14.519999999999982,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1141862400,
+   "exitTime": 1142294400,
+   "profit": 37.98000000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1146441600,
+   "exitTime": 1146787200,
+   "profit": 22.230000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1147219200,
+   "exitTime": 1148428800,
+   "profit": -121.26999999999998,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1159747200,
+   "exitTime": 1159920000,
+   "profit": 39.98000000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1164585600,
+   "exitTime": 1165190400,
+   "profit": 19.480000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1165449600,
+   "exitTime": 1166659200,
+   "profit": 3.730000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1166745600,
+   "exitTime": 1167868800,
+   "profit": 43.23000000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1169078400,
+   "exitTime": 1169596800,
+   "profit": 4.230000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1171238400,
+   "exitTime": 1171411200,
+   "profit": 32.23000000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1172534400,
+   "exitTime": 1173312000,
+   "profit": -1.0199999999999818,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1175040000,
+   "exitTime": 1175558400,
+   "profit": 19.480000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1181088000,
+   "exitTime": 1181692800,
+   "profit": -6.769999999999982,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1182816000,
+   "exitTime": 1183334400,
+   "profit": 41.48000000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1185494400,
+   "exitTime": 1186531200,
+   "profit": 30.730000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1187049600,
+   "exitTime": 1187654400,
+   "profit": -0.01999999999998181,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1188259200,
+   "exitTime": 1188345600,
+   "profit": 48.23000000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1192752000,
+   "exitTime": 1193097600,
+   "profit": 57.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1194393600,
+   "exitTime": 1195603200,
+   "profit": -180.5200000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1197331200,
+   "exitTime": 1198108800,
+   "profit": -18.520000000000437,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1199059200,
+   "exitTime": 1200355200,
+   "profit": -197.7700000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1245110400,
+   "exitTime": 1245369600,
+   "profit": 19.75999999999999,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1246492800,
+   "exitTime": 1247443200,
+   "profit": -7.769999999999982,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1250467200,
+   "exitTime": 1250726400,
+   "profit": 42.73000000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1251763200,
+   "exitTime": 1252368000,
+   "profit": 54.73000000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1253750400,
+   "exitTime": 1254873600,
+   "profit": 3.480000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1256688000,
+   "exitTime": 1257379200,
+   "profit": 34.23000000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1262217600,
+   "exitTime": 1262563200,
+   "profit": 22.980000000000018,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1264032000,
+   "exitTime": 1265155200,
+   "profit": -60.51999999999998,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1265241600,
+   "exitTime": 1265846400,
+   "profit": 35.73000000000002,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1277164800,
+   "exitTime": 1278460800,
+   "profit": -93.76999999999998,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1289865600,
+   "exitTime": 1290384000,
+   "profit": 58.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1295568000,
+   "exitTime": 1295913600,
+   "profit": 27.229999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1298332800,
+   "exitTime": 1298851200,
+   "profit": 23.979999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1299628800,
+   "exitTime": 1300752000,
+   "profit": -58.27000000000044,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1305244800,
+   "exitTime": 1305763200,
+   "profit": -6.020000000000437,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1306195200,
+   "exitTime": 1306454400,
+   "profit": 25.729999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1307059200,
+   "exitTime": 1308268800,
+   "profit": -66.74000000000024,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1311724800,
+   "exitTime": 1312934400,
+   "profit": -277.77000000000044,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1320796800,
+   "exitTime": 1321315200,
+   "profit": 43.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1334534400,
+   "exitTime": 1335312000,
+   "profit": 35.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1336003200,
+   "exitTime": 1337212800,
+   "profit": -192.27000000000044,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1337299200,
+   "exitTime": 1338249600,
+   "profit": 86.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1338508800,
+   "exitTime": 1338940800,
+   "profit": 89.97999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1340236800,
+   "exitTime": 1340928000,
+   "profit": 52.97999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1343088000,
+   "exitTime": 1343347200,
+   "profit": 88.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1346284800,
+   "exitTime": 1346889600,
+   "profit": 66.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1348531200,
+   "exitTime": 1349308800,
+   "profit": 13.229999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1349654400,
+   "exitTime": 1350345600,
+   "profit": -17.270000000000437,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1350604800,
+   "exitTime": 1351728000,
+   "profit": 15.729999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1359936000,
+   "exitTime": 1360281600,
+   "profit": 55.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1369958400,
+   "exitTime": 1370822400,
+   "profit": 1.7299999999995634,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1370995200,
+   "exitTime": 1371513600,
+   "profit": 68.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1371686400,
+   "exitTime": 1372291200,
+   "profit": 7.979999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1374105600,
+   "exitTime": 1374796800,
+   "profit": 17.979999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1376524800,
+   "exitTime": 1377129600,
+   "profit": 25.729999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1377561600,
+   "exitTime": 1378252800,
+   "profit": 63.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1380067200,
+   "exitTime": 1380585600,
+   "profit": 40.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1381190400,
+   "exitTime": 1381449600,
+   "profit": 69.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1383782400,
+   "exitTime": 1384300800,
+   "profit": 77.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1384819200,
+   "exitTime": 1385078400,
+   "profit": 39.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1386720000,
+   "exitTime": 1387324800,
+   "profit": 37.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1388707200,
+   "exitTime": 1389139200,
+   "profit": 28.229999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1390521600,
+   "exitTime": 1391731200,
+   "profit": 20.729999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1394755200,
+   "exitTime": 1395100800,
+   "profit": 68.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1395792000,
+   "exitTime": 1396310400,
+   "profit": 72.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1397088000,
+   "exitTime": 1397606400,
+   "profit": 16.479999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1399334400,
+   "exitTime": 1399852800,
+   "profit": 51.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1406764800,
+   "exitTime": 1407715200,
+   "profit": 15.229999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1411430400,
+   "exitTime": 1412640000,
+   "profit": -85.77000000000044,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1412899200,
+   "exitTime": 1413763200,
+   "profit": 7.979999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1418169600,
+   "exitTime": 1418860800,
+   "profit": 32.97999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1419984000,
+   "exitTime": 1420675200,
+   "profit": -5.520000000000437,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1422403200,
+   "exitTime": 1422921600,
+   "profit": 86.97999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1425945600,
+   "exitTime": 1426464000,
+   "profit": 23.229999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1427241600,
+   "exitTime": 1428451200,
+   "profit": 46.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1433721600,
+   "exitTime": 1433894400,
+   "profit": 51.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1435104000,
+   "exitTime": 1436140800,
+   "profit": -98.02000000000044,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1436400000,
+   "exitTime": 1436745600,
+   "profit": 143.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1445385600,
+   "exitTime": 1445472000,
+   "profit": 148.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1447286400,
+   "exitTime": 1447804800,
+   "profit": 62.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1449792000,
+   "exitTime": 1450224000,
+   "profit": 118.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1460332800,
+   "exitTime": 1460505600,
+   "profit": 91.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1465776000,
+   "exitTime": 1466640000,
+   "profit": 31.229999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1473379200,
+   "exitTime": 1473897600,
+   "profit": 141.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1477526400,
+   "exitTime": 1478476800,
+   "profit": -36.27000000000044,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1480464000,
+   "exitTime": 1481068800,
+   "profit": 20.729999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1482883200,
+   "exitTime": 1483488000,
+   "profit": 4.729999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1490054400,
+   "exitTime": 1490659200,
+   "profit": 61.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1494979200,
+   "exitTime": 1495411200,
+   "profit": 118.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1498521600,
+   "exitTime": 1499644800,
+   "profit": 12.479999999999563,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1502928000,
+   "exitTime": 1503964800,
+   "profit": 64.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1517443200,
+   "exitTime": 1518480000,
+   "profit": -343.02000000000044,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1521676800,
+   "exitTime": 1522886400,
+   "profit": -96.77000000000044,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1530057600,
+   "exitTime": 1530489600,
+   "profit": 113.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1532908800,
+   "exitTime": 1533168000,
+   "profit": 180.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1537142400,
+   "exitTime": 1537401600,
+   "profit": 138.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1553212800,
+   "exitTime": 1554076800,
+   "profit": 124.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1557705600,
+   "exitTime": 1557964800,
+   "profit": 280.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1564963200,
+   "exitTime": 1565222400,
+   "profit": 345.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1565740800,
+   "exitTime": 1566172800,
+   "profit": 233.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1569974400,
+   "exitTime": 1570406400,
+   "profit": 188.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1580083200,
+   "exitTime": 1580342400,
+   "profit": 256.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1582502400,
+   "exitTime": 1583280000,
+   "profit": -199.52000000000044,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1591833600,
+   "exitTime": 1592265600,
+   "profit": 350.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1593129600,
+   "exitTime": 1593475200,
+   "profit": 276.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1595462400,
+   "exitTime": 1595980800,
+   "profit": 120.97999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1597104000,
+   "exitTime": 1597622400,
+   "profit": 403.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1599523200,
+   "exitTime": 1600128000,
+   "profit": 398.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1603843200,
+   "exitTime": 1604448000,
+   "profit": 625.2299999999996,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1613952000,
+   "exitTime": 1614556800,
+   "profit": 50.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1614729600,
+   "exitTime": 1615248000,
+   "profit": 101.97999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1616025600,
+   "exitTime": 1617148800,
+   "profit": 289.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1620000000,
+   "exitTime": 1620950400,
+   "profit": -408.02000000000044,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1626393600,
+   "exitTime": 1626825600,
+   "profit": 152.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1631232000,
+   "exitTime": 1631750400,
+   "profit": 71.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1632787200,
+   "exitTime": 1633478400,
+   "profit": -10.770000000000437,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1637884800,
+   "exitTime": 1638144000,
+   "profit": 334.7300000000014,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1638316800,
+   "exitTime": 1638835200,
+   "profit": 443.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1639353600,
+   "exitTime": 1639526400,
+   "profit": 200.97999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1639699200,
+   "exitTime": 1640131200,
+   "profit": 447.40999999999985,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1640908800,
+   "exitTime": 1641859200,
+   "profit": -494.77000000000044,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1642464000,
+   "exitTime": 1643587200,
+   "profit": -306.02000000000044,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1676937600,
+   "exitTime": 1677801600,
+   "profit": 209.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1678320000,
+   "exitTime": 1678838400,
+   "profit": 235.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1681257600,
+   "exitTime": 1681344000,
+   "profit": 252.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1682380800,
+   "exitTime": 1682553600,
+   "profit": 416.72999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1683072000,
+   "exitTime": 1683244800,
+   "profit": 211.97999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1686096000,
+   "exitTime": 1686528000,
+   "profit": 463.97999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1687737600,
+   "exitTime": 1688083200,
+   "profit": 475.47999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1689811200,
+   "exitTime": 1690502400,
+   "profit": 250.22999999999956,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1691107200,
+   "exitTime": 1692316800,
+   "profit": -615.0200000000004,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1695168000,
+   "exitTime": 1696204800,
+   "profit": -172.27000000000044,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1697760000,
+   "exitTime": 1698710400,
+   "profit": -178.77000000000044,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1704240000,
+   "exitTime": 1704672000,
+   "profit": 260.7300000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1706659200,
+   "exitTime": 1706832000,
+   "profit": 485.4800000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1710460800,
+   "exitTime": 1710892800,
+   "profit": 619.9800000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1712188800,
+   "exitTime": 1712793600,
+   "profit": 403.2300000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1713139200,
+   "exitTime": 1713916800,
+   "profit": -216.7699999999968,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1714521600,
+   "exitTime": 1714694400,
+   "profit": 557.4800000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1721174400,
+   "exitTime": 1722384000,
+   "profit": -497.2699999999968,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1725580800,
+   "exitTime": 1726012800,
+   "profit": 807.7300000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1730332800,
+   "exitTime": 1730851200,
+   "profit": 867.2300000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1734566400,
+   "exitTime": 1734998400,
+   "profit": 910.7300000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1735603200,
+   "exitTime": 1736121600,
+   "profit": 512.9800000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1740096000,
+   "exitTime": 1741305600,
+   "profit": -1454.5199999999968,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1755561600,
+   "exitTime": 1756166400,
+   "profit": 116.9800000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1762214400,
+   "exitTime": 1762732800,
+   "profit": 134.2300000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1763596800,
+   "exitTime": 1764028800,
+   "profit": 948.9800000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1765756800,
+   "exitTime": 1766361600,
+   "profit": 593.9800000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1767052800,
+   "exitTime": 1767657600,
+   "profit": 141.7300000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1768867200,
+   "exitTime": 1769126400,
+   "profit": 603.9800000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1770854400,
+   "exitTime": 1771545600,
+   "profit": 294.4800000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1782172800,
+   "exitTime": 1782691200,
+   "profit": 381.7300000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1784851200,
+   "exitTime": 1785715200,
+   "profit": 604.4800000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1787011200,
+   "exitTime": 1787788800,
+   "profit": 104.7300000000032,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1791936000,
+   "exitTime": 1793059200,
+   "profit": -375.7699999999968,
+   "direction": "long",
+   "size": 1
+  },
+  {
+   "entryTime": 1793577600,
+   "exitTime": 1794355200,
+   "profit": 340.7300000000032,
+   "direction": "long",
+   "size": 1
+  }
+ ]
+}

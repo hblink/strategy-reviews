@@ -1,0 +1,36 @@
+//@version=6
+// NQ 4-day Williams %R dip — @PropQuantX's rule, written out as stated.
+//
+//   buy the close when 4-day Williams %R < -90 and close > 200-day SMA
+//   sell the first close with %R > -20, or after 10 trading days
+//   no stop, no target, one position at a time
+//
+// process_orders_on_close makes the broker fill at the close of the signal bar,
+// which is what "buy at the close" means; without it Pine fills at the next open
+// and the measurement stops describing the rule.
+strategy("NQ 4-day Williams %R dip", overlay = true, process_orders_on_close = true,
+     initial_capital = 100000, default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 2.5,
+     slippage = 1)
+
+entryTh = input.float(-90.0, "Enter when %R below", minval = -100, maxval = 0)
+exitTh = input.float(-20.0, "Exit when %R above", minval = -100, maxval = 0)
+wrLen = input.int(4, "Williams %R length", minval = 2)
+trendLen = input.int(200, "Trend filter SMA", minval = 1)
+maxHold = input.int(10, "Maximum bars held", minval = 1)
+useTrend = input.bool(true, "Require close above the trend SMA")
+
+wr = ta.wpr(wrLen)
+trend = close > ta.sma(close, trendLen)
+flat = strategy.position_size == 0
+
+if wr < entryTh and (trend or not useTrend) and flat
+    strategy.entry("Long", strategy.long)
+
+if strategy.position_size > 0
+    held = bar_index - strategy.opentrades.entry_bar_index(0)
+    if wr > exitTh or held >= maxHold
+        strategy.close("Long", comment = wr > exitTh ? "bounce" : "time")
+
+plot(ta.sma(close, trendLen), "SMA", color = color.new(color.orange, 40))
+plotshape(wr < entryTh and trend and flat, "dip", shape.triangleup, location.belowbar, color.new(color.teal, 0), size = size.tiny)

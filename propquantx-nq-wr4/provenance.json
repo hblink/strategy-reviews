@@ -1,0 +1,62 @@
+{
+  "subject": "NQ 4-day Williams %R dip (PropQuantX rule)",
+  "kind": "reimplementation of a described rule, measured, with Pine parity",
+  "written": "2026-12-16",
+  "source_post": {
+    "author": "@PropQuantX",
+    "url": "https://x.com/PropQuantX/status/2133204046919909869",
+    "id": "2133204046919909869",
+    "posted": "2026-12-16T14:14:12Z",
+    "language": "en",
+    "retrieved_with": "getxapi skill (tweet detail, $0.001)",
+    "engagement": {"likes": 31, "retweets": 1, "replies": 2, "quotes": 0, "views": 1724},
+    "author_followers": 2381,
+    "attachments": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HZqokNrWQAAiaKA.jpg",
+        "sha256": "dea10c063decf690718dc743f0c0fb516210cd4caf69018989f075f7c103333e",
+        "md5": "3e2a4d4788d019f32d47ba5c3b5e4ee8",
+        "redistributed": false,
+        "note": "the author's own backtest image; its figures are quoted in claims.md and not republished here"
+      }
+    ],
+    "code": "none in the post; the script is behind a Discord invite and was not used",
+    "tradingview_link": "none"
+  },
+  "rule": {
+    "entry": "close > SMA(close,200) and Williams %R(4) < -90",
+    "exit": "first close with Williams %R(4) > -20, else 10 bars after entry",
+    "fills": "at the close of the signal bar (MOC), one position at a time, no stop",
+    "parameters": {"entry": -90, "exit": -20, "wr_length": 4, "sma_length": 200, "max_hold": 10}
+  },
+  "data": {
+    "primary": "NQ=F 1-day, Yahoo chart API (query1.finance.yahoo.com/v8/finance/chart), 6,304 bars, 2002-01-02..2026-12-15, last unclosed session dropped",
+    "cross_check": "^NDX 1-day, same endpoint, 6,279 bars, 236 trades, out-of-sample profit factor 2.85",
+    "why_yahoo": "the same upstream MarketView Terminal's chart route reads (server/market-data.mjs), so the bars are the terminal's bars, not a different feed"
+  },
+  "engine": {
+    "measurement": "nq_rule_check.py, Python 3.12, pandas/numpy, inference through marketview-research mvr.metrics (block bootstrap, PSR/DSR, drawdown)",
+    "parity": "MarketView Terminal Pine broker, server/pine.mjs, via scripts/pine-strategy.mjs with process_orders_on_close",
+    "terminal_repo": "hblink/marketview-terminal",
+    "terminal_revision": "434ae82b4f7a558eba5b9d95caa2e41e17fe887f",
+    "research_repo": "hblink/marketview-research",
+    "research_revision": "94c1326686a764f6d21659c6d757af86738d2d90"
+  },
+  "costs": {
+    "python_record": "none (gross)",
+    "pine_run": "commission $2.50 per contract per side, slippage 1 price point per side",
+    "effect": "profit factor 3.33 gross -> 3.12; net 16,020 points gross -> 15,061"
+  },
+  "hashes": {
+    "nq-wr4-dip.pine": "ef194ae4561a85dd4b92bab2",
+    "record.json": "80bfcdba636fbe6f3167f27b",
+    "trades.csv_rows": 191
+  },
+  "limits": [
+    "one instrument, one rule, one historical sample; not a forward test",
+    "the 2003-2017 'in sample' label is cosmetic: the parameters were chosen with the whole chart visible",
+    "dollar figures assume one contract held throughout, no compounding, no margin calls",
+    "costs at one tick and $2.50 a side are optimistic for an MOC fill on a -90 %R day"
+  ]
+}
