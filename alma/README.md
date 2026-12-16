@@ -157,7 +157,8 @@ node /home/ubuntu/marketview-terminal/parity_alma.mjs alma.csv
 node /home/ubuntu/marketview-terminal/alma_behaviour.mjs
 ```
 
-The harnesses live in the MarketView Terminal repo; this folder holds their outputs.
+Both harnesses are copied in, and import `evaluatePine` from MarketView Terminal's
+`server/pine.mjs`, so they run from this folder with the terminal checked out beside it.
 
 Hashes: `alma.pine` 3d5dd271…c838, `alma.csv` 17e070a2…74d5. The engine is MarketView
 Terminal's `server/pine.mjs`; its revision is recorded in [`provenance.json`](provenance.json)
@@ -177,3 +178,5 @@ so a later engine change can be separated from a later script change.
 | [`provenance.json`](provenance.json) | Sources, dates, hashes, engine revision |
 | [`research.md`](research.md) | The notes taken before the script was written, including the notebook's negative answer |
 | [`doctrine/`](doctrine/) | The two notebook answers, verbatim, with the question asked |
+| [`parity_alma.mjs`](parity_alma.mjs) | The parity harness, so the folder runs without the terminal repo |
+| [`alma_behaviour.mjs`](alma_behaviour.mjs) | The step, kernel and noise harness |
