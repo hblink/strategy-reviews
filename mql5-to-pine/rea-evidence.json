@@ -1,0 +1,83 @@
+{
+  "tool": "REA (reverse-engineer-anything) MCP server, Ghidra-backed native binary analysis",
+  "note": "Evidence ids are issued by the server and are the unit of citation: each one binds a tool, its parameters, an artifact digest and a normalized result. They were captured on 2026-12-17 and are reproduced verbatim.",
+  "evidence": [
+    {
+      "id": "ev_7424a611f787ae0e64423f4c2ce1655338e51458f680f179f9de48b04422128e",
+      "operation": "inspect_pe_imports",
+      "artifact": {
+        "name": "mt5setup.exe",
+        "bytes": 23784536,
+        "sha256": "a879492dd9d7b168d0538edd1c0dc5604ca43dc0951825b3501818e8b18f4c93"
+      },
+      "parameters": { "max_dlls": 256, "max_functions": 8192 },
+      "findings": [
+        "Eight DLLs only: WS2_32, CRYPT32, KERNEL32, USER32, GDI32, ADVAPI32, SHELL32, ole32.",
+        "WS2_32 imports are ordinal-based (111, 11, 22, 18, 10, 21, 2, 9, 16, 115, 116, 3, 19) mixed with named InetPtonW, WSAConnect, WSASocketW, WSARecv, WSASend, GetAddrInfoW, FreeAddrInfoW.",
+        "KERNEL32 carries the packer's process surface: OpenProcess, ReadProcessMemory, Thread32First, Thread32Next, SuspendThread, ResumeThread, GetThreadContext, CreateToolhelp32Snapshot, Module32FirstW, Module32NextW, IsDebuggerPresent, VirtualProtect, AddVectoredExceptionHandler, SetUnhandledExceptionFilter.",
+        "ADVAPI32 imports are registry and service control (RegCreateKeyExW, RegSetValueExW, OpenSCManagerW, QueryServiceStatus), i.e. installer work, not compiler work."
+      ]
+    },
+    {
+      "id": "ev_12703a14d5e5ab45be7a52fe667dceed04a5d8770252877498c5674906b4a1d7",
+      "operation": "inspect_binary_hardening",
+      "artifact": { "name": "mt5setup.exe", "sha256": "a879492dd9d7b168d0538edd1c0dc5604ca43dc0951825b3501818e8b18f4c93" },
+      "findings": [
+        "format pe, architecture x86_64, machine 34404.",
+        "dynamic_base enabled (DllCharacteristics 0x40), high_entropy_va enabled (0x20), nx_compat enabled (0x100), force_integrity disabled, no_seh disabled.",
+        "guard_cf disabled at the DllCharacteristics level, while GuardFlags claims IMAGE_GUARD_CF_INSTRUMENTED - a linker claim, and the tool says so.",
+        "authenticode_present enabled (security directory address and size both nonzero); debug_record_present enabled."
+      ],
+      "limitation_quoted": "This inspection reads headers, program tables, dynamic symbols, and imports. It does not execute the image or assess exploitability."
+    },
+    {
+      "id": "ev_4912d0371b7e180d12c8541a136a17215a5616be13513e53cb4498596d84e70e",
+      "operation": "inspect_pe_certificates",
+      "artifact": { "name": "mt5setup.exe", "sha256": "a879492dd9d7b168d0538edd1c0dc5604ca43dc0951825b3501818e8b18f4c93" },
+      "findings": [
+        "One PKCS#7 entry at file offset 23774512, 10024 bytes, revision 512, certificate type 2 (pkcs7), signedData, digest algorithm sha256.",
+        "Signer certificate: subject countryName=CY, locality=Limassol, organizationName=MetaQuotes Ltd, commonName=MetaQuotes Ltd; serial 04390a4c5f8906a1d7052c1768d45047; issuer DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1; validity 2023-02-24 to 2026-02-23.",
+        "Signer digest algorithm sha256, signature algorithm rsaEncryption; authenticated attributes present; unsigned attribute OID 1.2.840.113549.1.9.6 present, which is the countersignature slot that carries the RFC 3161 timestamp.",
+        "Chain in the blob: DigiCert Trusted Root G4, DigiCert Trusted G4 RSA4096 SHA256 TimeStamping CA, DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, DigiCert Timestamp 2024, MetaQuotes Ltd."
+      ],
+      "limitation_quoted": "This workflow does not verify signatures, certificate chains, timestamps, or Authenticode digest coverage of image bytes."
+    },
+    {
+      "id": "ev_fd1dc699f1a56d1076f2eff7cd670075563a5cabddf0ef79caa71f0e51a5d375",
+      "operation": "inspect_byte_entropy (summary view)",
+      "parent_evidence": "ev_31578a8156da53f5abbf3df59cd9ef43bc428b63ff7fe2221de82eec8a5b9223",
+      "artifact": {
+        "name": "ZoneRecovery.ex5",
+        "bytes": 43256,
+        "sha256": "3c13cffd051e33d94e481628760cb78fc1ef375c9dd796d0b06e3107117f7913"
+      },
+      "findings": [
+        "file_entropy 7.9736 over 43256 bytes with a 4096-byte block, 11 blocks examined.",
+        "run_count 1: a single high-entropy run from offset 0 to offset 43256 - the whole file, header included, classifies as high.",
+        "Thresholds used by the tool: high 7.2, low 1.0."
+      ],
+      "limitation_quoted": "Entropy does not prove encryption; compressed and encrypted bytes cannot be distinguished by this measure."
+    },
+    {
+      "id": "ev_5e90fc82ba02a2b268caf024f76294e4cff0ba3378a6537dd6f0f81c0ed9aa62",
+      "operation": "inspect_byte_entropy (summary view)",
+      "parent_evidence": "ev_1db8e7e360627a7db618b971d1340d5d356b203975cb3c4f942aa105b729d479",
+      "artifact": {
+        "name": "AutoLot20PipScalper_v2.ex5",
+        "bytes": 36812,
+        "sha256": "18c3ad29fbcbb5d97d3598eee804c5ef61f5d6c19411c1e60781a45676e4d54e"
+      },
+      "findings": [
+        "file_entropy 7.9661 over 36812 bytes with a 4096-byte block, 9 blocks examined.",
+        "run_count 1: a single high-entropy run covering the whole file."
+      ]
+    }
+  ],
+  "coverage_gap": {
+    "statement": "REA has no EX5 loader, so the compiled expert advisors could not be disassembled: the tool parsed them as opaque files (entropy, strings) and nothing more.",
+    "tracking": [
+      "https://github.com/morluto/rea/issues/5185 (EX5 analysis request)",
+      "https://github.com/NationalSecurityAgency/ghidra/issues/1173 (EX5 loader request)"
+    ]
+  }
+}

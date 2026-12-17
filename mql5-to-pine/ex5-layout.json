@@ -1,0 +1,1649 @@
+{
+  "what_this_is": "Differential layout of the recoverable EX5 container header. Not an opcode table: the body is a single high-entropy run.",
+  "files": [
+    {
+      "file": "ZoneRecovery.ex5",
+      "bytes": 43256,
+      "sha256": "3c13cffd051e33d94e481628760cb78fc1ef375c9dd796d0b06e3107117f7913",
+      "magic": "EX5",
+      "format_version": 2,
+      "entropy": 7.9736,
+      "build_constants": [
+        {
+          "offset": 0,
+          "size": 4,
+          "hex": "45583502",
+          "uint_le": 37050437,
+          "meaning": "magic 'EX5' + container format version byte"
+        },
+        {
+          "offset": 4,
+          "size": 4,
+          "hex": "7100fc17",
+          "uint_le": 402391153,
+          "meaning": "build id"
+        },
+        {
+          "offset": 8,
+          "size": 4,
+          "hex": "40040000",
+          "uint_le": 1088,
+          "meaning": "header block length in bytes"
+        },
+        {
+          "offset": 12,
+          "size": 4,
+          "hex": "00000100",
+          "uint_le": 65536,
+          "meaning": "format flags"
+        },
+        {
+          "offset": 16,
+          "size": 4,
+          "hex": "e4040000",
+          "uint_le": 1252,
+          "meaning": "code page of embedded property strings"
+        },
+        {
+          "offset": 64,
+          "size": 4,
+          "hex": "0e000000",
+          "uint_le": 14,
+          "meaning": "property record count"
+        },
+        {
+          "offset": 88,
+          "size": 4,
+          "hex": "00040000",
+          "uint_le": 1024,
+          "meaning": "string table offset hint"
+        },
+        {
+          "offset": 96,
+          "size": 4,
+          "hex": "610f0000",
+          "uint_le": 3937,
+          "meaning": "compiler build word"
+        },
+        {
+          "offset": 100,
+          "size": 4,
+          "hex": "610f0000",
+          "uint_le": 3937,
+          "meaning": "compiler build word (repeat)"
+        }
+      ],
+      "per_file_blocks": [
+        {
+          "offset": 32,
+          "size": 16,
+          "hex": "f3b9ebe0e52f9588d38213cb8d94ea12",
+          "entropy": 4.0,
+          "meaning": "per-file random block (salt/key material)"
+        },
+        {
+          "offset": 128,
+          "size": 32,
+          "hex": "c6fad7696e751771330c6aee10674fb7818e60bea3db308cc6a145c86a711397",
+          "entropy": 4.812,
+          "meaning": "per-file random block (salt/key material)"
+        }
+      ],
+      "compile_timestamp": {
+        "offset": 160,
+        "uint_le": 1792135380,
+        "utc": "2026-10-16T07:23:00+00:00"
+      },
+      "utf16_strings": [
+        {
+          "offset": 680,
+          "text": "1.00"
+        }
+      ],
+      "ascii_strings": [
+        {
+          "offset": 762,
+          "text": "\\Zp{y =Vb"
+        },
+        {
+          "offset": 919,
+          "text": "/,c*k\"s|"
+        },
+        {
+          "offset": 1341,
+          "text": "O\\~(8"
+        },
+        {
+          "offset": 1442,
+          "text": "\"W/Oh"
+        },
+        {
+          "offset": 1711,
+          "text": "gi7#X"
+        },
+        {
+          "offset": 1815,
+          "text": ".|2x|"
+        },
+        {
+          "offset": 1894,
+          "text": "4e$=<"
+        },
+        {
+          "offset": 2170,
+          "text": "8_$hB"
+        },
+        {
+          "offset": 2263,
+          "text": "Eas]H"
+        },
+        {
+          "offset": 2290,
+          "text": "zq=wfb"
+        },
+        {
+          "offset": 2444,
+          "text": "#3\"Q*I0k"
+        },
+        {
+          "offset": 2749,
+          "text": ",k&pU"
+        },
+        {
+          "offset": 2770,
+          "text": "|Wdug"
+        },
+        {
+          "offset": 3387,
+          "text": "q%1kN6K_"
+        },
+        {
+          "offset": 3411,
+          "text": "4i;Bg"
+        },
+        {
+          "offset": 3763,
+          "text": ".v/{eW`"
+        },
+        {
+          "offset": 3784,
+          "text": "uh}05"
+        },
+        {
+          "offset": 3802,
+          "text": "pTIP."
+        },
+        {
+          "offset": 3967,
+          "text": "Idff="
+        },
+        {
+          "offset": 4341,
+          "text": "%~UMF"
+        },
+        {
+          "offset": 4663,
+          "text": "%4gfd"
+        },
+        {
+          "offset": 4707,
+          "text": "\"q;#&"
+        },
+        {
+          "offset": 4827,
+          "text": "cM4:c"
+        },
+        {
+          "offset": 5033,
+          "text": "Ki7R&u"
+        },
+        {
+          "offset": 5105,
+          "text": "WK_dR"
+        },
+        {
+          "offset": 5461,
+          "text": "gSs*bP"
+        },
+        {
+          "offset": 5661,
+          "text": ".>K\"E"
+        },
+        {
+          "offset": 5708,
+          "text": " BwSqPit"
+        },
+        {
+          "offset": 6042,
+          "text": "K{r$U2"
+        },
+        {
+          "offset": 6217,
+          "text": "E\\DneA"
+        },
+        {
+          "offset": 6292,
+          "text": "V)u7)"
+        },
+        {
+          "offset": 6626,
+          "text": ",<SR}"
+        },
+        {
+          "offset": 6807,
+          "text": "|94Rx"
+        },
+        {
+          "offset": 7308,
+          "text": "Z,1w4"
+        },
+        {
+          "offset": 7562,
+          "text": "J.YsG"
+        },
+        {
+          "offset": 7927,
+          "text": "T?l\"M"
+        },
+        {
+          "offset": 8019,
+          "text": "Bn!^>"
+        },
+        {
+          "offset": 8138,
+          "text": "54%{w"
+        },
+        {
+          "offset": 8393,
+          "text": "+|wOyTf"
+        },
+        {
+          "offset": 8656,
+          "text": "?;b'>"
+        },
+        {
+          "offset": 8734,
+          "text": ")Ni^|r"
+        },
+        {
+          "offset": 8758,
+          "text": ";wM2_A"
+        },
+        {
+          "offset": 9725,
+          "text": "Aw$mG"
+        },
+        {
+          "offset": 9944,
+          "text": "T&/9D"
+        },
+        {
+          "offset": 10076,
+          "text": "=R#?5g"
+        },
+        {
+          "offset": 10460,
+          "text": "CX\"b;=kU"
+        },
+        {
+          "offset": 10492,
+          "text": "oB+n\\"
+        },
+        {
+          "offset": 10967,
+          "text": "J'sP*k"
+        },
+        {
+          "offset": 11169,
+          "text": "P5F\"b"
+        },
+        {
+          "offset": 11215,
+          "text": "'0,Bw+"
+        },
+        {
+          "offset": 11689,
+          "text": "){I_t"
+        },
+        {
+          "offset": 11767,
+          "text": "^K/~cfD"
+        },
+        {
+          "offset": 12071,
+          "text": "16_S0"
+        },
+        {
+          "offset": 12203,
+          "text": "04||`"
+        },
+        {
+          "offset": 12737,
+          "text": "8;5?_"
+        },
+        {
+          "offset": 12894,
+          "text": "0+LRh"
+        },
+        {
+          "offset": 12917,
+          "text": "$TTJMR="
+        },
+        {
+          "offset": 13011,
+          "text": " ?&pHpS"
+        },
+        {
+          "offset": 13197,
+          "text": "-K5y-"
+        },
+        {
+          "offset": 13375,
+          "text": "jD^/?"
+        },
+        {
+          "offset": 13455,
+          "text": "DE<TE"
+        },
+        {
+          "offset": 13486,
+          "text": "=2{r@"
+        },
+        {
+          "offset": 13775,
+          "text": ")a[P2"
+        },
+        {
+          "offset": 14108,
+          "text": "NTKqiZ"
+        },
+        {
+          "offset": 14221,
+          "text": "_>8G!"
+        },
+        {
+          "offset": 14262,
+          "text": "O&m/a"
+        },
+        {
+          "offset": 14268,
+          "text": "\";2eZ"
+        },
+        {
+          "offset": 14286,
+          "text": "vV Jk;"
+        },
+        {
+          "offset": 14349,
+          "text": "GACYj"
+        },
+        {
+          "offset": 14366,
+          "text": "xfXy4"
+        },
+        {
+          "offset": 14380,
+          "text": "VR|k{"
+        },
+        {
+          "offset": 14450,
+          "text": "'6%='PQ"
+        },
+        {
+          "offset": 14514,
+          "text": ",Mf?&"
+        },
+        {
+          "offset": 14712,
+          "text": ")YM+:S"
+        },
+        {
+          "offset": 14859,
+          "text": "tqj!\\"
+        },
+        {
+          "offset": 15313,
+          "text": "xk1=EeJ"
+        },
+        {
+          "offset": 15369,
+          "text": "`cc|\\"
+        },
+        {
+          "offset": 15396,
+          "text": "FG4|5"
+        },
+        {
+          "offset": 15442,
+          "text": "2ClfS"
+        },
+        {
+          "offset": 16197,
+          "text": "'f>O^"
+        },
+        {
+          "offset": 16314,
+          "text": "pP+fF"
+        },
+        {
+          "offset": 16719,
+          "text": "v@ObU"
+        },
+        {
+          "offset": 16973,
+          "text": "`@|[."
+        },
+        {
+          "offset": 17334,
+          "text": "&xz;G"
+        },
+        {
+          "offset": 17516,
+          "text": "ia0C+/;v"
+        },
+        {
+          "offset": 17551,
+          "text": "=<}Nv"
+        },
+        {
+          "offset": 18117,
+          "text": "kgk2,D4S"
+        },
+        {
+          "offset": 18165,
+          "text": "E6S|5"
+        },
+        {
+          "offset": 18190,
+          "text": ".Qo1%'"
+        },
+        {
+          "offset": 18522,
+          "text": ":qv9+"
+        },
+        {
+          "offset": 18657,
+          "text": "CncIL"
+        },
+        {
+          "offset": 19083,
+          "text": "-U@yli"
+        },
+        {
+          "offset": 19404,
+          "text": "WdPo1"
+        },
+        {
+          "offset": 19724,
+          "text": "x9 S$9-"
+        },
+        {
+          "offset": 19732,
+          "text": "Uq= 'M9"
+        },
+        {
+          "offset": 19855,
+          "text": "S.G@'"
+        },
+        {
+          "offset": 20208,
+          "text": "z\"[cC"
+        },
+        {
+          "offset": 20259,
+          "text": "3Z>EA"
+        },
+        {
+          "offset": 20469,
+          "text": "62.nV"
+        },
+        {
+          "offset": 20734,
+          "text": "UJZHj"
+        },
+        {
+          "offset": 20750,
+          "text": "_<he(p_I"
+        },
+        {
+          "offset": 20812,
+          "text": "\"(jhF"
+        },
+        {
+          "offset": 20831,
+          "text": "S'=u.Y2"
+        },
+        {
+          "offset": 20912,
+          "text": "Wkd;E"
+        },
+        {
+          "offset": 21199,
+          "text": "|sZ$'"
+        },
+        {
+          "offset": 21237,
+          "text": "6to3aU"
+        },
+        {
+          "offset": 21896,
+          "text": "s-\"=z"
+        },
+        {
+          "offset": 21969,
+          "text": "PUw`J"
+        },
+        {
+          "offset": 22116,
+          "text": "JS~.["
+        },
+        {
+          "offset": 22271,
+          "text": "&11He"
+        },
+        {
+          "offset": 22477,
+          "text": "joE`c"
+        },
+        {
+          "offset": 22683,
+          "text": "g FzG "
+        },
+        {
+          "offset": 23015,
+          "text": "\\ROJ&"
+        },
+        {
+          "offset": 23552,
+          "text": "MQF<Tj"
+        },
+        {
+          "offset": 23778,
+          "text": "y!C}n"
+        },
+        {
+          "offset": 23972,
+          "text": "$upe "
+        },
+        {
+          "offset": 23988,
+          "text": "_'s-;"
+        },
+        {
+          "offset": 24089,
+          "text": "W?e2R"
+        },
+        {
+          "offset": 24217,
+          "text": "x^RI+"
+        },
+        {
+          "offset": 24573,
+          "text": "h1?Or"
+        },
+        {
+          "offset": 24681,
+          "text": "k0E|h"
+        },
+        {
+          "offset": 24948,
+          "text": ",b>vxh|"
+        },
+        {
+          "offset": 25000,
+          "text": "V[k\"sj"
+        },
+        {
+          "offset": 25310,
+          "text": ">YE5AX<'<"
+        },
+        {
+          "offset": 26167,
+          "text": "or4n3"
+        },
+        {
+          "offset": 26247,
+          "text": "ojS%;et"
+        },
+        {
+          "offset": 26302,
+          "text": "i{~u5"
+        },
+        {
+          "offset": 26438,
+          "text": "~w'D^="
+        },
+        {
+          "offset": 26711,
+          "text": "iM@[M"
+        },
+        {
+          "offset": 26989,
+          "text": "3J,;`"
+        },
+        {
+          "offset": 27029,
+          "text": "p+=ni"
+        },
+        {
+          "offset": 27168,
+          "text": "o%`GZ"
+        },
+        {
+          "offset": 27342,
+          "text": "eEr9#"
+        },
+        {
+          "offset": 27638,
+          "text": "}fb71bd"
+        },
+        {
+          "offset": 27948,
+          "text": "a(u\"X"
+        },
+        {
+          "offset": 28068,
+          "text": "VcG#?Shd@O"
+        },
+        {
+          "offset": 28139,
+          "text": "uOAP>"
+        },
+        {
+          "offset": 28207,
+          "text": "3SS| B"
+        },
+        {
+          "offset": 28246,
+          "text": "-eIf*q"
+        },
+        {
+          "offset": 28277,
+          "text": "y{$C\"T"
+        },
+        {
+          "offset": 28973,
+          "text": "K'$Y_"
+        },
+        {
+          "offset": 29235,
+          "text": "(@*@%"
+        },
+        {
+          "offset": 29343,
+          "text": "`-m!k"
+        },
+        {
+          "offset": 29578,
+          "text": "nBh9d"
+        },
+        {
+          "offset": 29852,
+          "text": ";.r~Ed"
+        },
+        {
+          "offset": 29862,
+          "text": "ku|8~p"
+        },
+        {
+          "offset": 29914,
+          "text": "=U^%IA"
+        },
+        {
+          "offset": 29945,
+          "text": "h'+]T,"
+        },
+        {
+          "offset": 30103,
+          "text": "eUX>n1"
+        },
+        {
+          "offset": 30202,
+          "text": "2D&A]"
+        },
+        {
+          "offset": 30208,
+          "text": ".<3*@"
+        },
+        {
+          "offset": 30298,
+          "text": "w2AIO"
+        },
+        {
+          "offset": 30312,
+          "text": "Q3k\\5"
+        },
+        {
+          "offset": 31051,
+          "text": "0E.05#1"
+        },
+        {
+          "offset": 31081,
+          "text": "XYuG#="
+        },
+        {
+          "offset": 31112,
+          "text": "81.~*"
+        },
+        {
+          "offset": 31525,
+          "text": "U'x|)"
+        },
+        {
+          "offset": 31532,
+          "text": "t^{ K"
+        },
+        {
+          "offset": 31551,
+          "text": "eJnj3"
+        },
+        {
+          "offset": 31762,
+          "text": "^EjtF"
+        },
+        {
+          "offset": 31945,
+          "text": ";e%)l"
+        },
+        {
+          "offset": 32238,
+          "text": "ISs{@O"
+        },
+        {
+          "offset": 32981,
+          "text": "T.b%Q"
+        },
+        {
+          "offset": 33907,
+          "text": "(<E&Gy"
+        },
+        {
+          "offset": 34193,
+          "text": "?`.S<"
+        },
+        {
+          "offset": 34443,
+          "text": "+TOBI]"
+        },
+        {
+          "offset": 34623,
+          "text": ":O`hJ'"
+        },
+        {
+          "offset": 34650,
+          "text": "EaCpB"
+        },
+        {
+          "offset": 34866,
+          "text": "N#&7i"
+        },
+        {
+          "offset": 34977,
+          "text": "rs*<E"
+        },
+        {
+          "offset": 35439,
+          "text": "f .wd"
+        },
+        {
+          "offset": 35728,
+          "text": "'+#uh"
+        },
+        {
+          "offset": 35998,
+          "text": "W#q@A"
+        },
+        {
+          "offset": 36049,
+          "text": "T(wskzW"
+        },
+        {
+          "offset": 36120,
+          "text": "o\\,\"@&"
+        },
+        {
+          "offset": 36216,
+          "text": "\\R|j4n"
+        },
+        {
+          "offset": 36394,
+          "text": "T3uH#P<"
+        },
+        {
+          "offset": 36457,
+          "text": "SSVfU"
+        },
+        {
+          "offset": 36551,
+          "text": "MeZ{z"
+        },
+        {
+          "offset": 36643,
+          "text": "}x:&K]"
+        },
+        {
+          "offset": 36715,
+          "text": "jtMmP"
+        },
+        {
+          "offset": 36854,
+          "text": "mDa*3"
+        },
+        {
+          "offset": 37420,
+          "text": "G]V%9"
+        },
+        {
+          "offset": 37444,
+          "text": "o@@MH"
+        },
+        {
+          "offset": 37538,
+          "text": "CSk7/i"
+        },
+        {
+          "offset": 37589,
+          "text": "Q6QT6<"
+        },
+        {
+          "offset": 37698,
+          "text": ":H%&a"
+        },
+        {
+          "offset": 38095,
+          "text": "7$S@v"
+        },
+        {
+          "offset": 38210,
+          "text": "GR/0Y"
+        },
+        {
+          "offset": 38551,
+          "text": "SP;Dx"
+        },
+        {
+          "offset": 38623,
+          "text": "Dqf5?"
+        },
+        {
+          "offset": 38721,
+          "text": "$mtQR{"
+        },
+        {
+          "offset": 38869,
+          "text": "mRmpRX"
+        },
+        {
+          "offset": 39025,
+          "text": "3Ezkiv"
+        },
+        {
+          "offset": 39216,
+          "text": "R|J9/nx"
+        },
+        {
+          "offset": 39341,
+          "text": "p>0JuC\""
+        },
+        {
+          "offset": 39440,
+          "text": "!1mgB{"
+        },
+        {
+          "offset": 39581,
+          "text": "OqZ!<}"
+        },
+        {
+          "offset": 39600,
+          "text": "NyG>4s}"
+        },
+        {
+          "offset": 39649,
+          "text": ">Y({]"
+        },
+        {
+          "offset": 39775,
+          "text": "eA]xO"
+        },
+        {
+          "offset": 39913,
+          "text": "'zgt<"
+        },
+        {
+          "offset": 40543,
+          "text": "uA_zI"
+        },
+        {
+          "offset": 40689,
+          "text": "d8mvt@"
+        },
+        {
+          "offset": 40817,
+          "text": "]3hqoE"
+        },
+        {
+          "offset": 40881,
+          "text": "2P;1pz"
+        },
+        {
+          "offset": 41410,
+          "text": "XoLMv"
+        },
+        {
+          "offset": 41728,
+          "text": "Nmn!Oz"
+        },
+        {
+          "offset": 42049,
+          "text": "gep()6"
+        },
+        {
+          "offset": 42178,
+          "text": "T_<=f"
+        },
+        {
+          "offset": 42325,
+          "text": "N3NQ39"
+        },
+        {
+          "offset": 42353,
+          "text": "v;pcas"
+        },
+        {
+          "offset": 42690,
+          "text": "[jGHq"
+        },
+        {
+          "offset": 42801,
+          "text": "3Q<2q{"
+        },
+        {
+          "offset": 42837,
+          "text": "[@[^@F"
+        },
+        {
+          "offset": 42946,
+          "text": "P[89b"
+        },
+        {
+          "offset": 43052,
+          "text": "h:@2)"
+        }
+      ],
+      "block_entropy": {
+        "block_size": 4096,
+        "blocks": 11,
+        "min": 7.2671,
+        "max": 7.9582,
+        "mean": 7.8876,
+        "low_entropy_blocks": [
+          0
+        ]
+      }
+    },
+    {
+      "file": "AutoLot20PipScalper_v2.ex5",
+      "bytes": 36812,
+      "sha256": "18c3ad29fbcbb5d97d3598eee804c5ef61f5d6c19411c1e60781a45676e4d54e",
+      "magic": "EX5",
+      "format_version": 2,
+      "entropy": 7.9661,
+      "build_constants": [
+        {
+          "offset": 0,
+          "size": 4,
+          "hex": "45583502",
+          "uint_le": 37050437,
+          "meaning": "magic 'EX5' + container format version byte"
+        },
+        {
+          "offset": 4,
+          "size": 4,
+          "hex": "7100fc17",
+          "uint_le": 402391153,
+          "meaning": "build id"
+        },
+        {
+          "offset": 8,
+          "size": 4,
+          "hex": "40040000",
+          "uint_le": 1088,
+          "meaning": "header block length in bytes"
+        },
+        {
+          "offset": 12,
+          "size": 4,
+          "hex": "00000100",
+          "uint_le": 65536,
+          "meaning": "format flags"
+        },
+        {
+          "offset": 16,
+          "size": 4,
+          "hex": "e4040000",
+          "uint_le": 1252,
+          "meaning": "code page of embedded property strings"
+        },
+        {
+          "offset": 64,
+          "size": 4,
+          "hex": "0e000000",
+          "uint_le": 14,
+          "meaning": "property record count"
+        },
+        {
+          "offset": 88,
+          "size": 4,
+          "hex": "00040000",
+          "uint_le": 1024,
+          "meaning": "string table offset hint"
+        },
+        {
+          "offset": 96,
+          "size": 4,
+          "hex": "610f0000",
+          "uint_le": 3937,
+          "meaning": "compiler build word"
+        },
+        {
+          "offset": 100,
+          "size": 4,
+          "hex": "610f0000",
+          "uint_le": 3937,
+          "meaning": "compiler build word (repeat)"
+        }
+      ],
+      "per_file_blocks": [
+        {
+          "offset": 32,
+          "size": 16,
+          "hex": "885fc753746974357522336dd628132f",
+          "entropy": 3.875,
+          "meaning": "per-file random block (salt/key material)"
+        },
+        {
+          "offset": 128,
+          "size": 32,
+          "hex": "2c2e7d51087edcd8fceb88d0fdcb044f9f490c2ad3249fee4276c0eb6a348380",
+          "entropy": 4.875,
+          "meaning": "per-file random block (salt/key material)"
+        }
+      ],
+      "compile_timestamp": {
+        "offset": 160,
+        "uint_le": 1790016267,
+        "utc": "2026-09-21T18:44:27+00:00"
+      },
+      "utf16_strings": [
+        {
+          "offset": 168,
+          "text": "NAK"
+        },
+        {
+          "offset": 680,
+          "text": "2.00"
+        }
+      ],
+      "ascii_strings": [
+        {
+          "offset": 35,
+          "text": "Stit5u\"3m"
+        },
+        {
+          "offset": 1099,
+          "text": "*lqR _}"
+        },
+        {
+          "offset": 1255,
+          "text": ">;lc^"
+        },
+        {
+          "offset": 1344,
+          "text": "3n8jJ"
+        },
+        {
+          "offset": 1558,
+          "text": "9-nV,q"
+        },
+        {
+          "offset": 1973,
+          "text": ":E6N\\"
+        },
+        {
+          "offset": 1995,
+          "text": "V+:8n"
+        },
+        {
+          "offset": 2250,
+          "text": "%3PFy"
+        },
+        {
+          "offset": 2396,
+          "text": "+T( ."
+        },
+        {
+          "offset": 2469,
+          "text": "Tr;jW"
+        },
+        {
+          "offset": 2528,
+          "text": "DPJn/"
+        },
+        {
+          "offset": 2583,
+          "text": "'%k]Y'NS"
+        },
+        {
+          "offset": 2705,
+          "text": "x.z$MJ8"
+        },
+        {
+          "offset": 3318,
+          "text": "fMuDK"
+        },
+        {
+          "offset": 3383,
+          "text": "rVu))"
+        },
+        {
+          "offset": 3419,
+          "text": "bl1i["
+        },
+        {
+          "offset": 3430,
+          "text": "-g/f}&v"
+        },
+        {
+          "offset": 3498,
+          "text": "w:t`,"
+        },
+        {
+          "offset": 4113,
+          "text": "|x^5-"
+        },
+        {
+          "offset": 4569,
+          "text": "C$gT4-"
+        },
+        {
+          "offset": 4801,
+          "text": "ay`yS("
+        },
+        {
+          "offset": 4872,
+          "text": "cuPIi"
+        },
+        {
+          "offset": 5449,
+          "text": "(CR4/x"
+        },
+        {
+          "offset": 5965,
+          "text": "aK=/'"
+        },
+        {
+          "offset": 6242,
+          "text": "0+$2}<"
+        },
+        {
+          "offset": 6389,
+          "text": "52O|;^"
+        },
+        {
+          "offset": 6574,
+          "text": "k@+:<j"
+        },
+        {
+          "offset": 7053,
+          "text": "R,XLT."
+        },
+        {
+          "offset": 7213,
+          "text": "]tgO6`M3"
+        },
+        {
+          "offset": 7907,
+          "text": "ojW!5u,"
+        },
+        {
+          "offset": 8010,
+          "text": "cGFj."
+        },
+        {
+          "offset": 8131,
+          "text": "qh7,d'"
+        },
+        {
+          "offset": 8878,
+          "text": ".e.sm"
+        },
+        {
+          "offset": 9578,
+          "text": "F(_p/"
+        },
+        {
+          "offset": 9617,
+          "text": "(^Vc."
+        },
+        {
+          "offset": 9804,
+          "text": "Kp}#H"
+        },
+        {
+          "offset": 9823,
+          "text": ") LGJ"
+        },
+        {
+          "offset": 10122,
+          "text": "Nva>C"
+        },
+        {
+          "offset": 10231,
+          "text": "y+o)^"
+        },
+        {
+          "offset": 10725,
+          "text": "G)+DY"
+        },
+        {
+          "offset": 11193,
+          "text": "&J0Ac"
+        },
+        {
+          "offset": 11384,
+          "text": "6^Jgz"
+        },
+        {
+          "offset": 11527,
+          "text": "u5$[}"
+        },
+        {
+          "offset": 12432,
+          "text": "#^b(:"
+        },
+        {
+          "offset": 13007,
+          "text": "4;;K@"
+        },
+        {
+          "offset": 13053,
+          "text": "vk+WW"
+        },
+        {
+          "offset": 13440,
+          "text": "(=M@x"
+        },
+        {
+          "offset": 13606,
+          "text": "'K'5I"
+        },
+        {
+          "offset": 13620,
+          "text": "cyrKel"
+        },
+        {
+          "offset": 14892,
+          "text": "A.8zQ"
+        },
+        {
+          "offset": 15033,
+          "text": "N'V{L|"
+        },
+        {
+          "offset": 15332,
+          "text": "p3x^v"
+        },
+        {
+          "offset": 15350,
+          "text": "^LV:z2"
+        },
+        {
+          "offset": 15478,
+          "text": "=QqxA"
+        },
+        {
+          "offset": 15525,
+          "text": "e_op8Y"
+        },
+        {
+          "offset": 15595,
+          "text": "By>jQ"
+        },
+        {
+          "offset": 15722,
+          "text": "\"Gz#B"
+        },
+        {
+          "offset": 15837,
+          "text": "@Ci^v"
+        },
+        {
+          "offset": 15950,
+          "text": "%O_oD"
+        },
+        {
+          "offset": 15981,
+          "text": "9s?-FE"
+        },
+        {
+          "offset": 16177,
+          "text": "ErxO[/s"
+        },
+        {
+          "offset": 16377,
+          "text": "{L0=O"
+        },
+        {
+          "offset": 16511,
+          "text": "4\"[%kv"
+        },
+        {
+          "offset": 16779,
+          "text": ",_QvVY"
+        },
+        {
+          "offset": 17029,
+          "text": "jKvk`l"
+        },
+        {
+          "offset": 17229,
+          "text": "!6J?Hg"
+        },
+        {
+          "offset": 17372,
+          "text": "vI}:(="
+        },
+        {
+          "offset": 17676,
+          "text": "n 0<,"
+        },
+        {
+          "offset": 17749,
+          "text": "FOLW'3"
+        },
+        {
+          "offset": 17944,
+          "text": ";]CX*"
+        },
+        {
+          "offset": 18056,
+          "text": ")E0aQ"
+        },
+        {
+          "offset": 18751,
+          "text": "hRPEg"
+        },
+        {
+          "offset": 18794,
+          "text": "s/)QQM"
+        },
+        {
+          "offset": 18986,
+          "text": "t4@!("
+        },
+        {
+          "offset": 19379,
+          "text": "ih]}QO"
+        },
+        {
+          "offset": 19622,
+          "text": "_\"%s'"
+        },
+        {
+          "offset": 20599,
+          "text": "z<FF6C"
+        },
+        {
+          "offset": 20905,
+          "text": "+7Qc{P"
+        },
+        {
+          "offset": 20912,
+          "text": "x:Ed{"
+        },
+        {
+          "offset": 20973,
+          "text": ")5e0L"
+        },
+        {
+          "offset": 20992,
+          "text": "@$Wj5f"
+        },
+        {
+          "offset": 21252,
+          "text": "@V|@K"
+        },
+        {
+          "offset": 21487,
+          "text": "~Uqc4>"
+        },
+        {
+          "offset": 21821,
+          "text": "(q)N?+z,."
+        },
+        {
+          "offset": 21846,
+          "text": "5fm9b"
+        },
+        {
+          "offset": 22075,
+          "text": "S`v\\`"
+        },
+        {
+          "offset": 22147,
+          "text": "8srzp3"
+        },
+        {
+          "offset": 22303,
+          "text": "~iH6c^"
+        },
+        {
+          "offset": 23097,
+          "text": "JZ*GY/"
+        },
+        {
+          "offset": 23763,
+          "text": "s;N&V"
+        },
+        {
+          "offset": 23845,
+          "text": "PSl*{"
+        },
+        {
+          "offset": 24139,
+          "text": ")5K\"\\"
+        },
+        {
+          "offset": 24201,
+          "text": "JsXx``)"
+        },
+        {
+          "offset": 24240,
+          "text": "pR$3:S"
+        },
+        {
+          "offset": 24318,
+          "text": "&C_p("
+        },
+        {
+          "offset": 24685,
+          "text": "bJ=\\%"
+        },
+        {
+          "offset": 25237,
+          "text": "v$RK+"
+        },
+        {
+          "offset": 25907,
+          "text": "NsjAa"
+        },
+        {
+          "offset": 26046,
+          "text": "i_%yo"
+        },
+        {
+          "offset": 26138,
+          "text": "sGaP8"
+        },
+        {
+          "offset": 26703,
+          "text": "qk&Uc"
+        },
+        {
+          "offset": 26918,
+          "text": "\\'TBj"
+        },
+        {
+          "offset": 27213,
+          "text": "NJ7I/"
+        },
+        {
+          "offset": 27373,
+          "text": "rce2w"
+        },
+        {
+          "offset": 27514,
+          "text": "sVWk>"
+        },
+        {
+          "offset": 27835,
+          "text": "ci[-Y"
+        },
+        {
+          "offset": 27917,
+          "text": "VAra,"
+        },
+        {
+          "offset": 27947,
+          "text": ">\"Q(&"
+        },
+        {
+          "offset": 27976,
+          "text": "95j'C"
+        },
+        {
+          "offset": 27996,
+          "text": "UhSw|l^E"
+        },
+        {
+          "offset": 28028,
+          "text": "hG*t@%5>DH"
+        },
+        {
+          "offset": 28341,
+          "text": "\"Ch<SA]"
+        },
+        {
+          "offset": 28408,
+          "text": "\"4YqE"
+        },
+        {
+          "offset": 29020,
+          "text": "TaB::cz"
+        },
+        {
+          "offset": 29476,
+          "text": ".|~yt"
+        },
+        {
+          "offset": 29894,
+          "text": "YM11/"
+        },
+        {
+          "offset": 29900,
+          "text": "7pY.]"
+        },
+        {
+          "offset": 30490,
+          "text": "Ev1b."
+        },
+        {
+          "offset": 30780,
+          "text": "\\b-%>"
+        },
+        {
+          "offset": 30790,
+          "text": "1.[X+``G>"
+        },
+        {
+          "offset": 30892,
+          "text": "Mr:VxH"
+        },
+        {
+          "offset": 31441,
+          "text": "Z,\"[}"
+        },
+        {
+          "offset": 31466,
+          "text": "7cbrA:"
+        },
+        {
+          "offset": 31616,
+          "text": "k%j!'"
+        },
+        {
+          "offset": 32175,
+          "text": "}Po|J"
+        },
+        {
+          "offset": 32198,
+          "text": "#YZ)?ds"
+        },
+        {
+          "offset": 32438,
+          "text": "N%<W~"
+        },
+        {
+          "offset": 32479,
+          "text": "[}&xp"
+        },
+        {
+          "offset": 32835,
+          "text": "TAM:2"
+        },
+        {
+          "offset": 33719,
+          "text": "\"?6kOD"
+        },
+        {
+          "offset": 33749,
+          "text": "b-K. T"
+        },
+        {
+          "offset": 33970,
+          "text": "R#wVko"
+        },
+        {
+          "offset": 34731,
+          "text": "wE$$--"
+        },
+        {
+          "offset": 35136,
+          "text": "$Ws::"
+        },
+        {
+          "offset": 35833,
+          "text": "KA~@8"
+        },
+        {
+          "offset": 36103,
+          "text": "5n?'>"
+        },
+        {
+          "offset": 36419,
+          "text": "xxAE4J"
+        }
+      ],
+      "block_entropy": {
+        "block_size": 4096,
+        "blocks": 9,
+        "min": 7.2771,
+        "max": 7.961,
+        "mean": 7.8811,
+        "low_entropy_blocks": [
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+//@version=6
+// Mechanically translated from ZoneRecovery.mq5 by mql5_to_pine.py.
+// TODO lines are work a human still has to do; the receipt is coverage.json.
+
+strategy("mql5_to_pine: ZoneRecovery", overlay = true, initial_capital = 10000)
+
+// TODO(mql5): include/dll/resource
+//   #include <Trade/Trade.mqh>
+// TODO(mql5): include/dll/resource
+//   #include <ZoneRecovery/Core.mqh>
+// ---- Entry and volume ----
+InpStartingLot = input.float(0.01, "InpStartingLot")
+InpAutoLot = input.bool(false, "InpAutoLot")
+InpCapitalPerLotUnit = input.float(1000.0, "Account BALANCE per lot unit")
+InpLotUnit = input.float(0.01, "InpLotUnit")
+InpMultiplier = input.float(2.0, "InpMultiplier")
+InpGridPoints = input.float(200.0, "Broker points, not pips")
+InpInitialTPPoints = input.float(200.0, "InpInitialTPPoints")
+// ---- Basket target ----
+InpTargetMode = input.float(TARGET_DOLLARS, "InpTargetMode")
+InpBasketDollars = input.float(2.0, "Requires USD account except points-only mode")
+InpBasketPoints = input.float(200.0, "Net P/L divided by value of one point at starting lot")
+InpExitCommissionPerLot = input.float(0.0, "Estimated remaining close cost, account currency/lot")
+// ---- Limits and execution ----
+InpMaxTrades = input.int(5, "InpMaxTrades")
+InpMaxLot = input.float(1.0, "InpMaxLot")
+InpMaxSpreadPoints = input.float(50.0, "Blocks entries only, never exits")
+InpDeviationPoints = input.int(20, "InpDeviationPoints")
+InpMagic = input.int(16102026, "InpMagic")
+InpRandomSeed = input.int(42, "0 = time seed; fixed nonzero seed for reproducible tests")
+InpEnableTradingOutsideTester = input.bool(false, "InpEnableTradingOutsideTester")
+// TODO(mql5): CTrade order wrapper
+//   CTrade trade;
+var string key = ""
+var float upper = 0
+var float lower = 0
+var float base_lot = 0
+var float last_lot = 0
+var float gross_lots = 0
+var int last_direction = 0
+var int opened = 0
+var bool closing = false
+var bool blocked = false
+var bool halted = false
+var int instance_chart = 0
+var int rng = 1
+var int entry_retry_after = 0
+var int last_state_flush = 0
+// TODO(mql5): struct Basket - replace with a Pine user-defined type
+//   {
+//   int count;
+//   double net;
+//   double volume;
+//   };
+OwnPosition(ticket) =>
+    bool _result = false
+    // TODO(mql5): statement continues on the next line
+    //   return PositionSelectByTicket(ticket) && PositionGetString(POSITION_SYMBOL)==_Symbol &&
+    // TODO(mql5): position query
+    //   (ulong)PositionGetInteger(POSITION_MAGIC)==InpMagic;
+ReadBasket() =>
+    float _result = na
+    // TODO(mql5): MQL5 struct type
+    //   Basket b; b.count=0; b.net=0; b.volume=0;
+    // TODO(mql5): position query
+    //   for(int i=PositionsTotal()-1;i>=0;i--)
+    //   {
+    //   ulong ticket=PositionGetTicket(i);
+    //   if(!OwnPosition(ticket)) continue;
+    //   b.count++;
+    //   b.volume+=PositionGetDouble(POSITION_VOLUME);
+    //   b.net+=PositionGetDouble(POSITION_PROFIT)+PositionGetDouble(POSITION_SWAP);
+    //   ulong id=(ulong)PositionGetInteger(POSITION_IDENTIFIER);
+    // Entry commissions/fees are realized deals, not POSITION_PROFIT.
+    //   if(HistorySelectByPosition(id))
+    //   {
+    //   for(int j=0;j<HistoryDealsTotal();j++)
+    //   {
+    //   ulong deal=HistoryDealGetTicket(j);
+    //   b.net+=HistoryDealGetDouble(deal,DEAL_COMMISSION)+HistoryDealGetDouble(deal,DEAL_FEE);
+    //   }
+    //   }
+    //   }
+    b.net := b.net - b.volume*InpExitCommissionPerLot
+    _result := b
+SaveState() =>
+    float _result = na
+    // TODO(mql5): terminal global variable
+    //   GlobalVariableSet(key+"upper",upper); GlobalVariableSet(key+"lower",lower);
+    // TODO(mql5): terminal global variable
+    //   GlobalVariableSet(key+"gross",gross_lots);
+    // TODO(mql5): terminal global variable
+    //   GlobalVariableSet(key+"base",base_lot); GlobalVariableSet(key+"lastlot",last_lot);
+    // TODO(mql5): terminal global variable
+    //   GlobalVariableSet(key+"dir",last_direction); GlobalVariableSet(key+"count",opened);
+    // TODO(mql5): terminal global variable
+    //   GlobalVariableSet(key+"closing",closing); GlobalVariableSet(key+"blocked",blocked);
+    // TODO(mql5): terminal global variable
+    //   GlobalVariableSet(key+"halted",halted); GlobalVariableSet(key+"rng",(double)rng);
+    // TODO(mql5): terminal global variable
+    //   GlobalVariablesFlush();
+    last_state_flush=time
+ResetBasket() =>
+    float _result = na
+    upper=0
+    lower=0
+    base_lot=0
+    last_lot=0
+    gross_lots=0
+    last_direction=0
+    opened=0
+    closing=false
+    blocked=false
+    SaveState()
+LoadState() =>
+    bool _result = false
+    if  not GlobalVariableCheck(key+"count")
+        _result := false
+    // TODO(mql5): terminal global variable
+    //   upper=GlobalVariableGet(key+"upper"); lower=GlobalVariableGet(key+"lower");
+    // TODO(mql5): terminal global variable
+    //   gross_lots=GlobalVariableGet(key+"gross");
+    // TODO(mql5): terminal global variable
+    //   base_lot=GlobalVariableGet(key+"base"); last_lot=GlobalVariableGet(key+"lastlot");
+    // TODO(mql5): terminal global variable
+    //   last_direction=(int)GlobalVariableGet(key+"dir"); opened=(int)GlobalVariableGet(key+"count");
+    // TODO(mql5): terminal global variable
+    //   closing=GlobalVariableGet(key+"closing")>0; blocked=GlobalVariableGet(key+"blocked")>0;
+    // TODO(mql5): terminal global variable
+    //   halted=GlobalVariableGet(key+"halted")>0;
+    // TODO(mql5): terminal global variable
+    //   rng=(uint)GlobalVariableGet(key+"rng");
+    _result := base_lot>0  and  upper>lower  and  (last_direction==1  or  last_direction==-1)
+Halt(reason) =>
+    float _result = na
+    if  not halted
+        log.info("HALT: ",reason,". Entries disabled; manual inspection required.")
+    halted=true
+    SaveState()
+Block(reason) =>
+    float _result = na
+    if  not blocked
+        log.info("LIMIT: ",reason,". No further recovery entries in this basket.")
+    blocked=true
+    SaveState()
+Executed(requested) =>
+    bool _result = false
+    // TODO(mql5): CTrade order wrapper
+    //   uint code=trade.ResultRetcode();
+    if requested  and  (code==TRADE_RETCODE_DONE  or  code==TRADE_RETCODE_DONE_PARTIAL)
+        _result := true
+    // TODO(mql5): CTrade order wrapper
+    //   PrintFormat("Trade rejected: %u %s",code,trade.ResultRetcodeDescription());
+    _result := false
+OpenLeg(direction, lots) =>
+    bool _result = false
+    int before = ReadBasket().count
+    // TODO(mql5): CTrade order wrapper
+    //   bool ok=direction==1 ? trade.Buy(lots,_Symbol,0,0,0,"Zone recovery") :
+    // TODO(mql5): CTrade order wrapper
+    //   trade.Sell(lots,_Symbol,0,0,0,"Zone recovery");
+    if  not Executed(ok)
+        // TODO(mql5): CTrade order wrapper
+        //   uint code=trade.ResultRetcode();
+        entry_retry_after=time+5
+        if code==TRADE_RETCODE_NO_MONEY  or  code==TRADE_RETCODE_LIMIT_VOLUME  or  code==TRADE_RETCODE_LIMIT_POSITIONS
+            Block("broker margin/volume/position limit")
+        if code==TRADE_RETCODE_TIMEOUT  or  code==TRADE_RETCODE_CONNECTION  or  code==TRADE_RETCODE_PLACED
+            Halt("entry outcome uncertain
+        inspect broker orders/positions before resuming")
+        _result := false
+    if ReadBasket().count!=before+1
+        Halt("unexpected position count after entry")
+        return false
+    // TODO(mql5): CTrade order wrapper
+    //   last_lot=trade.ResultVolume();
+    if last_lot<=0
+        Halt("missing confirmed fill volume")
+    _result := false
+last_direction=direction
+opened := opened + 1
+gross_lots := gross_lots + last_lot
+// TODO(mql5): CTrade order wrapper
+//   PrintFormat("LEG %d direction=%d lots=%.4f fill=%.8f",opened,direction,last_lot,trade.ResultPrice());
+if trade.ResultRetcode()==TRADE_RETCODE_DONE_PARTIAL
+    blocked=true
+_result := true
+CloseBasket() =>
+    float _result = na
+    // Latch persisted before first close: retries may not start a fresh basket.
+    closing=true
+    SaveState()
+    // TODO(mql5): position query
+    //   for(int i=PositionsTotal()-1;i>=0;i--)
+    //   {
+    //   ulong ticket=PositionGetTicket(i);
+    //   if(OwnPosition(ticket)) Executed(trade.PositionClose(ticket,InpDeviationPoints));
+    //   }
+    if ReadBasket().count==0
+        ResetBasket()
+PointValue() =>
+    float _result = na
+    // TODO(mql5): MQL5 struct type
+    //   MqlTick tick;
+    if  not SymbolInfoTick(syminfo.ticker,tick)  or  base_lot<=0
+        _result := 0
+    float profit = 0
+    if  not OrderCalcProfit(ORDER_TYPE_BUY,syminfo.ticker,base_lot,tick.bid,tick.bid+syminfo.mintick,profit)
+        _result := 0
+    _result := math.abs(profit)
+CanEnter(tick) =>
+    bool _result = false
+    // TODO(mql5): statement continues on the next line
+    //   return !halted && !blocked && TimeCurrent()>=entry_retry_after && tick.ask>=tick.bid && tick.bid>0 &&
+    // TODO(mql5): unclassified
+    //   (tick.ask-tick.bid)/_Point<=InpMaxSpreadPoints;
+// ---- OnInit: no Pine hook; body folded into the script or dropped ----
+    if InpStartingLot<=0  or  InpCapitalPerLotUnit<=0  or  InpLotUnit<=0  or  InpMultiplier<=1  or  InpGridPoints<=0  or  InpInitialTPPoints<=0  or  InpBasketDollars<=0  or  InpBasketPoints<=0  or  InpMaxTrades<1  or  InpMaxLot<=0  or  InpMaxSpreadPoints<=0  or  InpExitCommissionPerLot<0
+        _result := INIT_PARAMETERS_INCORRECT
+    if AccountInfoInteger!=ACCOUNT_MARGIN_MODE_RETAIL_HEDGING
+        log.info("A hedging account is required
+    // TODO(mql5): unclassified
+    //   netting is unsupported.");
+    _result := INIT_FAILED
+if InpTargetMode!=TARGET_POINTS  and  AccountInfoString!="USD"
+    log.info("Dollar targets require USD account currency. Use points-only for other currencies.")
+_result := INIT_FAILED
+if  not MQLInfoInteger and   not InpEnableTradingOutsideTester
+    log.info("Trading outside tester is disabled. Enable explicitly only after testing.")
+_result := INIT_FAILED
+// TODO(mql5): account query
+//   key=StringFormat("ZRE.%I64d.%s.%I64u.",AccountInfoInteger(ACCOUNT_LOGIN),_Symbol,InpMagic);
+if str.length(key)>54
+    log.info("State key too long: shorten symbol/magic.")
+_result := INIT_FAILED
+// TODO(mql5): CTrade order wrapper
+//   trade.SetExpertMagicNumber(InpMagic); trade.SetDeviationInPoints(InpDeviationPoints);
+// TODO(mql5): CTrade order wrapper
+//   trade.SetAsyncMode(false); trade.SetTypeFillingBySymbol(_Symbol);
+rng=InpRandomSeed==0 ? uint(TimeLocal)() : InpRandomSeed
+if rng==0
+    rng=1
+// A magic/symbol pair must have one chart owner in this terminal.
+var string lock = key+"owner"
+if  not GlobalVariableCheck(lock)
+    GlobalVariableTemp(lock)
+// TODO(mql5): terminal global variable
+//   double owner=GlobalVariableGet(lock);
+if owner!=0  and  long(owner)!=ChartID()
+    for(long chart=ChartFirst()
+    chart>=0
+    chart=ChartNext(chart))
+    if chart==long(owner)
+        log.info("Another chart owns this magic/symbol.")
+    _result := INIT_FAILED
+if  not GlobalVariableSetOnCondition(lock,double(ChartID)(),owner)
+    _result := INIT_FAILED
+instance_chart=ChartID()
+// TODO(mql5): MQL5 struct type
+//   Basket b=ReadBasket();
+if b.count>0
+    if  not LoadState()  or  ( not closing  and  (opened!=b.count  or  math.abs(gross_lots-b.volume)>1e-8))
+        log.info("Unrecoverable or changed basket state
+    // TODO(mql5): unclassified
+    //   inspect positions.");
+    _result := INIT_FAILED
+log.info("Restored existing basket.")
+else
+    // Keep a manually triggered halt across chart restarts outside tester.
+    if  not MQLInfoInteger and  GlobalVariableCheck(key+"halted")
+    // TODO(mql5): terminal global variable
+    //   halted=GlobalVariableGet(key+"halted")>0;
+    ResetBasket()
+// TODO(mql5): printf format
+//   PrintFormat("Zone recovery initialized: mode=%d multiplier=%.2f grid=%.0f points",InpTargetMode,InpMultiplier,InpGridPoints);
+_result := INIT_SUCCEEDED
+// ---- OnTick: once per closed bar ----
+if barstate.isconfirmed
+    // TODO(mql5): MQL5 struct type
+    //   MqlTick tick;
+    if  not SymbolInfoTick(syminfo.ticker,tick)
+        _result := 
+    // TODO(mql5): MQL5 struct type
+    //   Basket b=ReadBasket();
+    // Keep terminal globals alive during recovery baskets lasting over four weeks.
+    if opened>0  and  time-last_state_flush>=60
+        SaveState()
+    if closing
+        CloseBasket()
+    // return void
+if b.count!=opened  or  math.abs(b.volume-gross_lots)>1e-8
+    Halt("external/manual change detected in own positions")
+    if b.count==0
+        ResetBasket()
+    // return void
+if halted
+    _result := 
+if b.count==0
+    if  not CanEnter(tick)
+        _result := 
+    // TODO(mql5): account query
+    //   double raw=InpAutoLot ? AccountInfoDouble(ACCOUNT_BALANCE)/InpCapitalPerLotUnit*InpLotUnit : InpStartingLot;
+    // TODO(mql5): symbol properties
+    //   double lots=RoundVolumeUp(raw,SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_STEP));
+    if  not VolumeAllowed(lots,SymbolInfoDouble(syminfo.ticker,SYMBOL_VOLUME_MIN),SymbolInfoDouble(syminfo.ticker,SYMBOL_VOLUME_MAX),InpMaxLot)
+        Halt("starting lot outside configured/broker bounds")
+    // return void
+// TODO(mql5): bitwise operator
+//   rng^=rng<<13; rng^=rng>>17; rng^=rng<<5;
+// TODO(mql5): bitwise operator
+//   int direction=(rng & 1)==0 ? 1 : -1;
+if OpenLeg(direction,lots)
+    base_lot=last_lot
+    // Both reversal triggers use bid coordinates; spread cannot fake a zone crossing.
+    upper=direction==1 ? tick.bid : tick.bid+InpGridPoints*syminfo.mintick
+    lower=upper-InpGridPoints*syminfo.mintick
+    SaveState()
+// return void
+var float value = PointValue()
+var bool target = false
+if opened==1
+    // No broker-side individual TP; after hedge entry only the basket exit applies.
+    // TODO(mql5): position query
+    //   for(int i=PositionsTotal()-1;i>=0;i--)
+    //   {
+    //   ulong ticket=PositionGetTicket(i);
+    //   if(!OwnPosition(ticket)) continue;
+    //   double price=PositionGetDouble(POSITION_PRICE_OPEN);
+    //   bool buy=PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY;
+    //   target=InitialReached(buy,price,tick.bid,tick.ask,_Point,InpInitialTPPoints,b.net);
+    //   }
+// TODO(mql5): unclassified
+//   else target=BasketReached(InpTargetMode,b.net,value,InpBasketDollars,InpBasketPoints);
+if target
+// TODO(mql5): printf format
+//   PrintFormat("TARGET net=%.2f positions=%d",b.net,b.count);
+CloseBasket()
+// return void
+if  not CanEnter(tick)  or  blocked
+    _result := 
+if opened>=InpMaxTrades
+    Block("max trades reached")
+// return void
+if  not RecoveryTriggered(last_direction,tick.bid,upper,lower)
+    _result := 
+// TODO(mql5): symbol properties
+//   double lots=RoundVolumeUp(last_lot*InpMultiplier,SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_STEP));
+if  not VolumeAllowed(lots,SymbolInfoDouble(syminfo.ticker,SYMBOL_VOLUME_MIN),SymbolInfoDouble(syminfo.ticker,SYMBOL_VOLUME_MAX),InpMaxLot)
+    Block("next lot exceeds volume limit")
+// return void
+if OpenLeg(-last_direction,lots)
+    SaveState()
+// ---- OnDeinit: no Pine hook; body folded into the script or dropped ----
+    if instance_chart!=0  and  GlobalVariableGet(key+"owner")==instance_chart
+    // TODO(mql5): terminal global variable
+    //   GlobalVariableSet(key+"owner",0);

@@ -13,6 +13,9 @@ and record that let a reader recompute the verdict. One folder per script.
 | Gotobi / Tokyo-fix USDJPY short | u/EAForexLab, MQL5 expert advisor (MIT), Pine v6 reconstruction written 2026-12-17 | gross edge real, net edge absent: 558 trades over ten years, +1.64 pips a trade gross (t = 3.06), breakeven at 1.55 pips of round-trip cost, profit factor 0.93 and −199 pips at 2.0; the repository's 1.77 is a zero-cost tick run and reproduces at 1.32 gross on H1; no filter survives out of sample | [gotobi-tokyofix](gotobi-tokyofix/) |
 | Stochastic RSI, range gated | our own Pine v6 indicator, written 2026-12-17 | no positive expectancy on USDJPY or EURUSD H1 2017-26: the range gate halves the USDJPY loss (−0.85 → −0.42 pips a signal) without creating an edge, the trend-confirmed reading is flat at best, and the band setup fires 31 times in ten years | [stochrsi-range](stochrsi-range/) |
 | Trading like a Pro, Nancy Pelosi way | LuxAlgo/market-trackers at 1ecfcca, read 2026-12-17 with @preset/free-fast; study written 2026-12-17 | the advertised return is the private one: +1.98% vs SPY and +1.11% vs QQQ from execution to filing, over a median 25-day lag; after the filing, +2.88% vs SPY at 21 sessions (CI −0.25 to +6.52) and +1.70% at 63, with the six-month +7.84% falling to +3.37% vs QQQ (CI −0.92 to +8.82); sales beat purchases by 7.07 points, so no timing; the copy fund NANC matched SPY to 3 bp a year at 1.4x the volatility | [pelosi-way](pelosi-way/) |
+| Volume Order Blocks [BigBeluga] | BigBeluga, open source, Pine v6, read 2026-12-16; brought up by @FxTraderCourse | negative on the four claims in that post: a touched bullish zone held 24 bars 41.6% of the time against 52.8% for a geometry-matched band on ES (z = -2.84, p = 0.0045) and 30.9% against 47.6% on SPY (p = 0.027); the green/purple cloud separates 24-bar returns by 1.44 bps (CI -2.34 to +5.11); the dip-buy flip returns -23.65 bps on SPY with a CI that excludes zero; the engine renders the script faithfully but keeps 26 na-price "NaN%" ghost labels | [vob-bigbeluga](vob-bigbeluga/) |
+| NQ 4-day Williams %R dip | @PropQuantX, described rule, reimplemented Pine v6, read 2026-12-16 | reproduces: 191 trades, 78.0% win rate, PF 3.33 gross and 3.12 with costs, +1.01% per trade (CI +0.64 to +1.36), no out-of-sample decay, deflated Sharpe 0.87 at 2,000 trials; the +$208,174 headline is full-size NQ while the post recommends MNQ, which pays about $26,600 | [propquantx-nq-wr4](propquantx-nq-wr4/) |
+| MQL5 compiler against the Pine engine | MetaQuotes MetaTrader 5 toolchain, closed, against marketview-terminal's Pine engine at 434ae82, read 2026-12-17 with REA | the container is recoverable and the bytecode is not: identical build constants in both headers, 16 and 32 bytes of per-file salt, a compile timestamp, and one high-entropy run at 7.97 bits per byte with no identifier surviving; the Pine side is a source-to-source transpile to JavaScript, so it fails with a line and a column; mechanical translation maps 71.7% and 82.1% of two real advisors and neither compiles, which is why the working route is a rewrite, as the Gotobi port already showed | [mql5-to-pine](mql5-to-pine/) |
 
 The Pelosi folder is the first study of a claim rather than a script: the repository it reviews is an
 ingestion and backtest engine for congressional disclosures, and what it measures is the return after
@@ -27,6 +30,15 @@ repository ships MQL5, so the Pine was written from the expert advisor and every
 bars measured here rather than from the author's screenshots. It is also the first where the deciding
 statistic is a cost: the gross effect is three standard errors from zero and still smaller than the
 round trip needed to collect it.
+
+The MQL5 folder is the first study of a toolchain rather than of a script, and its finding is an
+asymmetry: the MetaTrader compiler is a packed, signed Windows binary whose output is a salted
+container with no readable identifier left in it, while the Pine engine this repository runs is a
+transpiler whose every stage can be read. That decides the conversion question. A translator can
+carry most lines across - 71.7% and 82.1% on the two advisors here - and still not produce a program,
+because the position model, the persistence and the deal history have no Pine counterpart. The
+working route is the one the Gotobi folder already used: read the expert advisor, restate its intent,
+and measure the result.
 
 ## What a review contains
 
@@ -72,5 +84,3 @@ record and stamps a checksum over its provenance; the code that ran a study is c
 the review folder so the folder stands alone. TradingView sources are recovered and their
 integrity checked before use; Pine is executed in MarketView Terminal's own engine for the
 parity runs. Doctrine answers are archived as JSON next to the report that cites them.
-| Volume Order Blocks [BigBeluga] | BigBeluga, open source, Pine v6, read 2026-12-16; brought up by @FxTraderCourse | negative on the four claims in that post: a touched bullish zone held 24 bars 41.6% of the time against 52.8% for a geometry-matched band on ES (z = -2.84, p = 0.0045) and 30.9% against 47.6% on SPY (p = 0.027); the green/purple cloud separates 24-bar returns by 1.44 bps (CI -2.34 to +5.11); the dip-buy flip returns -23.65 bps on SPY with a CI that excludes zero; the engine renders the script faithfully but keeps 26 na-price "NaN%" ghost labels | [vob-bigbeluga](vob-bigbeluga/) |
-| NQ 4-day Williams %R dip | @PropQuantX, described rule, reimplemented Pine v6, read 2026-12-16 | reproduces: 191 trades, 78.0% win rate, PF 3.33 gross and 3.12 with costs, +1.01% per trade (CI +0.64 to +1.36), no out-of-sample decay, deflated Sharpe 0.87 at 2,000 trials; the +$208,174 headline is full-size NQ while the post recommends MNQ, which pays about $26,600 | [propquantx-nq-wr4](propquantx-nq-wr4/) |

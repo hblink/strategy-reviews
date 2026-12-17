@@ -1,0 +1,20 @@
+direction: right
+mql5: {
+  label: "MQL5: ahead-of-time, closed"
+  src: ".mq5 source" {shape: document}
+  me: "MetaEditor (closed, packed installer)"
+  ex5: ".ex5 container\nmagic EX5 v2, one high-entropy body" {shape: cylinder}
+  vm: "terminal VM executes bytecode"
+  src -> me -> ex5 -> vm
+}
+pine: {
+  label: "Pine: source-to-source, open"
+  psrc: "Pine v6 source" {shape: document}
+  pre: "preflight + 8 source rewrites"
+  facts: "facts table (lex once)"
+  pinets: "PineTS 0.13.1 transpiler"
+  js: "JavaScript program" {shape: cylinder}
+  engine: "per-bar JS interpreter\nplots + strategy ledger"
+  psrc -> pre -> pinets -> js -> engine
+  psrc -> facts
+}

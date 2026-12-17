@@ -1,0 +1,26 @@
+{
+  "engine": "marketview-terminal server/pine.mjs (PineTS 0.13.1)",
+  "harness": "run_pine.mjs, 400 synthetic daily bars, allowStrategy=true",
+  "files": [
+    {
+      "ok": false,
+      "error": "Failed to transpile Pine Script version 6: Unexpected token KEYWORD 'else' at 452:17",
+      "plots": 0,
+      "trades": null,
+      "strategyKeys": null,
+      "file": "ForexLAB_TokyoFix_USDJPY.pine",
+      "bytes": 26202,
+      "lines": 589
+    },
+    {
+      "ok": false,
+      "error": "Failed to transpile Pine Script version 6: Unexpected token SEMICOLON ';' at 220:116",
+      "plots": 0,
+      "trades": null,
+      "strategyKeys": null,
+      "file": "ZoneRecovery.pine",
+      "bytes": 15121,
+      "lines": 356
+    }
+  ]
+}

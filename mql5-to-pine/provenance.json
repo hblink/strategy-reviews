@@ -1,0 +1,124 @@
+{
+  "study": "mql5-to-pine",
+  "written": "2026-12-17T14:23:07+00:00",
+  "files": {
+    "ForexLAB_TokyoFix_USDJPY.pine": {
+      "bytes": 26202,
+      "sha256": "2c9eb67f0b65b20fc360d6e7864594abdbfea282867a1310c6a5be172296cf6e"
+    },
+    "README.md": {
+      "bytes": 4803,
+      "sha256": "cd86896b9acd36f610a479cb3ef4c8c8a1aceacdcc1dbe415eb942d721f6d78a"
+    },
+    "ZoneRecovery.pine": {
+      "bytes": 15121,
+      "sha256": "a334c399f031b2ec76a56ccdff9aed33705ba1d52f8124857ad8df1dfea7279c"
+    },
+    "coverage.json": {
+      "bytes": 4128,
+      "sha256": "e46ddf47a299b7746a730108f9632253536322aafb1fe3e5b369ecfa98df8353"
+    },
+    "engine-check.json": {
+      "bytes": 732,
+      "sha256": "a1be048eb4314b90ecea8b761aee86f8912734a8376565635f0c35dc99f05250"
+    },
+    "engine_check.py": {
+      "bytes": 1938,
+      "sha256": "64f58c866d56b6e2733b848d8d58a141567d5c7ea76d842d5f80d36e29a80032"
+    },
+    "ex5-layout.json": {
+      "bytes": 32152,
+      "sha256": "eda163b7b63e86e19a318c705912c5b67da92009a40fe3079d2a7e88d73a6117"
+    },
+    "ex5_layout.py": {
+      "bytes": 6026,
+      "sha256": "0dccc09ccbd40077ca7df95c4ee271846d1a34fb1f879a407162347799e8d12f"
+    },
+    "fig1-entropy.png": {
+      "bytes": 81413,
+      "sha256": "658f5388a3f0ac8762f57c11a0772d44456bd839cad0442286faca83d6726508"
+    },
+    "fig2-coverage.png": {
+      "bytes": 66958,
+      "sha256": "9b1eb1977da5f23e81fada5d5d25bed5c1de7deed44db4d96840596c068a99f2"
+    },
+    "fig3-pipelines.png": {
+      "bytes": 262485,
+      "sha256": "dc4fcc4ccd1ec79f23d82a918d96097bdd4b79f975eb670632367e9d0c2b77c9"
+    },
+    "make_figures.py": {
+      "bytes": 3933,
+      "sha256": "18fd801f8201fc1e106f6e7e927ae8cc5caab3da6f583371fb37e74d8fb6430c"
+    },
+    "mql5_to_pine.py": {
+      "bytes": 25862,
+      "sha256": "982f3a431cf76d747f3ab3b948be885f94038a2607a73a443a595298ed2c5afe"
+    },
+    "paper.md": {
+      "bytes": 23477,
+      "sha256": "fefb33c3f09648a6901d93ea5565e68440ca89a7d007c799bad44b93867ab88e"
+    },
+    "pipelines.d2": {
+      "bytes": 657,
+      "sha256": "cdd010a928efb5ad6fd61929f09efffac3bf9cb217f2bc2616d1c6fd8b9d85c8"
+    },
+    "rea-evidence.json": {
+      "bytes": 5676,
+      "sha256": "3ff190c4b342869b1c85e56ac6bde37faa3f1da22e2fd9867d904792628365ed"
+    },
+    "run_pine.mjs": {
+      "bytes": 1347,
+      "sha256": "69312e31cb4d79d74c175950d99aeb4040e3f1a3ccf22dacaee4cc4dc93c2279"
+    }
+  },
+  "inputs_not_redistributed": {
+    "ZoneRecovery.ex5": {
+      "url": "https://raw.githubusercontent.com/NadirAliOfficial/mt5-zone-recovery/HEAD/MQL5/Experts/ZoneRecovery/ZoneRecovery.ex5",
+      "sha256": "3c13cffd051e33d94e481628760cb78fc1ef375c9dd796d0b06e3107117f7913",
+      "bytes": 43256,
+      "note": "compiled expert advisor, redistributed only by hash"
+    },
+    "ZoneRecovery.mq5": {
+      "url": "https://raw.githubusercontent.com/NadirAliOfficial/mt5-zone-recovery/HEAD/MQL5/Experts/ZoneRecovery/ZoneRecovery.mq5",
+      "note": "source of the compiled file above, 275 lines"
+    },
+    "AutoLot20PipScalper_v2.ex5": {
+      "url": "https://raw.githubusercontent.com/NadirAliOfficial/eurusd-scalper-ea/HEAD/AutoLot20PipScalper_v2.ex5",
+      "sha256": "18c3ad29fbcbb5d97d3598eee804c5ef61f5d6c19411c1e60781a45676e4d54e",
+      "bytes": 36812,
+      "note": "compiled expert advisor, closed source"
+    },
+    "ForexLAB_TokyoFix_USDJPY.mq5": {
+      "url": "https://github.com/hblink/strategy-reviews/tree/main/gotobi-tokyofix",
+      "note": "716 lines, 556 code lines, from the Tokyo-fix study in this repository"
+    },
+    "mt5setup.exe": {
+      "url": "https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe",
+      "sha256": "a879492dd9d7b168d0538edd1c0dc5604ca43dc0951825b3501818e8b18f4c93",
+      "bytes": 23784536,
+      "note": "installer carrying MetaEditor; Themida-packed, signed by MetaQuotes Ltd"
+    }
+  },
+  "rea": {
+    "server": "REA (reverse-engineer-anything), Ghidra-backed native binary analysis",
+    "evidence_ids": [
+      "ev_7424a611f787ae0e64423f4c2ce1655338e51458f680f179f9de48b04422128e",
+      "ev_12703a14d5e5ab45be7a52fe667dceed04a5d8770252877498c5674906b4a1d7",
+      "ev_4912d0371b7e180d12c8541a136a17215a5616be13513e53cb4498596d84e70e",
+      "ev_fd1dc699f1a56d1076f2eff7cd670075563a5cabddf0ef79caa71f0e51a5d375",
+      "ev_5e90fc82ba02a2b268caf024f76294e4cff0ba3378a6537dd6f0f81c0ed9aa62"
+    ],
+    "coverage_gap": "no EX5 loader, so the compiled advisors were not disassembled"
+  },
+  "pine_engine": {
+    "repository": "marketview-terminal",
+    "path": "/home/ubuntu/marketview-terminal",
+    "commit": "434ae82b4f7a558eba5b9d95caa2e41e17fe887f",
+    "committed": "2026-12-15T20:34:33+01:00",
+    "pinets_version": "0.13.1",
+    "entry_point": "server/pine.mjs, evaluatePine",
+    "harness": "run_pine.mjs, 400 synthetic daily bars, allowStrategy=true"
+  },
+  "python": "Python 3.12.3",
+  "node": "v22.23.4"
+}

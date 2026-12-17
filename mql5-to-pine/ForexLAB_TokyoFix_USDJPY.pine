@@ -1,0 +1,589 @@
+//@version=6
+// Mechanically translated from ForexLAB_TokyoFix_USDJPY.mq5 by mql5_to_pine.py.
+// TODO lines are work a human still has to do; the receipt is coverage.json.
+
+strategy("mql5_to_pine: ForexLAB_TokyoFix_USDJPY", overlay = true, initial_capital = 10000)
+
+// +------------------------------------------------------------------+
+// |                              ForexLAB_TokyoFix_USDJPY.mq5        |
+// |                                                  ForexLAB        |
+// |                                                                  |
+// |  ForexLAB TokyoFix - open-source USDJPY Expert Advisor.           |
+// |  Trading build: works on demo/live accounts and in the tester.    |
+// |                                                                  |
+// |  Strategy (short only, at most one trade per Tokyo calendar day): |
+// |   - days: 5, 10, 15, 20, 25, 30 and the last calendar day of the   |
+// |     Tokyo month; Saturday/Sunday of the Tokyo date are skipped,    |
+// |     dates are never shifted, Japanese holidays are not filtered    |
+// |   - entry: first tick with spread <= InpMaxSpreadPips inside the   |
+// |     UTC window InpEntryStartSec..InpEntryEndSec (00:55..01:10)     |
+// |   - exit: first tick at/after InpExitSec (02:00 UTC), or the       |
+// |     mandatory stop loss of InpSlPips pips from the entry bid       |
+// |   - risk: InpRiskPercent of equity on that stop, lot rounded DOWN  |
+// |     to the volume step; below the minimum lot the day is skipped   |
+// |                                                                  |
+// |  SAFETY                                                          |
+// |   - trading is OFF until InpEnableTrading = true (live/demo only;  |
+// |     the strategy tester always runs)                              |
+// |   - a stop loss is always sent with the entry                      |
+// |   - one position at a time, no averaging, no martingale, no grid   |
+// |   - the EA never touches positions of other experts                |
+// |                                                                  |
+// |  Research prototype: backtests do not guarantee future results.    |
+// |  Test on a demo account first.                                    |
+// +------------------------------------------------------------------+
+// TODO(mql5): include/dll/resource
+//   #include <Trade\Trade.mqh>
+// --- inputs
+S1 = input.string("===== ForexLAB: general =====", "S1")
+InpEnableTrading = input.bool(false, "Master switch: allow live/demo trading")
+InpMagic = input.int(29001, "Magic number")
+InpComment = input.string("ForexLAB TF", "Order comment")
+InpSlippagePoints = input.int(10, "Deviation, points")
+S2 = input.string("===== ForexLAB: schedule (UTC) =====", "S2")
+InpEntryStartSec = input.int(3300, "Entry window start, seconds after 00:00 UTC (3300 = 00:55)")
+InpEntryEndSec = input.int(4200, "Entry window end, seconds after 00:00 UTC (4200 = 01:10)")
+InpExitSec = input.int(7200, "Forced exit, seconds after 00:00 UTC (7200 = 02:00)")
+InpServerOffsetMin = input.int(-1000, "Broker offset, minutes; -1000 = auto")
+S3 = input.string("===== ForexLAB: filters =====", "S3")
+InpMaxSpreadPips = input.float(2.0, "Max spread at entry, pips")
+InpPipPoints = input.int(10, "Points per pip for a JPY pair (0.010 / 0.001)")
+S4 = input.string("===== ForexLAB: risk =====", "S4")
+InpSlPips = input.float(15.0, "Stop loss, pips from the entry bid")
+InpRiskPercent = input.float(0.5, "Risk per trade, % of equity")
+InpMaxLot = input.float(1.0, "Hard lot cap")
+InpMaxMarginPercent = input.float(30.0, "Max % of free margin per trade (0 = off)")
+S5 = input.string("===== ForexLAB: misc =====", "S5")
+InpVerbose = input.bool(false, "Verbose journal logging")
+// --- globals
+// TODO(mql5): CTrade order wrapper
+//   CTrade   trade;
+var int g_openTicket = 0
+var float g_slPrice = 0.0
+var int g_lastTradeDay = 0
+var int g_entryUtc = 0
+var bool g_isTester = false
+var bool g_isHedging = false
+var int g_liveOffsetSec = 0
+// +------------------------------------------------------------------+
+// | Calendar helpers                                                 |
+// +------------------------------------------------------------------+
+DaysInMonth(year, month) =>
+    int _result = 0
+    // TODO(mql5): unclassified
+    //   static const int dm[12] = {31,28,31,30,31,30,31,31,30,31,30,31};
+    if month < 1  or  month > 12
+        _result := 0
+    if month == 2
+        bool leap = ((year % 4 == 0  and  year % 100 != 0)  or  (year % 400 == 0))
+        _result := leap ? 29 : 28
+    _result := dm[month - 1]
+// --- UTC timestamp of the n-th Sunday of a month at a given hour (US DST rule)
+NthSundayUtc(year, month, nth, hourUtc) =>
+    int _result = 0
+    // TODO(mql5): MQL5 struct type
+    //   MqlDateTime d;
+    d.year = year
+    d.mon = month
+    d.day = 1
+    d.hour = 0
+    d.min = 0
+    d.sec = 0
+    d.day_of_week = 0
+    d.day_of_year = 0
+    int first = StructToTime(d)
+    // TODO(mql5): MQL5 struct type
+    //   MqlDateTime fd;
+    TimeToStruct(first, fd)
+    int add = (7 - fd.day_of_week) % 7
+    int day = 1 + add + (nth - 1) * 7
+    if day > DaysInMonth(year, month)
+        day := day - 7
+    d.day  = day
+    d.hour = hourUtc
+    _result := StructToTime(d)
+// --- true when the given UTC instant is inside US daylight saving time
+IsUsDstUtc(utc) =>
+    bool _result = false
+    // TODO(mql5): MQL5 struct type
+    //   MqlDateTime d;
+    TimeToStruct(utc, d)
+    int start = NthSundayUtc(d.year, 3, 2, 7)
+    int end = NthSundayUtc(d.year, 11, 1, 6)
+    _result := (utc >= start  and  utc < end)
+// --- broker offset in seconds; inside the tester the reference TDS feed model is used
+ServerOffsetSeconds(serverTime) =>
+    int _result = 0
+    if  not g_isTester
+        _result := g_liveOffsetSec
+    // --- USDJPY_GMT+2_US-DST reference feed: UTC+2 in winter, UTC+3 in US DST
+    int approxUtc = serverTime - 2 * 3600
+    if IsUsDstUtc(approxUtc)
+        _result := 3 * 3600
+    int utc3 = serverTime - 3 * 3600
+    if IsUsDstUtc(utc3)
+        _result := 3 * 3600
+    _result := 2 * 3600
+ToUtc(serverTime) =>
+    int _result = 0
+    _result := (datetime)(serverTime - ServerOffsetSeconds(serverTime))
+DayStart(t) =>
+    int _result = 0
+    // TODO(mql5): MQL5 struct type
+    //   MqlDateTime d;
+    TimeToStruct(t, d)
+    d.hour = 0
+    d.min = 0
+    d.sec = 0
+    _result := StructToTime(d)
+// --- trade day rule: 5, 10, 15, 20, 25, 30 or the last calendar day of the Tokyo month
+IsTradingDay(tokyoTime, tag) =>
+    bool _result = false
+    // TODO(mql5): MQL5 struct type
+    //   MqlDateTime d;
+    TimeToStruct(tokyoTime, d)
+    tag = ""
+    if d.day_of_week == 0  or  d.day_of_week == 6
+        tag = "weekend"
+        _result := false
+    int last = DaysInMonth(d.year, d.mon)
+    if d.day == 5  or  d.day == 10  or  d.day == 15  or  d.day == 20  or  d.day == 25  or  d.day == 30
+        tag = "fixday"
+        _result := true
+    if d.day == last
+        tag = "month-end"
+        _result := true
+    tag = "not-a-fixday"
+    _result := false
+// --- broker offset for trading: manual input or derived from the terminal clock
+ResolveLiveOffset() =>
+    bool _result = false
+    if InpServerOffsetMin > -1000
+        g_liveOffsetSec = InpServerOffsetMin * 60
+        _result := true
+    int srv = TimeTradeServer()
+    int gmt = TimeGMT()
+    if srv <= 0  or  gmt <= 0
+        _result := false
+    float diff = (double)(long(srv) - long(gmt))
+    float rounded = math.round(diff / 900.0) * 900.0
+    if math.abs(diff - rounded) > 60.0
+        // TODO(mql5): printf format
+        //   PrintFormat("ForexLAB: server offset %.0f s is not a whole 15-minute step", diff);
+        _result := false
+    if math.abs(rounded) > 14.0 * 3600.0
+        // TODO(mql5): printf format
+        //   PrintFormat("ForexLAB: server offset %.0f s is out of range", rounded);
+        _result := false
+    g_liveOffsetSec = int(rounded)
+    _result := true
+// +------------------------------------------------------------------+
+// | Symbol and money helpers                                         |
+// +------------------------------------------------------------------+
+PipSize() =>
+    float _result = na
+    _result := InpPipPoints * syminfo.mintick
+SpreadPips() =>
+    float _result = na
+    // TODO(mql5): symbol properties
+    //   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+    // TODO(mql5): symbol properties
+    //   double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+    float pip = PipSize()
+    if ask <= 0.0  or  bid <= 0.0  or  pip <= 0.0
+        _result := DBL_MAX
+    _result := (ask - bid) / pip
+TickValuePerPoint() =>
+    float _result = na
+    // TODO(mql5): symbol properties
+    //   double tickSize  = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
+    // TODO(mql5): symbol properties
+    //   double tickValue = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE_LOSS);
+    if tickValue <= 0.0
+    // TODO(mql5): symbol properties
+    //   tickValue = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE);
+    if tickSize <= 0.0  or  tickValue <= 0.0
+        _result := 0.0
+    _result := tickValue * (syminfo.mintick / tickSize)
+NormalizeLotsDown(lots) =>
+    float _result = na
+    // TODO(mql5): symbol properties
+    //   double vmin  = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
+    // TODO(mql5): symbol properties
+    //   double vmax  = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);
+    // TODO(mql5): symbol properties
+    //   double vstep = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP);
+    if vstep <= 0.0
+        vstep = 0.01
+    if vmax <= 0.0
+        vmax = lots
+    float capMax = math.min(vmax, InpMaxLot)
+    if capMax < vmin
+        _result := 0.0
+    int digits = 0
+    float s = vstep
+    while digits < 8  and  math.abs(s - math.round(s)) > 1e-9
+        s := s * 10.0
+        // TODO(mql5): statement continues on the next line
+        //   digits++;
+    float v = math.floor(lots / vstep + 1e-8) * vstep
+    v = math.round(v, digits)
+    if v > capMax
+        v = math.floor(capMax / vstep + 1e-8) * vstep
+        v = math.round(v, digits)
+    if v < vmin
+        _result := 0.0
+    _result := v
+CalcLotsByStop(slPoints) =>
+    float _result = na
+    if slPoints <= 0.0
+        _result := 0.0
+    float perPoint = TickValuePerPoint()
+    if perPoint <= 0.0
+        _result := 0.0
+    // TODO(mql5): account query
+    //   double riskMoney = AccountInfoDouble(ACCOUNT_EQUITY) * InpRiskPercent / 100.0;
+    _result := NormalizeLotsDown(riskMoney / (slPoints * perPoint))
+MarginFits(lots, price) =>
+    bool _result = false
+    if InpMaxMarginPercent <= 0.0
+        _result := true
+    if lots <= 0.0  or  price <= 0.0
+        _result := false
+    float need = 0.0
+    if  not OrderCalcMargin(ORDER_TYPE_SELL, syminfo.ticker, lots, price, need)
+        _result := false
+    // TODO(mql5): account query
+    //   double freeMargin = AccountInfoDouble(ACCOUNT_MARGIN_FREE);
+    if freeMargin <= 0.0
+        _result := false
+    _result := (need <= freeMargin * InpMaxMarginPercent / 100.0)
+ValidateSymbol(err) =>
+    bool _result = false
+    // TODO(mql5): symbol properties
+    //   string profit = SymbolInfoString(_Symbol, SYMBOL_CURRENCY_PROFIT);
+    if profit != "JPY"
+        err = "profit currency is " + profit + ", JPY is expected"
+        _result := false
+    if syminfo.precision != 3
+        err = StringFormat("digits=%d, a 3-digit JPY quote is expected", syminfo.precision)
+        _result := false
+    if InpPipPoints <= 0  or  PipSize() <= 0.0
+        err = "invalid pip size"
+        _result := false
+    if TickValuePerPoint() <= 0.0
+        err = "tick value/tick size are not set by the broker"
+        _result := false
+    _result := true
+// +------------------------------------------------------------------+
+// | Position and history helpers                                     |
+// +------------------------------------------------------------------+
+CountEAPositions(ticket) =>
+    int _result = 0
+    ticket = 0
+    int count = 0
+    // TODO(mql5): position query
+    //   for(int i = PositionsTotal() - 1; i >= 0; i--)
+    //   {
+    //   ulong t = PositionGetTicket(i);
+    //   if(t == 0)
+    //   continue;
+    //   if(PositionGetInteger(POSITION_MAGIC) != InpMagic)
+    //   continue;
+    //   if(PositionGetString(POSITION_SYMBOL) != _Symbol)
+    //   continue;
+    //   count++;
+    //   if(ticket == 0)
+    //   ticket = t;
+    //   }
+    _result := count
+CountForeignPositions() =>
+    int _result = 0
+    int count = 0
+    // TODO(mql5): position query
+    //   for(int i = PositionsTotal() - 1; i >= 0; i--)
+    //   {
+    //   ulong t = PositionGetTicket(i);
+    //   if(t == 0)
+    //   continue;
+    //   if(PositionGetString(POSITION_SYMBOL) != _Symbol)
+    //   continue;
+    //   if(PositionGetInteger(POSITION_MAGIC) == InpMagic)
+    //   continue;
+    //   count++;
+    //   }
+    _result := count
+// --- restart protection: was there already an entry of this EA today (server time)
+AlreadyTradedToday(utc) =>
+    bool _result = false
+    int from = (datetime)(DayStart(utc) + ServerOffsetSeconds(time))
+    int to_ = (datetime)(time + 60)
+    if from >= to_
+        _result := false
+    if  not HistorySelect(from, to_)
+        _result := false
+    // TODO(mql5): deal history
+    //   int total = HistoryDealsTotal();
+    for i = 0 to (total) - 1
+        // TODO(mql5): deal history
+        //   ulong deal = HistoryDealGetTicket(i);
+        if deal == 0
+        // TODO(mql5): unclassified
+        //   continue;
+        if HistoryDealGetString(deal, DEAL_SYMBOL) != syminfo.ticker
+        // TODO(mql5): unclassified
+        //   continue;
+        if HistoryDealGetInteger(deal, DEAL_MAGIC) != InpMagic
+        // TODO(mql5): unclassified
+        //   continue;
+        if HistoryDealGetInteger(deal, DEAL_ENTRY) != DEAL_ENTRY_IN
+        // TODO(mql5): unclassified
+        //   continue;
+        _result := true
+    _result := false
+RecoverState() =>
+    float _result = na
+    int ticket = 0
+    if CountEAPositions(ticket) <= 0
+    // return void
+        if  not PositionSelectByTicket(ticket)
+    // return void
+        g_openTicket = ticket
+    // TODO(mql5): position query
+    //   g_slPrice    = PositionGetDouble(POSITION_SL);
+    // TODO(mql5): position query
+    //   g_entryUtc   = (datetime)PositionGetInteger(POSITION_TIME);
+    // TODO(mql5): printf format
+    //   PrintFormat("ForexLAB: recovered open position %I64u, sl=%.3f", ticket, g_slPrice);
+// +------------------------------------------------------------------+
+// | Trading permissions                                              |
+// +------------------------------------------------------------------+
+TradingAvailable() =>
+    bool _result = false
+    if  not InpEnableTrading  and   not g_isTester
+        _result := false
+    if  not TerminalInfoInteger
+        _result := false
+    if  not MQLInfoInteger
+        _result := false
+    if  not AccountInfoInteger
+        _result := false
+    if  not AccountInfoInteger
+        _result := false
+    if SymbolInfoInteger(syminfo.ticker, SYMBOL_TRADE_MODE) != SYMBOL_TRADE_MODE_FULL
+        _result := false
+    _result := true
+// +------------------------------------------------------------------+
+// | Entry / exit                                                     |
+// +------------------------------------------------------------------+
+TryEntry(utc, tokyoDay) =>
+    float _result = na
+    if  not TradingAvailable()
+    // return void
+        float spread = SpreadPips()
+    if spread > InpMaxSpreadPips
+    // return void
+    // TODO(mql5): symbol properties
+    //   double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+    // TODO(mql5): symbol properties
+    //   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+    if bid <= 0.0  or  ask <= 0.0
+    // return void
+    // --- netting accounts cannot hold two positions in the same symbol
+        if  not g_isHedging  and  CountForeignPositions() > 0
+        log.info("ForexLAB: entry skipped, a foreign position occupies the symbol")
+        // return void
+    float slDistance = InpSlPips * PipSize()
+    // TODO(mql5): symbol properties
+    //   double minStop    = (double)SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL) * _Point;
+    if slDistance < minStop
+        // TODO(mql5): printf format
+        //   PrintFormat("ForexLAB: SL %.3f is below the broker stops level %.3f", slDistance, minStop);
+        // return void
+    float slPrice = math.round(bid + slDistance, syminfo.precision)
+    if slPrice - ask < minStop
+        // TODO(mql5): printf format
+        //   PrintFormat("ForexLAB: SL %.3f is rejected, ask %.3f, stops level %.3f", slPrice, ask, minStop);
+        // return void
+    float lots = CalcLotsByStop(slDistance / syminfo.mintick)
+    if lots <= 0.0
+        g_lastTradeDay = tokyoDay
+        // TODO(mql5): bitwise operator
+        //   PrintFormat("ForexLAB: skip %s, lot below minimum (risk %.2f%%)", TimeToString(utc, TIME_DATE | TIME_MINUTES), InpRiskPercent);
+        // return void
+    if  not MarginFits(lots, bid)
+        // TODO(mql5): bitwise operator
+        //   PrintFormat("ForexLAB: skip %s, margin limit %.1f%% would be exceeded", TimeToString(utc, TIME_DATE | TIME_MINUTES), InpMaxMarginPercent);
+        // return void
+    if  not trade.Sell(lots, syminfo.ticker, 0.0, slPrice, 0.0, InpComment)
+        // TODO(mql5): CTrade order wrapper
+        //   PrintFormat("ForexLAB: entry failed retcode=%d (%s)", trade.ResultRetcode(), trade.ResultComment());
+        // return void
+    int ticket = 0
+    CountEAPositions(ticket)
+    g_openTicket   = ticket
+    g_slPrice      = slPrice
+    g_entryUtc     = utc
+    g_lastTradeDay = tokyoDay
+    // TODO(mql5): bitwise operator
+    //   PrintFormat("TF_ENTRY utc=%s server=%s lots=%.2f bid=%.3f sl=%.3f spread=%.1fp", TimeToString(utc, TIME_DATE | TIME_SECONDS), TimeToString(TimeCurrent(), TIME_DATE | TIME_SECONDS), lots, bid, slPrice, spread);
+ManageOpenPosition(utc) =>
+    float _result = na
+    int ticket = 0
+    int open = CountEAPositions(ticket)
+    if open <= 0
+        g_openTicket = 0
+        // return void
+    if  not PositionSelectByTicket(ticket)
+    // return void
+    // TODO(mql5): symbol properties
+    //   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+    // --- a missing stop loss is never tolerated: restore it next to the market
+    // TODO(mql5): position query
+    //   double posSl = PositionGetDouble(POSITION_SL);
+    if posSl <= 0.0
+        // TODO(mql5): position query
+        //   double openPrice = PositionGetDouble(POSITION_PRICE_OPEN);
+        float slPrice = math.round(openPrice + InpSlPips * PipSize(), syminfo.precision)
+        if ask > 0.0  and  slPrice - ask > 0.0
+            if trade.PositionModify(ticket, slPrice, 0.0)
+            // TODO(mql5): printf format
+            //   PrintFormat("ForexLAB: protective SL restored at %.3f", slPrice);
+            else
+            // TODO(mql5): CTrade order wrapper
+            //   PrintFormat("ForexLAB: SL restore failed retcode=%d (%s)", trade.ResultRetcode(), trade.ResultComment());
+    bool timeExpired = (utc >= (datetime)(DayStart(utc) + InpExitSec))
+    if  not timeExpired
+    // return void
+        float askRef = ask
+    if  not trade.PositionClose(ticket)
+        // TODO(mql5): CTrade order wrapper
+        //   PrintFormat("ForexLAB: exit failed %I64u retcode=%d (%s)", ticket, trade.ResultRetcode(), trade.ResultComment());
+        // return void
+    // TODO(mql5): bitwise operator
+    //   PrintFormat("TF_EXIT utc=%s server=%s reason=TIME ask=%.3f sl=%.3f entryUtc=%s retcode=%d", TimeToString(utc, TIME_DATE | TIME_SECONDS), TimeToString(TimeCurrent(), TIME_DATE | TIME_SECONDS), askRef, PositionGetDouble(POSITION_SL), TimeToString(g_entryUtc, TIME_DATE | TIME_SECONDS), trade.ResultRetcode());
+    g_openTicket = 0
+// +------------------------------------------------------------------+
+// | Events                                                           |
+// +------------------------------------------------------------------+
+// ---- OnInit: no Pine hook; body folded into the script or dropped ----
+    g_isTester  = bool(MQLInfoInteger)
+    // TODO(mql5): account query
+    //   g_isHedging = (AccountInfoInteger(ACCOUNT_MARGIN_MODE) == ACCOUNT_MARGIN_MODE_RETAIL_HEDGING);
+    string err = ""
+    if  not ValidateSymbol(err)
+        // TODO(mql5): printf format
+        //   PrintFormat("ForexLAB: %s", err);
+        _result := INIT_PARAMETERS_INCORRECT
+    if InpEntryStartSec < 0  or  InpEntryEndSec <= InpEntryStartSec  or  InpExitSec <= InpEntryEndSec  or  InpExitSec >= 86400
+        log.info("Invalid schedule (UTC seconds)")
+        _result := INIT_PARAMETERS_INCORRECT
+    if InpSlPips <= 0.0  or  InpRiskPercent <= 0.0  or  InpRiskPercent > 5.0
+        log.info("SL and risk must be positive
+        risk <= 5%")
+        _result := INIT_PARAMETERS_INCORRECT
+    if InpMaxSpreadPips <= 0.0  or  InpMaxSpreadPips > 20.0
+        log.info("Max spread must be positive and <= 20 pips")
+        _result := INIT_PARAMETERS_INCORRECT
+    if InpMaxLot <= 0.0
+        log.info("Max lot must be positive")
+        _result := INIT_PARAMETERS_INCORRECT
+    if InpServerOffsetMin > -1000  and  (InpServerOffsetMin < -720  or  InpServerOffsetMin > 840)
+        log.info("Server offset must be within -720..840 minutes or -1000 for auto")
+        _result := INIT_PARAMETERS_INCORRECT
+    // TODO(mql5): CTrade order wrapper
+    //   trade.SetExpertMagicNumber(InpMagic);
+    // TODO(mql5): CTrade order wrapper
+    //   trade.SetDeviationInPoints(InpSlippagePoints);
+    // TODO(mql5): CTrade order wrapper
+    //   trade.SetTypeFillingBySymbol(_Symbol);
+    // TODO(mql5): CTrade order wrapper
+    //   trade.SetAsyncMode(false);
+    // TODO(mql5): CTrade order wrapper
+    //   trade.LogLevel(LOG_LEVEL_ERRORS);
+    if  not g_isTester
+        if  not ResolveLiveOffset()
+            log.info("ForexLAB: cannot determine the broker server offset, set InpServerOffsetMin manually")
+            _result := INIT_FAILED
+        // TODO(mql5): event handler
+        //   EventSetTimer(300);
+    g_openTicket   = 0
+    g_slPrice      = 0.0
+    g_lastTradeDay = 0
+    RecoverState()
+    // TODO(mql5): printf format
+    //   PrintFormat("ForexLAB init: %s digits=%d entry %s-%s UTC exit %s UTC SL %.1f pips risk %.2f%% spread<=%.1f pips mode=%s offset=%+.1fh tester=%s", _Symbol, _Digits, TimeToString((datetime)InpEntryStartSec, TIME_MINUTES), TimeToString((datetime)InpEntryEndSec, TIME_MINUTES), TimeToString((datetime)InpExitSec, TIME_MINUTES), InpSlPips, InpRiskPercent, InpMaxSpreadPips, (g_isHedging ? "hedging" : "netting"), (g_isTester ? 0.0 : g_liveOffsetSec / 3600.0), (g_isTester ? "yes" : "no"));
+    if  not g_isTester  and   not InpEnableTrading
+        log.info("ForexLAB: trading is disabled (InpEnableTrading=false). The EA only monitors the market.")
+    log.info("WARNING: research prototype. Backtests do not guarantee future results
+    a stop loss is always sent.")
+    _result := INIT_SUCCEEDED
+// ---- OnDeinit: no Pine hook; body folded into the script or dropped ----
+    if  not g_isTester
+    // TODO(mql5): event handler
+    //   EventKillTimer();
+    g_openTicket = 0
+// ---- OnTimer: no Pine hook; body folded into the script or dropped ----
+    if g_isTester
+    // return void
+        int previous = g_liveOffsetSec
+    if  not ResolveLiveOffset()
+        log.info("ForexLAB: server offset refresh failed")
+        // return void
+    if InpVerbose  and  previous != g_liveOffsetSec
+    // TODO(mql5): printf format
+    //   PrintFormat("ForexLAB: server offset is now %+.1f h", g_liveOffsetSec / 3600.0);
+// ---- OnTradeTransaction: no Pine hook; body folded into the script or dropped ----
+    if trans.type != TRADE_TRANSACTION_DEAL_ADD
+    // return void
+        int deal = trans.deal
+    if deal == 0  or   not HistoryDealSelect(deal)
+    // return void
+        if HistoryDealGetString(deal, DEAL_SYMBOL) != syminfo.ticker
+    // return void
+        if HistoryDealGetInteger(deal, DEAL_MAGIC) != InpMagic
+    // return void
+    // TODO(mql5): deal history
+    //   ENUM_DEAL_ENTRY entry = (ENUM_DEAL_ENTRY)HistoryDealGetInteger(deal, DEAL_ENTRY);
+    if entry == DEAL_ENTRY_IN
+        // TODO(mql5): deal history
+        //   g_openTicket = (ulong)HistoryDealGetInteger(deal, DEAL_POSITION_ID);
+        if InpVerbose
+        // TODO(mql5): deal history
+        //   PrintFormat("ForexLAB: fill deal=%I64u price=%.3f volume=%.2f sl=%.3f", deal, HistoryDealGetDouble(deal, DEAL_PRICE), HistoryDealGetDouble(deal, DEAL_VOLUME), g_slPrice);
+        // return void
+    if entry == DEAL_ENTRY_OUT  or  entry == DEAL_ENTRY_OUT_BY
+        // TODO(mql5): deal history
+        //   double net = HistoryDealGetDouble(deal, DEAL_PROFIT)
+        // TODO(mql5): deal history
+        //   + HistoryDealGetDouble(deal, DEAL_SWAP)
+        // TODO(mql5): deal history
+        //   + HistoryDealGetDouble(deal, DEAL_COMMISSION);
+        // TODO(mql5): bitwise operator
+        //   PrintFormat("TF_CLOSED deal=%I64u utc=%s price=%.3f net=%.2f %s sl=%.3f", deal, TimeToString(ToUtc((datetime)HistoryDealGetInteger(deal, DEAL_TIME)), TIME_DATE | TIME_SECONDS), HistoryDealGetDouble(deal, DEAL_PRICE), net, AccountInfoString(ACCOUNT_CURRENCY), g_slPrice);
+        g_openTicket = 0
+        g_slPrice    = 0.0
+// ---- OnTick: once per closed bar ----
+if barstate.isconfirmed
+    int utc = ToUtc(time)
+    // --- exit management comes first, so no entry can happen while a position is open
+    ManageOpenPosition(utc)
+    int ticket = 0
+    if CountEAPositions(ticket) > 0
+    // return void
+        int tokyo = (datetime)(utc + 9 * 3600)
+    string tag = ""
+    if  not IsTradingDay(tokyo, tag)
+    // return void
+        int tokyoDay = DayStart(tokyo)
+    if g_lastTradeDay == tokyoDay
+    // return void
+        int secOfDay = (int)(utc % 86400)
+    if secOfDay < InpEntryStartSec  or  secOfDay > InpEntryEndSec
+    // return void
+    // --- restart protection: history may already hold today's entry
+        if AlreadyTradedToday(utc)
+        g_lastTradeDay = tokyoDay
+        // return void
+    TryEntry(utc, tokyoDay)
+// +------------------------------------------------------------------+
