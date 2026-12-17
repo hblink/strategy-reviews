@@ -1,0 +1,123 @@
+{
+  "study": "gianluca-state-machine",
+  "written": "2026-12-17T16:13:37+00:00",
+  "source_post": {
+    "url": "https://x.com/LabSpeculation/status/2133384491754512747",
+    "author": "LabSpeculation",
+    "language": "zh",
+    "pulled": "2026-12-17, GetXAPI tweet/detail, 1 call, $0.001"
+  },
+  "files": {
+    "GianlucaStateMachine.pine": {
+      "bytes": 11167,
+      "sha256": "2013efa21dff98304b477b83c5ba35adfded4f2442f6c0317e8c6a56b07e3086"
+    },
+    "README.md": {
+      "bytes": 5314,
+      "sha256": "90b58f17f2777ba6064a1c14aba78518e467d3521391fbda09d186143178f0ca"
+    },
+    "analyse.py": {
+      "bytes": 6260,
+      "sha256": "bfeae74dd3185449ddea49346474c4fc7fb63070944701e367b31a5951018d6e"
+    },
+    "bars-nq-1h.json.gz": {
+      "bytes": 216902,
+      "sha256": "07584d8ea045c3bb889a349e9b896c8476756c559c24a01b85484ebc7b349578"
+    },
+    "bars-qqq-1h.json.gz": {
+      "bytes": 315662,
+      "sha256": "41cd64478dd6661c88bcb533d3d7bfd7f28d53e750513e45c7fbd892d58da69a"
+    },
+    "bars.mjs": {
+      "bytes": 579,
+      "sha256": "1ceed1cbda93c716fbb503e3e13fe6eea62baec9f6a02caf7e84fae4472e1ea1"
+    },
+    "chart-nq.png": {
+      "bytes": 72028,
+      "sha256": "285a6711a3e48f8a95ff20476a3720ca34c2145db8e91b422f603317360f5af2"
+    },
+    "chart-qqq.png": {
+      "bytes": 117237,
+      "sha256": "f112a69030363642e1b67950cce4f7356f23aea5836d0b0a25bf7be47177bcc0"
+    },
+    "equity-nq.png": {
+      "bytes": 129523,
+      "sha256": "8c065bd79bae145bc8f1d97bbf8e65e099409654ddd8539d8c21de4886c0967f"
+    },
+    "equity-qqq.png": {
+      "bytes": 115478,
+      "sha256": "dfbc9c6101afcddd0ebe426a17c07ae0d1f5147f639f64afba07388921401f16"
+    },
+    "filter-rates.json": {
+      "bytes": 260,
+      "sha256": "d088fdbe8f5ac444cc1af0bc37b8c7691130db4c767bb5f5bf03f0fd84053162"
+    },
+    "grid-qqq.json": {
+      "bytes": 3117,
+      "sha256": "c1b698db507199cff6121ac32f47423bebf893044a3c5ab8fff10d13504406ac"
+    },
+    "grid.py": {
+      "bytes": 2140,
+      "sha256": "2b5c43f7e8ce0c9c96b29fb293b687b30d61fcc9d0f22c124a8305a1054ce4d0"
+    },
+    "metrics-nq.json": {
+      "bytes": 927,
+      "sha256": "c581a9f34124f49f1f7534a203d9af9601e5258ba17378be6059d20e73147823"
+    },
+    "metrics-qqq.json": {
+      "bytes": 900,
+      "sha256": "e82c8cb804ae74058f4caab25859154eadd6031c3fe2fa260efec00bd765f90a"
+    },
+    "native-nq.json": {
+      "bytes": 20627,
+      "sha256": "beff1562ad664fa114d7bf53fd5fd415316b46e4e352c1039f5c31653537a36a"
+    },
+    "native-qqq.json": {
+      "bytes": 9254,
+      "sha256": "02bafbafcc96d2527658ba2a3b0fabb37ed85040f86122c04fe11fe40de2a9a1"
+    },
+    "paper.md": {
+      "bytes": 9792,
+      "sha256": "21ff3158247d110d9145bad0796e52794cad8b6817fdfc7a4e1be3bd5d72913c"
+    },
+    "render.mjs": {
+      "bytes": 937,
+      "sha256": "66ab1eef50547c5654cf31e23767cc7f78092530548f97ec03720b3fac87ceed"
+    },
+    "source-post.json": {
+      "bytes": 5522,
+      "sha256": "b8ab2757e1bf92f49edefcc8e358f82fa7f40b551c4b602c09e049359d6b15fe"
+    }
+  },
+  "feeds": {
+    "bars-qqq-1h.json.gz": {
+      "rows": 8271,
+      "first": 1734449400,
+      "last": 1797523508,
+      "sha256_uncompressed": "e3219ad2bf600c3e385caab336a31977dfd8d38dde981ab11c9920d652ac3517",
+      "source": "marketview-terminal fetchBacktestBars, Yahoo feed, interval 1h, range 2y"
+    },
+    "bars-nq-1h.json.gz": {
+      "rows": 11436,
+      "first": 1734451200,
+      "last": 1797523083,
+      "sha256_uncompressed": "e33e655e37d294d231a84630a5ed9270abbd6d190c67b28bd56ca52768e756d9",
+      "source": "marketview-terminal fetchBacktestBars, Yahoo feed, interval 1h, range 2y"
+    }
+  },
+  "pine_engine": {
+    "repository": "marketview-terminal",
+    "path": "/home/ubuntu/marketview-terminal",
+    "commit": "434ae82b4f7a558eba5b9d95caa2e41e17fe887f",
+    "committed": "2026-12-15T20:34:33+01:00",
+    "entry_point": "server/pine.mjs, evaluatePine with allowStrategy, renderPinePng for the chart",
+    "refusals": [
+      "pyramiding",
+      "strategy.position_avg_price",
+      "strategy.closedtrades",
+      "math.mod"
+    ]
+  },
+  "python": "Python 3.12.3",
+  "node": "v22.23.4"
+}

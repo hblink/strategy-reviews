@@ -1,0 +1,257 @@
+//@version=6
+// Gianluca's five-step system, as described in the post this port follows.
+//   1. state: ATR(14) percentile over 200 bars, trade only the 51-75 bucket
+//   2. duration: Bayesian online change-point run length, "new" = 30 bars or fewer
+//   3. trend: today's developing value area against yesterday's, plus structure
+//   4. trigger: retrace into yesterday's value area, then a close back above its upper edge
+//   5. size: a score of 0-4 scales the position, and a loss skips the next signal
+//
+// One position at a time: the runtime holds a single position, so the post's rule of adding a
+// second entry after the target is not modelled. Exits are the signal bar's low as the stop, 2R
+// as the target, and a close-out at the structure high.
+strategy("Gianluca: state, value area, breakout", overlay=true, process_orders_on_close=true,
+     initial_capital=100000, default_qty_type=strategy.fixed, default_qty_value=1)
+
+// ---- inputs ---------------------------------------------------------------------------------
+atrLen     = input.int(14,  "ATR length",            minval=2)
+atrRank    = input.int(200, "ATR percentile window", minval=20)
+bucketLo   = input.float(51, "Regime bucket, low edge (%)",  minval=0, maxval=100)
+bucketHi   = input.float(75, "Regime bucket, high edge (%)", minval=0, maxval=100)
+
+hazard     = input.float(1.0 / 30, "Change-point hazard rate", minval=0.001, maxval=0.5)
+maxRL      = input.int(160, "Change-point max run length", minval=20)
+newMax     = input.int(30,  "New state: run length at most", minval=5)
+
+pivotLen   = input.int(10, "Structure pivot length", minval=2)
+vaBins     = input.int(24, "Value area bins", minval=8, maxval=60)
+vaPct      = input.float(70, "Value area share (%)", minval=50, maxval=95)
+vaSpan     = input.float(3.0, "Value area grid half-width, in ATRs", minval=1.0, step=0.5)
+
+tickSize   = input.float(0.01, "Tick size", minval=0.0001, step=0.01)
+minTicks   = input.float(6, "Breakout margin (ticks)", minval=0)
+rMult      = input.float(2.0, "Target in R", minval=0.5, step=0.5)
+
+riskPct    = input.float(0.5, "Risk per trade (% of capital)", minval=0.01, step=0.1)
+capital0   = input.float(100000, "Capital for sizing", minval=1000)
+dynQty     = input.bool(true, "Scale size by score")
+leverage   = input.float(2.0, "Maximum notional, multiple of capital", minval=0.1, step=0.5)
+nyOnly     = input.bool(true, "New York hours only (13:30-20:00 UTC)")
+useVolume  = input.bool(true, "Volume filters and volume profile (off when the feed has no volume)")
+
+// ---- 1. state: volatility percentile ---------------------------------------------------------
+atr   = ta.atr(atrLen)
+rank  = ta.percentrank(atr, atrRank)
+regimeOk = rank >= bucketLo and rank <= bucketHi
+
+// ---- 2. duration: Bayesian online change-point on log returns --------------------------------
+// Gaussian predictive with an unknown mean and a rolling sigma, so a run of length r is scored
+// against the mean of its own r bars: N(x; mean_r, sigma^2 * (1 + 1/r)).
+lr = math.log(close / close[1])
+sigmaLen = input.int(250, "Change-point volatility window", minval=30)
+sigma = math.max(ta.stdev(lr, sigmaLen), 0.000001)
+var array<float> hist = array.new_float(162, 0.0)
+var array<float> pref = array.new_float(162, 0.0)
+var array<float> post = array.new_float(162, 0.0)
+array.set(post, 0, 1.0)
+var float runLen = 1.0
+if bar_index > 0 and not na(lr)
+    for i = 161 to 1
+        array.set(hist, i, array.get(hist, i - 1))
+    array.set(hist, 0, lr)
+    array.set(pref, 0, 0.0)
+    for i = 1 to 161
+        array.set(pref, i, array.get(pref, i - 1) + array.get(hist, i - 1))
+    array<float> nxt = array.new_float(162, 0.0)
+    float newMass = 0.0
+    for r = 0 to 160
+        p = array.get(post, r)
+        if p > 0
+            float like = 0.0
+            if r == 0
+                // the prior predictive: broad, so a fresh run is not automatically the sharpest
+                v0 = sigma * sigma * 100
+                like := math.exp(-lr * lr / (2 * v0)) / math.sqrt(v0)
+            else
+                // the mean of the r bars before this one, so the current bar is not in its own prior
+                m = (array.get(pref, r + 1) - array.get(hist, 0)) / r
+                v = sigma * sigma * (1 + 1 / r)
+                like := math.exp(-(lr - m) * (lr - m) / (2 * v)) / math.sqrt(v)
+            if r < 161
+                array.set(nxt, r + 1, p * like * (1 - hazard))
+            newMass += p * like * hazard
+    array.set(nxt, 0, newMass)
+    float s = 0.0
+    for r = 0 to 161
+        s += array.get(nxt, r)
+    if s > 0
+        for r = 0 to 161
+            array.set(nxt, r, array.get(nxt, r) / s)
+        float e = 0.0
+        for r = 0 to 161
+            e += r * array.get(nxt, r)
+        runLen := e
+        for r = 0 to 161
+            array.set(post, r, array.get(nxt, r))
+stateNew   = runLen <= newMax
+durationOk = stateNew
+
+// ---- 3. trend: developing value area against yesterday's ------------------------------------
+// The grid is fixed for the session at the open, half-width vaSpan ATRs either side, so the
+// profile is stable while it fills. Yesterday's value area is the one the previous session left.
+newDay = ta.change(time("D")) != 0
+var float gridLow  = na
+var float gridW    = na
+var array<float> bins = array.new_float(60, 0.0)
+var float prevVAH  = na
+var float prevVAL  = na
+var float todayVAH = na
+var float todayVAL = na
+var float todayPOC = na
+
+if newDay
+    prevVAH := todayVAH
+    prevVAL := todayVAL
+    gridLow := open - vaSpan * atr
+    gridW   := 2 * vaSpan * atr / vaBins
+    for i = 0 to 59
+        array.set(bins, i, 0.0)
+
+if not na(gridW) and gridW > 0
+    int idx = math.round((hl2 - gridLow) / gridW)
+    idx := math.max(0, math.min(vaBins - 1, idx))
+    w = useVolume ? nz(volume) : 1.0
+    array.set(bins, idx, array.get(bins, idx) + w)
+
+float tot = 0.0
+int pocIdx = 0
+float pocVol = -1.0
+for i = 0 to 59
+    if i < vaBins
+        v = array.get(bins, i)
+        tot += v
+        if v > pocVol
+            pocVol := v
+            pocIdx := i
+float acc = pocVol
+int vaLo = pocIdx
+int vaHi = pocIdx
+if tot > 0
+    for k = 0 to 58
+        if acc < tot * vaPct / 100
+            float vBelow = vaLo > 0 ? array.get(bins, vaLo - 1) : -1.0
+            float vAbove = vaHi < vaBins - 1 ? array.get(bins, vaHi + 1) : -1.0
+            if vAbove >= vBelow and vaHi < vaBins - 1
+                vaHi := vaHi + 1
+                acc += vAbove
+            else if vaLo > 0
+                vaLo := vaLo - 1
+                acc += vBelow
+    todayPOC := gridLow + (pocIdx + 0.5) * gridW
+    todayVAH := gridLow + (vaHi + 1) * gridW
+    todayVAL := gridLow + vaLo * gridW
+
+// structure: last confirmed swing high and low
+ph = ta.pivothigh(high, pivotLen, pivotLen)
+pl = ta.pivotlow(low, pivotLen, pivotLen)
+var float structHigh = na
+var float structLow  = na
+if not na(ph)
+    structHigh := ph
+if not na(pl)
+    structLow := pl
+
+trendUp   = not na(prevVAH) and not na(todayVAH) and todayVAH > prevVAH and todayVAL > prevVAL
+trendDown = not na(prevVAH) and not na(todayVAH) and todayVAH < prevVAH and todayVAL < prevVAL
+structureOkLong  = na(structLow)  or close > structLow
+structureOkShort = na(structHigh) or close < structHigh
+
+// ---- 4. trigger: retrace into yesterday's value area, then break its edge --------------------
+var bool touchedLong  = false
+var bool touchedShort = false
+if newDay
+    touchedLong  := false
+    touchedShort := false
+if not na(prevVAH) and not na(prevVAL)
+    if low <= prevVAH and high >= prevVAL
+        touchedLong  := true
+        touchedShort := true
+
+margin = minTicks * tickSize
+v20 = ta.sma(volume, 20)
+volOk = not useVolume or (not na(v20) and (volume < volume[1] or volume < v20) and not (volume > volume[1] and volume > v20))
+
+// UTC hour from the bar stamp. This runtime hands `time` over in microseconds rather than
+// milliseconds, so the scale is detected once and the hour is taken without a modulo operator.
+ms = time > 100000000000000 ? time / 1000 : time
+utcH = math.floor(ms / 3600000) - 24 * math.floor(ms / 86400000)
+nyHours = utcH >= 13 and utcH < 20
+sessionOk = not nyOnly or nyHours
+
+breakLong  = touchedLong  and close > prevVAH + margin and high > high[1] + margin
+breakShort = touchedShort and close < prevVAL - margin and low < low[1] - margin
+
+// a loss skips the next signal, and only the next one; the fill is inferred from the bar that
+// flattened the position
+var bool skipPending = false
+var bool wasFlat = true
+var float stopPx = na
+var float targetPx = na
+flatNow = strategy.position_size == 0
+if wasFlat == false and flatNow
+    lost = false
+    if not na(stopPx) and low <= stopPx
+        lost := true
+    else if not na(targetPx) and high >= targetPx
+        lost := false
+    else
+        lost := close < stopPx + (targetPx - stopPx) * 0.5
+    skipPending := lost
+wasFlat := flatNow
+
+// score 0-4: each yes adds one. The post's "first win after a losing run" is a result, not a
+// condition available before entry, so it is not scored here.
+int scoreNow = 0
+scoreNow += regimeOk ? 1 : 0
+scoreNow += stateNew ? 1 : 0
+scoreNow += useVolume and volume < volume[1] ? 1 : 0
+scoreNow += nyHours ? 1 : 0
+sizeScale = dynQty ? 0.5 + 0.5 * scoreNow / 4.0 : 1.0
+// risk-based size: the stop is the signal bar's extreme, so the quantity follows from the risk
+riskUsd = capital0 * riskPct / 100 * sizeScale
+
+longOk  = regimeOk and durationOk and trendUp and structureOkLong and volOk and sessionOk
+shortOk = regimeOk and durationOk and trendDown and structureOkShort and volOk and sessionOk
+signalLong  = longOk and breakLong
+signalShort = shortOk and breakShort
+hasSignal = signalLong or signalShort
+// the skipped signal is consumed, so one loss costs exactly one opportunity
+skipNow = skipPending and hasSignal and strategy.position_size == 0
+if skipNow
+    skipPending := false
+canEnter = strategy.position_size == 0 and not skipNow
+
+if canEnter and signalLong
+    stopPx := low
+    targetPx := close + rMult * (close - low)
+    qtyNow = math.min(riskUsd / math.max(close - low, tickSize), capital0 * leverage / close)
+    strategy.entry("L", strategy.long, qty=qtyNow)
+if canEnter and signalShort
+    stopPx := high
+    targetPx := close - rMult * (high - close)
+    qtyNow = math.min(riskUsd / math.max(high - close, tickSize), capital0 * leverage / close)
+    strategy.entry("S", strategy.short, qty=qtyNow)
+
+if strategy.position_size > 0
+    strategy.exit("XL", "L", stop=stopPx, limit=targetPx)
+    if not na(structHigh) and high >= structHigh
+        strategy.close("L", comment="structure high")
+if strategy.position_size < 0
+    strategy.exit("XS", "S", stop=stopPx, limit=targetPx)
+    if not na(structLow) and low <= structLow
+        strategy.close("S", comment="structure low")
+
+// ---- plots: the levels the strategy reads, nothing else, so the chart stays a price chart ----
+plot(prevVAH, "prevVAH", color=color.new(color.gray, 0), style=plot.style_linebr)
+plot(prevVAL, "prevVAL", color=color.new(color.gray, 0), style=plot.style_linebr)
+plot(todayVAH, "todayVAH", color=color.new(color.teal, 0), style=plot.style_linebr)
+plot(todayVAL, "todayVAL", color=color.new(color.teal, 0), style=plot.style_linebr)

@@ -1,0 +1,157 @@
+[
+  {
+    "variant": "baseline",
+    "inputs": {},
+    "trades": 27,
+    "winRatePct": 37.04,
+    "netPct": -1.406,
+    "profitFactor": 0.835,
+    "maxDrawdownPct": -4.59,
+    "payoff": 1.419,
+    "breakevenWinPct": 41.34,
+    "sharpe": -0.292
+  },
+  {
+    "variant": "target 1.5R",
+    "inputs": {
+      "rMult": 1.5
+    },
+    "trades": 28,
+    "winRatePct": 42.86,
+    "netPct": -0.597,
+    "profitFactor": 0.921,
+    "maxDrawdownPct": -4.525,
+    "payoff": 1.228,
+    "breakevenWinPct": 44.89,
+    "sharpe": -0.141
+  },
+  {
+    "variant": "target 3R",
+    "inputs": {
+      "rMult": 3.0
+    },
+    "trades": 26,
+    "winRatePct": 38.46,
+    "netPct": 1.035,
+    "profitFactor": 1.127,
+    "maxDrawdownPct": -4.179,
+    "payoff": 1.803,
+    "breakevenWinPct": 35.68,
+    "sharpe": 0.177
+  },
+  {
+    "variant": "regime 25-50",
+    "inputs": {
+      "bucketLo": 25,
+      "bucketHi": 50
+    },
+    "trades": 24,
+    "winRatePct": 54.17,
+    "netPct": 4.831,
+    "profitFactor": 2.15,
+    "maxDrawdownPct": -1.0,
+    "payoff": 1.819,
+    "breakevenWinPct": 35.47,
+    "sharpe": 1.095
+  },
+  {
+    "variant": "regime 75-100",
+    "inputs": {
+      "bucketLo": 75,
+      "bucketHi": 100
+    },
+    "trades": 27,
+    "winRatePct": 55.56,
+    "netPct": 5.323,
+    "profitFactor": 1.964,
+    "maxDrawdownPct": -0.962,
+    "payoff": 1.571,
+    "breakevenWinPct": 38.9,
+    "sharpe": 1.067
+  },
+  {
+    "variant": "margin 0 ticks",
+    "inputs": {
+      "minTicks": 0
+    },
+    "trades": 27,
+    "winRatePct": 37.04,
+    "netPct": -1.406,
+    "profitFactor": 0.835,
+    "maxDrawdownPct": -4.59,
+    "payoff": 1.419,
+    "breakevenWinPct": 41.34,
+    "sharpe": -0.292
+  },
+  {
+    "variant": "margin 20 ticks",
+    "inputs": {
+      "minTicks": 20
+    },
+    "trades": 27,
+    "winRatePct": 37.04,
+    "netPct": -1.406,
+    "profitFactor": 0.835,
+    "maxDrawdownPct": -4.59,
+    "payoff": 1.419,
+    "breakevenWinPct": 41.34,
+    "sharpe": -0.292
+  },
+  {
+    "variant": "hazard 1/60",
+    "inputs": {
+      "hazard": 0.016666666666666666
+    },
+    "trades": 27,
+    "winRatePct": 37.04,
+    "netPct": -1.406,
+    "profitFactor": 0.835,
+    "maxDrawdownPct": -4.59,
+    "payoff": 1.419,
+    "breakevenWinPct": 41.34,
+    "sharpe": -0.292
+  },
+  {
+    "variant": "all hours",
+    "inputs": {
+      "nyOnly": false
+    },
+    "trades": 29,
+    "winRatePct": 37.93,
+    "netPct": -1.481,
+    "profitFactor": 0.828,
+    "maxDrawdownPct": -4.59,
+    "payoff": 1.355,
+    "breakevenWinPct": 42.47,
+    "sharpe": -0.308
+  },
+  {
+    "variant": "no score scaling",
+    "inputs": {
+      "dynQty": false
+    },
+    "trades": 27,
+    "winRatePct": 37.04,
+    "netPct": -1.406,
+    "profitFactor": 0.835,
+    "maxDrawdownPct": -4.59,
+    "payoff": 1.419,
+    "breakevenWinPct": 41.34,
+    "sharpe": -0.292
+  },
+  {
+    "variant": "no skip after loss",
+    "inputs": {
+      "hazard": 0.03333333333333333,
+      "riskPct": 0.5
+    },
+    "trades": 27,
+    "winRatePct": 37.04,
+    "netPct": -1.406,
+    "profitFactor": 0.835,
+    "maxDrawdownPct": -4.59,
+    "payoff": 1.419,
+    "breakevenWinPct": 41.34,
+    "sharpe": -0.292
+  }
+]

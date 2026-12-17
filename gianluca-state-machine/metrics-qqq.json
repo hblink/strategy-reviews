@@ -1,0 +1,46 @@
+{
+  "trades": 27,
+  "wins": 10,
+  "losses": 17,
+  "winRatePct": 37.04,
+  "netUsd": -1405.92,
+  "netPct": -1.406,
+  "grossWinUsd": 7098.53,
+  "grossLossUsd": -8504.44,
+  "profitFactor": 0.835,
+  "avgWinUsd": 709.85,
+  "avgLossUsd": -500.26,
+  "payoff": 1.419,
+  "breakevenWinPct": 41.34,
+  "maxDrawdownPct": -4.59,
+  "sharpe": -0.292,
+  "sortino": -3.246,
+  "maxConsecLosses": 9,
+  "avgBarsHeld": 4.85,
+  "exposurePct": 1.58,
+  "avgSize": 114.416,
+  "years": 2.0,
+  "tradesPerYear": 13.5,
+  "ledgerCheckMaxAbsUsd": 0.0,
+  "bars": 8271,
+  "first": 1734449400,
+  "last": 1797523508,
+  "exits": {
+    "XL": 11,
+    "XS": 10,
+    "Close entry(s) order L": 3,
+    "Close entry(s) order S": 3
+  },
+  "sides": {
+    "long": 14,
+    "short": 13
+  },
+  "longNetUsd": -3128.18,
+  "longTrades": 14,
+  "shortNetUsd": 1722.26,
+  "shortTrades": 13,
+  "perYearUsd": {
+    "2025": -2605.81,
+    "2026": 1199.89
+  }
+}
