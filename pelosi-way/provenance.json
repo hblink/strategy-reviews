@@ -1,0 +1,96 @@
+{
+  "study": "Trading like a Pro, Nancy Pelosi Way",
+  "written": "2026-12-17",
+  "author": "Manus AI",
+  "source_repository": {
+    "url": "https://github.com/LuxAlgo/market-trackers",
+    "commit": "1ecfcca36a224d4758cc6e2e20cca216db43d5ee",
+    "commit_date": "2026-09-24",
+    "files": 430,
+    "read_with": {
+      "preset": "@preset/free-fast",
+      "resolved_model": "nvidia/nemotron-3.5-super-vl:free",
+      "prompt_tokens": 12554,
+      "completion_tokens": 799,
+      "cost_usd": 0,
+      "script": "extract_repo.py",
+      "output": "repo_extract.json"
+    },
+    "verified_claims": [
+      "price joins use filedAt, not transactedAt (packages/core/src/analytics/adapters.ts, adapters.test.ts)",
+      "backtest is entry at first close on/after filedAt, exit at windowDays, changePct only, no benchmark, no significance",
+      "no price data is shipped",
+      "data dumps published under CC0 in LuxAlgo/market-trackers-data"
+    ]
+  },
+  "data_dumps_not_used": {
+    "url": "https://github.com/LuxAlgo/market-trackers-data",
+    "reason": "congress/trades/snapshot.json.gz holds 175 rows from 2026 only"
+  },
+  "disclosures": {
+    "publisher": "House Clerk, financial disclosure portal",
+    "index_archives": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{YYYY}FD.zip",
+    "report_pdfs": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/{YYYY}/{DocID}.pdf",
+    "years": [
+      2014,
+      2026
+    ],
+    "filings_found": 85,
+    "periodic_transaction_reports_downloaded": 68,
+    "reports_with_transactions": 67,
+    "transactions_parsed": 216,
+    "parser": "parse_ptr.py"
+  },
+  "prices": {
+    "vendor": "London Strategic Edge",
+    "endpoint": "/v3/export?market=us_stocks&timeframe=1d",
+    "range": "2018-12-01 to 2026-12-17",
+    "symbols": 41,
+    "unavailable": [
+      "BCOR",
+      "BFET",
+      "BRCM",
+      "ELX",
+      "SFLY",
+      "TWO"
+    ],
+    "aliases": {
+      "FB": "META",
+      "SQ": "XYZ"
+    },
+    "series": "37 traded tickers plus SPY, QQQ, NANC, KRUZ"
+  },
+  "doctrine": {
+    "tool": "notebooklm",
+    "notebook_id": "a37e3fda-4f93-41f3-a357-b8c2fb794299",
+    "sources": 20,
+    "query": "congressional trading, disclosure, copying politicians",
+    "finding": "none of the 20 sources covers the subject",
+    "output": "doctrine_congress.json"
+  },
+  "method": {
+    "private_period": "close on transaction date to close on filing date",
+    "copyable_period": "close on filing date to close N sessions later, N in 21, 63, 126",
+    "entry": "first close on or after filing date, search forward 7 calendar days",
+    "benchmarks": [
+      "SPY",
+      "QQQ"
+    ],
+    "bootstrap": {
+      "cluster": "filing doc",
+      "iterations": 4000,
+      "seed": 11
+    },
+    "weighting": "equal across events unless labelled dollar-weighted"
+  },
+  "headline": {
+    "private_raw": 0.03209,
+    "private_excess_spy": 0.01978,
+    "private_excess_qqq": 0.01109,
+    "copy_126_excess_spy": 0.07841,
+    "copy_126_excess_qqq": 0.03368,
+    "timing_126_spy": -0.07066,
+    "nanc_cagr": 0.1477,
+    "spy_cagr": 0.1474
+  }
+}

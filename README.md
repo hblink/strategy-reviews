@@ -12,6 +12,15 @@ and record that let a reader recompute the verdict. One folder per script.
 | EMA 11 + VWAP (algojan) | @algojan, described rule, reimplemented Pine v6, read 2026-12-16 | negative on ES: 213 trades, 27.2% win rate, PF 1.095, gross +$245 against $1,065 of costs, net -$820; SPY +$15 over 173 trades; 0 of 24 settings profitable on ES; the stated 56.6% win rate and 396 trades do not reproduce | [algojan-emavwap](algojan-emavwap/) |
 | Gotobi / Tokyo-fix USDJPY short | u/EAForexLab, MQL5 expert advisor (MIT), Pine v6 reconstruction written 2026-12-17 | gross edge real, net edge absent: 558 trades over ten years, +1.64 pips a trade gross (t = 3.06), breakeven at 1.55 pips of round-trip cost, profit factor 0.93 and −199 pips at 2.0; the repository's 1.77 is a zero-cost tick run and reproduces at 1.32 gross on H1; no filter survives out of sample | [gotobi-tokyofix](gotobi-tokyofix/) |
 | Stochastic RSI, range gated | our own Pine v6 indicator, written 2026-12-17 | no positive expectancy on USDJPY or EURUSD H1 2017-26: the range gate halves the USDJPY loss (−0.85 → −0.42 pips a signal) without creating an edge, the trend-confirmed reading is flat at best, and the band setup fires 31 times in ten years | [stochrsi-range](stochrsi-range/) |
+| Trading like a Pro, Nancy Pelosi way | LuxAlgo/market-trackers at 1ecfcca, read 2026-12-17 with @preset/free-fast; study written 2026-12-17 | the advertised return is the private one: +1.98% vs SPY and +1.11% vs QQQ from execution to filing, over a median 25-day lag; after the filing, +2.88% vs SPY at 21 sessions (CI −0.25 to +6.52) and +1.70% at 63, with the six-month +7.84% falling to +3.37% vs QQQ (CI −0.92 to +8.82); sales beat purchases by 7.07 points, so no timing; the copy fund NANC matched SPY to 3 bp a year at 1.4x the volatility | [pelosi-way](pelosi-way/) |
+
+The Pelosi folder is the first study of a claim rather than a script: the repository it reviews is an
+ingestion and backtest engine for congressional disclosures, and what it measures is the return after
+the filing. The paper adds the clock the repository leaves out - execution to filing, the period when
+the information was private - and the two benchmarks that decide the question. Its deciding statistic
+is not a win rate but the side split: over six months the stocks sold returned 12.04% against the
+S&P 500 while the stocks bought returned 4.98%, which is what a growth book looks like and not what
+an informed trader's record looks like.
 
 The Gotobi folder is the first review of a source that is not a TradingView script at all: the
 repository ships MQL5, so the Pine was written from the expert advisor and every number comes from

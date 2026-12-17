@@ -1,0 +1,217 @@
+doc,filing_date,owner,asset,ticker,type,partial,transacted,notified,amount_min,amount_max
+2014_20001991,11/5/2014,SP,alcoa Inc. (aa) FIlINg sTaTus: New,AA,S,False,2014-10-23,2014-10-23,15001,50000
+2014_20001991,11/5/2014,SP,"Blucora, Inc. (BCoR) FIlINg sTaTus: New",BCOR,S,False,2014-10-23,2014-10-23,1001,15000
+2014_20001991,11/5/2014,SP,Broadcom Corporation - Class a (BRCM) FIlINg sTaTus: New,BRCM,S,False,2014-10-23,2014-10-23,1001,15000
+2014_20001991,11/5/2014,SP,Dow Chemical Company (DoW) FIlINg sTaTus: New,DOW,S,False,2014-10-23,2014-10-23,15001,50000
+2014_20001991,11/5/2014,SP,Emulex Corporation (ElX) FIlINg sTaTus: New,ELX,S,False,2014-10-23,2014-10-23,1001,15000
+2014_20001991,11/5/2014,SP,"Entropic Communications, Inc. (ENTR) FIlINg sTaTus: New",ENTR,S,False,2014-10-23,2014-10-23,1001,15000
+2014_20001991,11/5/2014,SP,Mcgrath RentCorp (MgRC) FIlINg sTaTus: New DEsCRIPTIoN: Contribution of shares held personally to The Paul & Nancy Pelosi Charitable Foundation via transfer between brokerage accounts.,MGRC,S,False,2014-09-22,2014-09-22,50001,100000
+2014_20001991,11/5/2014,SP,Robert Half International Inc. (RHI) FIlINg sTaTus: New DEsCRIPTIoN: Contribution of shares held personally to The Paul & Nancy Pelosi Charitable Foundation via transfer between brokerage accounts. ID Owner Asset Transaction Date Notification Amount Type Date,RHI,S,False,2014-09-22,2014-09-22,100001,250000
+2014_20001991,11/5/2014,SP,"shutterfly, Inc. (sFlY) FIlINg sTaTus: New",SFLY,S,False,2014-10-23,2014-10-23,15001,50000
+2014_20001991,11/5/2014,SP,"sunEdison, Inc. (suNE) FIlINg sTaTus: New cOmmeNTS INITIAl PublIc OfferINgS j Yes n k l m n i No j k l m cerTIfIcATION AND SIgNATure b I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the c",SUNE,P,False,2014-10-24,2014-10-24,100001,250000
+2014_20002236,12/17/2014,,"Hertz global Holdings, Inc (HTZ) FIlINg sTaTus: New DEsCRIPTION: Purchase of 50 Options",HTZ,P,False,2014-11-05,2014-11-05,15001,50000
+2014_20002236,12/17/2014,,"Hertz global Holdings, Inc (HTZ) FIlINg sTaTus: New DEsCRIPTION: Purchase of 150 Options",HTZ,P,False,2014-11-06,2014-11-06,50001,100000
+2014_20002236,12/17/2014,,"Hertz global Holdings, Inc (HTZ) FIlINg sTaTus: New DEsCRIPTION: Purchase of 200 Options",HTZ,P,False,2014-11-25,2014-11-25,100001,250000
+2014_20002236,12/17/2014,,"Hertz global Holdings, Inc (HTZ) FIlINg sTaTus: New DEsCRIPTION: Purchase of 100 Options",HTZ,P,False,2014-11-28,2014-11-28,50001,100000
+2014_20002236,12/17/2014,,"Walt Disney Company (DIs) FIlINg sTaTus: New DEsCRIPTION: Purchase of 8 Options commentS initial Public offeringS j Yes n k l m n i No j k l m certification anD Signature b I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the c",DIS,P,False,2014-11-28,2014-11-28,1001,15000
+2015_20002351,1/12/2015,,Visa Inc. (V) FIlINg sTaTus: New DEsCRIPTION: sale of 1000 shares,V,S,False,2014-12-29,2014-12-29,250001,500000
+2015_20002351,1/12/2015,,Visa Inc. (V) FIlINg sTaTus: New DEsCRIPTION: sale of 500 shares,V,S,False,2014-12-30,2014-12-30,100001,250000
+2015_20002351,1/12/2015,,"Walt Disney Company (DIs) FIlINg sTaTus: New DEsCRIPTION: Purchase of 92 Options commentS initial Public offeringS j Yes n k l m n i No j k l m certification anD Signature b I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the c",DIS,P,False,2014-12-10,2014-12-10,50001,100000
+2015_20003320,7/7/2015,,"2000005577 Hertz global Holdings, Inc (HTZ) FIlINg sTATus: Amended DEsCRIPTIoN: Purchase of 50 call options with a strike price of",HTZ,P,False,2014-11-05,2014-11-05,15001,50000
+2015_20003320,7/7/2015,,"2000005579 Hertz global Holdings, Inc (HTZ) FIlINg sTATus: Amended DEsCRIPTIoN: Purchase of 200 call options with a strike price of",HTZ,P,False,2014-11-25,2014-11-25,100001,250000
+2015_20003320,7/7/2015,,"2000005578 Hertz global Holdings, Inc (HTZ) FIlINg sTATus: Amended DEsCRIPTIoN: Purchase of 150 call options with a strike price of",HTZ,P,False,2014-11-06,2014-11-06,50001,100000
+2015_20003320,7/7/2015,,"2000005581 Hertz global Holdings, Inc (HTZ) FIlINg sTATus: Amended DEsCRIPTIoN: Purchase of 100 call options with a strike price of",HTZ,P,False,2014-11-28,2014-11-28,50001,100000
+2015_20003320,7/7/2015,,2000006116 Walt Disney Company (DIs) FIlINg sTATus: Amended DEsCRIPTIoN: Purchase of 92 call options with a strike price of,DIS,P,False,2014-12-10,2014-12-10,50001,100000
+2015_20003320,7/7/2015,,"2000005580 Walt Disney Company (DIs) FIlINg sTATus: Amended DEsCRIPTIoN: Purchase of 8 call options with a strike price of initial Public offeringS j Yes n k l m n i No j k l m certification anD Signature b I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the c",DIS,P,False,2014-11-28,2014-11-28,1001,15000
+2015_20003475,7/28/2015,,"Hertz global Holdings, Inc (HTZ) FIlINg sTaTus: New DEsCRIPTIoN: Purchase of 42 call options with a strike price of",HTZ,P,False,2015-07-15,2015-07-15,15001,50000
+2015_20003475,7/28/2015,,"Hertz global Holdings, Inc (HTZ) FIlINg sTaTus: New DEsCRIPTIoN: Purchase of 258 call options with a strike price of initial Public offeringS j Yes n k l m n i No j k l m certification anD Signature b I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the c",HTZ,P,False,2015-07-16,2015-07-16,100001,250000
+2016_20004503,2/2/2016,,"Salesforce.com Inc (CRM) FIlINg STaTuS: New DESCRIPTIoN: Contribution of 1,084 shares held personally to The Paul & Nancy Pelosi Charitable Foundation via transfer between brokerage accounts.",CRM,S,False,2015-12-30,2015-12-30,50001,100000
+2016_20004503,2/2/2016,,"Visa Inc. (V) FIlINg STaTuS: New DESCRIPTIoN: Contribution of 2,000 shares held personally to The Paul & Nancy Pelosi Charitable Foundation via transfer between brokerage accounts.",V,S,False,2015-12-30,2015-12-30,100001,250000
+2016_20004503,2/2/2016,,"Visa Inc. (V) FIlINg STaTuS: New DESCRIPTIoN: Sale of 5,000 Shares initial Public offeringS j Yes n k l m n i No j k l m certification anD Signature b I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the c",V,S,False,2015-12-29,2015-12-29,250001,500000
+2016_20004596,2/17/2016,,apple Inc. (aaPl) FIlINg sTaTus: New DEsCRIPTIoN: Purchase of 200 call options with a strike price of,AAPL,P,False,2016-01-13,2016-01-13,250001,500000
+2016_20004596,2/17/2016,,"Walt Disney Company (DIs) FIlINg sTaTus: New DEsCRIPTIoN: Exercised 100 call options (10,000 shares) expiring 1/15/16 at a strike price of initial Public offeringS j Yes n k l m n i No j k l m certification anD Signature b I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the c",DIS,P,False,2016-01-15,2016-01-15,500001,1000000
+2016_20005096,5/24/2016,,apple Inc. (aaPl) FIlINg sTaTus: New DEsCRIPTIoN: Purchase of 100 call options with a strike price of,AAPL,P,False,2016-05-17,2016-05-17,100001,250000
+2016_20005096,5/24/2016,,"square, Inc. Class a (sQ) FIlINg sTaTus: New DEsCRIPTIoN: Purchase of 50 call options with a strike price of initial Public offeringS j Yes n k l m n i No j k l m certification anD Signature b I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the c",SQ,P,False,2016-05-17,2016-05-17,1001,15000
+2016_20005689,8/17/2016,SP,"Mcgrath RentCorp (MgRC) FIlINg STaTuS: New DESCRIPTIoN: Sale of 8,000 Shares",MGRC,S,False,2016-07-21,2016-07-21,250001,500000
+2016_20005689,8/17/2016,SP,"Visa Inc. (V) FIlINg STaTuS: New DESCRIPTIoN: Sale of 1,250 Shares initial Public offeringS j Yes n k l m n i No j k l m certification anD Signature b I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the c",V,S,False,2016-07-21,2016-07-21,50001,100000
+2017_20006683,2/6/2017,JT,"1600 Atlas Peak Road - Real Estate Investment LoCATIoN: Napa/Napa, CA, US DESCRIPTIoN: Sale of Investment Property",,S,False,2016-12-30,2016-12-30,500001,1000000
+2017_20006683,2/6/2017,JT,"723 Mule Ears Court - Townhome LoCATIoN: Sugar Bowl/Placer, CA, US DESCRIPTIoN: Sale of Townhome initial Public offeringS j Yes n k l m n i No j k l m certification anD Signature b I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the c",,S,False,2016-12-27,2016-12-27,1000001,5000000
+2017_20006735,2/14/2017,SP,"apple Inc. (aaPl) FIlINg sTaTus: New DEsCRIPTIoN: Exercised 100 call options (10,000 shares) expiring 1/20/17 at a strike price of",AAPL,P,False,2017-01-19,2017-01-19,500001,1000000
+2017_20006735,2/14/2017,SP,apple Inc. (aaPl) FIlINg sTaTus: New DEsCRIPTIoN: sale of 100 call options with a strike price of,AAPL,S,False,2017-01-20,2017-01-20,250001,500000
+2017_20006735,2/14/2017,SP,"square, Inc. Class a (sQ) FIlINg sTaTus: New DEsCRIPTIoN: Exercised 50 call options (5,000 shares) expiring 1/20/17 at a strike price of initial Public offeringS j Yes n k l m n i No j k l m certification anD Signature b I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the c",SQ,P,False,2017-01-20,2017-01-20,15001,50000
+2017_20007655,7/20/2017,SP,"apple Inc. (aaPl) FIlINg sTaTus: New DEsCRIPTIoN: Exercised 100 call options (10,000 shares) expiring 6/16/17 at a strike price of",AAPL,P,False,2017-06-15,2017-06-15,500001,1000000
+2017_20007655,7/20/2017,SP,"BF Enterprises Common stock New (BFET) FIlINg sTaTus: New DEsCRIPTIoN: Partial cash liquidation initiated by corporation. initial Public offeringS j Yes n k l m n i No j k l m certification anD Signature b I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the c",BFET,S,False,2017-06-20,2017-06-20,1001,15000
+2018_20008699,1/10/2018,SP,"apple Inc. (aaPl) FIlINg sTaTus: New DEsCRIPTIoN: Contribution of 1,300 shares held personally to Isolep Enterprises via transfer between brokerage accounts.",AAPL,S,False,2017-12-21,2017-12-21,100001,250000
+2018_20008699,1/10/2018,SP,"apple Inc. (aaPl) FIlINg sTaTus: New DEsCRIPTIoN: sale of 9,000 shares",AAPL,S,False,2017-12-28,2017-12-28,1000001,5000000
+2018_20008699,1/10/2018,SP,"apple Inc. (aaPl) FIlINg sTaTus: New DEsCRIPTIoN: Contribution of 2,800 shares held personally to the Paul & Nancy Pelosi Charitable Foundation via transfer between brokerage accounts.",AAPL,S,False,2017-12-29,2017-12-29,250001,500000
+2018_20008699,1/10/2018,SP,"Visa Inc. (V) FIlINg sTaTus: New DEsCRIPTIoN: sale of 5,000 shares",V,S,False,2017-12-28,2017-12-28,500001,1000000
+2018_20008699,1/10/2018,SP,"Visa Inc. (V) FIlINg sTaTus: New DEsCRIPTIoN: Contribution of 1,750 shares held personally to Isolep Enterprises via transfer between brokerage accounts. initial Public offeringS j Yes n k l m n i No j k l m certification anD Signature b I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the c",V,S,False,2017-12-21,2017-12-21,100001,250000
+2018_20009030,2/26/2018,SP,apple Inc. (aaPl) FIlINg sTaTus: New DEsCRIPTIoN: Purchase of 50 call options with a strike price of,AAPL,P,False,2018-02-02,2018-02-02,100001,250000
+2018_20009293,4/16/2018,SP,"Dropbox, Inc. - Class a (DBX) FIlINg STaTuS: New DESCRIPTIoN: Purchase of 10,000 Shares initial Public offeringS j Yes n k l m n i No j k l m certification anD Signature b I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the c",DBX,P,False,2018-03-27,2018-03-27,250001,500000
+2018_20009481,9/6/2018,SP,"Amazon.com, Inc. (AMZN) [sT]",AMZN,P,False,2018-07-27,2018-07-27,1700,1000000
+2018_20009481,9/6/2018,SP,"Facebook, Inc. - Class A (FB) [sT]",FB,P,False,2018-07-27,2018-07-27,50001,100000
+2018_20009481,9/6/2018,SP,"Mojo Networks, Inc. [Ps]",,S,False,2018-08-23,2018-08-22,1001,15000
+2018_20010452,10/25/2018,SP,apple Inc. (aaPl) [sT],AAPL,P,False,2018-09-11,2018-09-11,500001,1000000
+2018_20010452,10/25/2018,SP,apple Inc. (aaPl) [sT],AAPL,P,False,2018-09-20,2018-09-20,500001,1000000
+2018_20010631,11/8/2018,SP,"amazon.com, Inc. (aMZN) [sT]",AMZN,P,False,2018-10-12,2018-10-12,1600,5000000
+2018_20010631,11/8/2018,SP,aT&T Inc. (T) [sT],T,P,False,2018-10-24,2018-10-24,250001,500000
+2018_20010631,11/8/2018,SP,"Facebook, Inc. - Class a (FB) [sT]",FB,P,False,2018-10-09,2018-10-09,100001,250000
+2019_20011279,3/11/2019,SP,BF Enterprises Common stock,,S,False,2019-02-07,2019-02-07,1001,15000
+2019_20011965,7/11/2019,SP,salesforce.com Inc (CRM) [oP],CRM,P,False,2019-06-14,2019-06-14,50001,100000
+2019_20011965,7/11/2019,SP,salesforce.com Inc (CRM) [oP],CRM,P,False,2019-06-18,2019-06-18,100001,250000
+2019_20012127,8/13/2019,SP,"Amazon.com, Inc. (AMZN) [oP]",AMZN,P,False,2019-07-22,2019-07-22,1700,1000000
+2019_20012127,8/13/2019,SP,"Netflix, Inc. (NFLX) [oP]",NFLX,P,False,2019-07-22,2019-07-22,100001,250000
+2019_20012127,8/13/2019,SP,"Netflix, Inc. (NFLX) [oP]",NFLX,P,False,2019-07-05,2019-07-05,250001,500000
+2019_20012127,8/13/2019,SP,"REoF XX, LLC [AB]",,P,False,2019-07-22,2019-07-22,100001,250000
+2019_20012288,9/18/2019,SP,"REoF XXI, llC [aB]",,P,False,2019-08-13,2019-08-13,250001,500000
+2019_20012288,9/18/2019,SP,Visa Inc. (V) [ST] c,V,S,True,2019-08-07,2019-08-07,100001,250000
+2019_20012343,9/19/2019,SP,Visa Inc. (V) [ST] c,V,S,True,2019-08-07,2019-08-07,100001,250000
+2020_20015042,2/11/2020,SP,"amazon.com, Inc. (aMZN) [sT]",AMZN,P,False,2020-01-16,2020-01-16,1600,5000000
+2020_20015042,2/11/2020,SP,"amazon.com, Inc. (aMZN) [sT]",AMZN,S,False,2020-01-16,2020-01-16,1700,500000
+2020_20015042,2/11/2020,SP,"amazon.com, Inc. (aMZN) [sT]",AMZN,S,False,2020-01-16,2020-01-16,1600,500000
+2020_20015042,2/11/2020,SP,"Facebook, Inc. - Class a (FB) [sT]",FB,P,False,2020-01-16,2020-01-16,250001,500000
+2020_20016155,3/3/2020,SP,"REoF XX, LLC [AB]",,P,False,2020-01-21,2020-01-21,50001,100000
+2020_20016340,4/1/2020,SP,alphabet Inc. - Class a (googl),GOOGL,P,False,2020-02-27,2020-02-27,1200,1000000
+2020_20016340,4/1/2020,SP,Microsoft Corporation (MsFT),MSFT,P,False,2020-02-28,2020-02-28,100001,250000
+2020_20016340,4/1/2020,SP,Microsoft Corporation (MsFT),MSFT,P,False,2020-02-20,2020-02-20,250001,500000
+2020_20016340,4/1/2020,SP,Microsoft Corporation (MsFT),MSFT,P,False,2020-02-21,2020-02-21,500001,1000000
+2020_20016340,4/1/2020,SP,"slack Technologies, Inc. Class a",,P,False,2020-02-20,2020-02-20,250001,500000
+2020_20016726,6/9/2020,SP,apple Inc. (aaPl) [ST] c,AAPL,S,True,2020-05-08,2020-05-08,500001,1000000
+2020_20016726,6/9/2020,SP,apple Inc. (aaPl) [ST] c,AAPL,S,True,2020-05-08,2020-05-08,1000001,5000000
+2020_20016726,6/9/2020,SP,"Facebook, Inc. - Class a (FB) [ST] c",FB,S,True,2020-05-08,2020-05-08,1000001,5000000
+2020_20016726,6/9/2020,SP,"Interactive Brokers group, Inc. - c",,S,True,2020-05-08,2020-05-08,100001,250000
+2020_20016726,6/9/2020,SP,"Morningstar, Inc. (MoRN) [ST] c",MORN,S,True,2020-05-08,2020-05-08,100001,250000
+2020_20016726,6/9/2020,SP,"REoF XX, llC [aB]",,P,False,2020-04-28,2020-04-28,15001,50000
+2020_20016726,6/9/2020,SP,Visa Inc. (V) [ST] c,V,S,True,2020-05-08,2020-05-08,500001,1000000
+2020_20016961,7/20/2020,SP,"Amazon.com, Inc. (AMZN)",AMZN,S,False,2020-01-16,2020-01-16,250001,500000
+2020_20016961,7/20/2020,SP,American Express Company,,P,False,2020-06-24,2020-06-24,100001,250000
+2020_20016961,7/20/2020,SP,Apple Inc. (AAPl) [OP] c,AAPL,S,False,2020-06-18,2020-06-18,1000001,5000000
+2020_20016961,7/20/2020,SP,"Netflix, Inc. (NFlX) [ST]",NFLX,P,False,2020-06-18,2020-06-18,1000001,5000000
+2020_20016961,7/20/2020,SP,"PayPal Holdings, Inc. (PYPl)",PYPL,P,False,2020-06-12,2020-06-12,500001,1000000
+2020_20016961,7/20/2020,SP,"PayPal Holdings, Inc. (PYPl)",PYPL,P,False,2020-06-24,2020-06-24,250001,500000
+2020_20016961,7/20/2020,SP,Salesforce.com Inc (CRM) [ST],CRM,P,False,2020-06-18,2020-06-18,1000001,5000000
+2020_20017123,9/3/2020,SP,"Facebook, Inc. - Class A (FB) [ST]",FB,S,False,2020-08-07,2020-08-07,1000001,5000000
+2020_20017460,10/4/2020,SP,"CrowdStrike Holdings, Inc. - Class",,P,False,2020-09-03,2020-09-03,500001,1000000
+2020_20017834,12/10/2020,SP,Apple Inc. (AAPL) [ST],AAPL,S,True,2020-11-06,2020-11-06,500001,1000000
+2020_20017834,12/10/2020,SP,"REOF XX, LLC [AB]",,P,False,2020-11-05,2020-11-05,15001,50000
+2021_20018011,1/21/2021,SP,AllianceBernstein Holding l.P.,,P,False,2020-12-22,2020-12-22,500001,1000000
+2021_20018011,1/21/2021,SP,Apple Inc. (AAPl) [OP],AAPL,P,False,2020-12-22,2020-12-22,250001,500000
+2021_20018011,1/21/2021,SP,"Tesla, Inc. (TSlA) [OP]",TSLA,P,False,2020-12-22,2020-12-22,500001,1000000
+2021_20018011,1/21/2021,SP,Walt Disney Company (DIS) [OP],DIS,P,False,2020-12-22,2020-12-22,500001,1000000
+2021_20018355,3/9/2021,SP,AllianceBernstein Holding l.P.,,P,False,2021-02-18,2021-02-18,500001,1000000
+2021_20018355,3/9/2021,SP,AllianceBernstein Holding l.P.,,P,False,2021-02-23,2021-02-23,500001,1000000
+2021_20018539,4/9/2021,SP,AllianceBernstein Holding L.P.,,P,False,2020-12-22,2020-12-22,500001,1000000
+2021_20018539,4/9/2021,SP,AllianceBernstein Holding L.P.,,P,False,2021-02-18,2021-02-18,500001,1000000
+2021_20018539,4/9/2021,SP,AllianceBernstein Holding L.P.,,P,False,2021-02-23,2021-02-23,500001,1000000
+2021_20018539,4/9/2021,SP,Microsoft Corporation (MSFT),MSFT,P,False,2021-03-19,2021-03-19,1000001,5000000
+2021_20018539,4/9/2021,SP,Roblox Corporation [OT],,P,False,2021-03-10,2021-03-10,500001,1000000
+2021_20019004,7/2/2021,SP,Alphabet Inc. - Class A (gOOgl),GOOGL,P,False,2021-06-18,2021-06-18,1000001,5000000
+2021_20019004,7/2/2021,SP,"Amazon.com, Inc. (AMZN) [OP]",AMZN,P,False,2021-05-21,2021-05-21,500001,1000000
+2021_20019004,7/2/2021,SP,Apple Inc. (AAPl) [OP],AAPL,P,False,2021-05-21,2021-05-21,100001,250000
+2021_20019004,7/2/2021,SP,NVIDIA Corporation (NVDA) [OP],NVDA,P,False,2021-06-03,2021-06-03,1000001,5000000
+2021_20019331,8/20/2021,SP,NVIDIA Corporation (NVDA) [ST],NVDA,P,False,2021-07-23,2021-07-23,500001,1000000
+2021_20019331,8/20/2021,SP,NVIDIA Corporation (NVDA) [OP],NVDA,P,False,2021-07-23,2021-07-23,250001,500000
+2021_20019331,8/20/2021,SP,"REOF XXII, llC [AB]",,P,False,2021-07-13,2021-07-13,250001,500000
+2021_20019331,8/20/2021,SP,"Slack Technologies, Inc. Class A c",,S,False,2021-07-22,2021-07-22,250001,500000
+2021_20020106,12/29/2021,SP,Alphabet Inc. - Class C Capital,,P,False,2021-12-17,2021-12-17,500001,1000000
+2021_20020106,12/29/2021,SP,"Micron Technology, Inc. (Mu)",MU,P,False,2021-12-21,2021-12-21,250001,500000
+2021_20020106,12/29/2021,SP,"REOF XX, llC [AB]",,P,False,2021-12-22,2021-12-22,50001,100000
+2021_20020106,12/29/2021,SP,Roblox Corporation Class A,,P,False,2021-12-20,2021-12-20,250001,500000
+2021_20020106,12/29/2021,SP,Salesforce.com Inc (CRM) [OP],CRM,P,False,2021-12-20,2021-12-20,500001,1000000
+2021_20020106,12/29/2021,SP,Salesforce.com Inc (CRM) [OP],CRM,P,False,2021-12-20,2021-12-20,100001,250000
+2021_20020106,12/29/2021,SP,Walt Disney Company (DIS) [OP],DIS,P,False,2021-12-17,2021-12-17,100001,250000
+2022_20020208,1/12/2022,SP,Apple Inc. (AAPl) [ST],AAPL,S,True,2021-12-30,2021-12-30,500001,1000000
+2022_20020515,2/28/2022,SP,AllianceBernstein Holding l.P.,,P,False,2022-01-27,2022-01-27,250001,500000
+2022_20020515,2/28/2022,SP,American Express Company (AXP),AXP,P,False,2022-01-21,2022-01-21,250001,500000
+2022_20020515,2/28/2022,SP,Apple Inc. (AAPl) [ST],AAPL,P,False,2022-01-21,2022-01-21,1000001,5000000
+2022_20020515,2/28/2022,SP,"PayPal Holdings, Inc. (PYPl) [ST]",PYPL,P,False,2022-01-21,2022-01-21,500001,1000000
+2022_20020515,2/28/2022,SP,Walt Disney Company (DIS) [ST],DIS,P,False,2022-01-21,2022-01-21,1000001,5000000
+2022_20020561,3/4/2022,SP,AllianceBernstein Holding l.P.,,P,False,2022-01-27,2022-02-28,250001,500000
+2022_20020561,3/4/2022,SP,American Express Company,,P,False,2022-01-21,2022-02-28,250001,500000
+2022_20020561,3/4/2022,SP,Apple Inc. (AAPl) [ST],AAPL,P,False,2022-01-21,2022-02-28,1000001,5000000
+2022_20020561,3/4/2022,SP,"PayPal Holdings, Inc. (PYPl)",PYPL,P,False,2022-01-21,2022-02-28,500001,1000000
+2022_20020561,3/4/2022,SP,Walt Disney Company (DIS),DIS,P,False,2022-01-21,2022-02-28,1000001,5000000
+2022_20020662,3/21/2022,SP,"Tesla, Inc. (TSlA) [ST]",TSLA,P,False,2022-03-17,2022-03-17,1000001,5000000
+2022_20021142,6/3/2022,SP,Apple Inc. (AAPL) [OP] F S : New,AAPL,P,False,2022-05-13,2022-05-13,500001,1000000
+2022_20021142,6/3/2022,SP,Apple Inc. (AAPL) [OP] F S : New,AAPL,P,False,2022-05-24,2022-05-24,250001,500000
+2022_20021142,6/3/2022,SP,Microsoft Corporation (MSFT) [OP] F S : New,MSFT,P,False,2022-05-24,2022-05-24,50001,100000
+2022_20021142,6/3/2022,SP,Microsoft Corporation (MSFT) [OP] F S : New,MSFT,P,False,2022-05-24,2022-05-24,250001,500000
+2022_20021374,7/14/2022,SP,Apple Inc. (AAPL) [OP] F S : New,AAPL,S,True,2022-06-17,2022-06-17,100001,250000
+2022_20021374,7/14/2022,SP,NVIDIA Corporation (NVDA) [ST] F S : New,NVDA,P,False,2022-06-17,2022-06-17,1000001,5000000
+2022_20021374,7/14/2022,SP,Visa Inc. (V) [ST] F S : New,V,S,True,2022-06-21,2022-06-21,1000001,5000000
+2022_20021438,7/26/2022,SP,"NVIDIA Corporation (NVDA) [ST] F S : New C : Sold 25,000 shares at an average price of",NVDA,S,False,2022-07-26,2022-07-26,341365,5000000
+2022_20021675,9/9/2022,SP,"REOF XX, LLC [AB] F S : New suburban Baltimore, MD (two) and San Antonio, TX (two).",TWO,P,False,2022-08-24,2022-08-24,15001,50000
+2022_20021837,10/14/2022,SP,Alphabet Inc. - Class C Capital Stock (GOOG) [ST] F S : New date of 9/16/22.,GOOG,P,False,2022-09-16,2022-09-16,1000001,5000000
+2022_20021837,10/14/2022,SP,"Micron Technology, Inc. (MU) [OP] F S : New C : Sold 100 call options purchased 12/21/21 (10,000 shares) at a price of",MU,S,False,2022-09-16,2022-09-16,15001,392575
+2022_20021837,10/14/2022,SP,"NVIDIA Corporation (NVDA) [OP] F S : New C : Sold 50 call options purchased 7/23/21 (5,000 shares) at a price of",NVDA,S,False,2022-09-16,2022-09-16,100001,361476
+2022_20021837,10/14/2022,SP,Walt Disney Company (DIS) [OP] F S : New no value. C : 50 call options purchased 12/17/21 with a strike price of value for a total loss of,DIS,S,False,2022-09-16,2022-09-16,132824,132824
+2022_20022063,11/30/2022,SP,Visa Inc. (V) [ST] F S : New,V,S,True,2022-11-08,2022-11-08,1000001,5000000
+2023_20022260,1/12/2023,SP,"Alliance Bernstein Holding L.P. Units [OL] F S : New L : New York, NY, US C : Sold 20,000 shares at an average price of",,S,True,2022-12-28,2022-12-28,11510,1000000
+2023_20022260,1/12/2023,SP,Alphabet Inc. - Class A (GOOGL) [ST] F S : New,GOOGL,S,True,2022-12-28,2022-12-28,500001,1000000
+2023_20022260,1/12/2023,SP,Alphabet Inc. - Class A (GOOGL) [ST] F S : New,GOOGL,S,True,2022-12-20,2022-12-20,500001,1000000
+2023_20022260,1/12/2023,SP,Alphabet Inc. - Class A (GOOGL) [ST] F S : New,GOOGL,S,True,2022-12-21,2022-12-21,500001,1000000
+2023_20022260,1/12/2023,SP,"Netflix, Inc. (NFLX) [ST] F S : New C : Sold 1,000 shares at an average price of",NFLX,S,True,2022-12-29,2022-12-29,66385,500000
+2023_20022260,1/12/2023,SP,"Netflix, Inc. (NFLX) [ST] ID Owner Asset Transaction Date Notification Amount",NFLX,S,True,2022-12-30,2022-12-30,63535,500000
+2023_20022260,1/12/2023,SP,"PayPal Holdings, Inc. (PYPL) [ST] F S : New C : Sold 5,000 shares at an average price of",PYPL,S,True,2022-12-21,2022-12-21,250001,500000
+2023_20022260,1/12/2023,SP,"PayPal Holdings, Inc. (PYPL) [ST] F S : New C : Sold 5,000 shares at an average price of",PYPL,S,True,2022-12-28,2022-12-28,250001,500000
+2023_20022260,1/12/2023,SP,"REOF XX, LLC [AB] F S : New suburban Baltimore, MD (two) and San Antonio, TX (two).",TWO,P,False,2022-12-27,2022-12-27,15001,50000
+2023_20022260,1/12/2023,SP,"Roblox Corporation Class A (RBLX) [ST] F S : New C : Sold 5,000 shares at an average price of",RBLX,S,True,2022-12-28,2022-12-28,100001,250000
+2023_20022260,1/12/2023,SP,"Salesforce, Inc. (CRM) [OP] F S : New C : Sold 130 call options purchased 12/20/21 (13,000 shares) at a price of",CRM,S,False,2022-12-20,2022-12-20,733691,733691
+2023_20022260,1/12/2023,SP,"Tesla, Inc. (TSLA) [ST] F S : New C : Sold 5,000 shares at an average price of",TSLA,S,True,2022-12-20,2022-12-20,500001,1000000
+2023_20022260,1/12/2023,SP,"Walt Disney Company (DIS) [ST] F S : New C : Sold 10,000 shares at an average price of ID Owner Asset Transaction Date Notification Amount",DIS,S,True,2022-12-21,2022-12-21,114138,1000000
+2023_20022320,1/25/2023,SP,Roblox Corporation Class A (RBLX) [OP] F S : New with no value. C : 100 call options purchased 12/20/21 with a strike price of no value for a total loss of,RBLX,S,False,2023-01-20,2023-01-20,303001,303001
+2023_20022664,4/6/2023,SP,Apple Inc. (AAPL) [ST] F S : New of 3/17/23.,AAPL,P,False,2023-03-17,2023-03-17,500001,1000000
+2023_20022664,4/6/2023,SP,"REOF XXV, LLC [AB] F S : New",,P,False,2023-03-09,2023-03-09,500001,1000000
+2023_20023080,6/6/2023,SP,Apple Inc. (AAPL) [ST] F S : New,AAPL,S,True,2023-05-08,2023-05-08,500001,1000000
+2023_20023192,6/22/2023,SP,Apple Inc. (AAPL) [ST] F S : New 6/16/23.,AAPL,P,False,2023-06-15,2023-06-15,250001,500000
+2023_20023192,6/22/2023,SP,Microsoft Corporation (MSFT) [ST] F S : New of 6/16/23.,MSFT,P,False,2023-06-15,2023-06-15,500001,1000000
+2023_20024186,12/21/2023,SP,NVIDIA Corporation (NVDA) [OP] F S : New,NVDA,P,False,2023-11-22,2023-11-22,1000001,5000000
+2024_20024542,2/23/2024,SP,"Palo Alto Networks, Inc. (PANW) [OP] F S : New",PANW,P,False,2024-02-12,2024-02-12,500001,1000000
+2024_20024542,2/23/2024,SP,"Palo Alto Networks, Inc. (PANW) [OP] F S : New",PANW,P,False,2024-02-21,2024-02-21,100001,250000
+2024_20024625,3/21/2024,SP,"Forge Investments, LLC [AB] F S : New software company based on AI technology.",,P,False,2024-03-04,2024-03-04,1000001,5000000
+2024_20025368,7/2/2024,SP,Broadcom Inc. - Common Stock (AVGO) [OP] F S : New,AVGO,P,False,2024-06-24,2024-06-24,1000001,5000000
+2024_20025368,7/2/2024,SP,NVIDIA Corporation - Common Stock (NVDA) [ST] F S : New,NVDA,P,False,2024-06-26,2024-06-26,1000001,5000000
+2024_20025368,7/2/2024,SP,"Tesla, Inc. - Common Stock (TSLA) [ST] F S : New",TSLA,S,False,2024-06-24,2024-06-24,250001,500000
+2024_20025368,7/2/2024,SP,Visa Inc. (V) [ST] F S : New,V,S,True,2024-07-01,2024-07-01,500001,1000000
+2024_20025535,7/30/2024,SP,Microsoft Corporation - Common Stock (MSFT) [ST] F S : New,MSFT,S,True,2024-07-26,2024-07-26,1000001,5000000
+2024_20025535,7/30/2024,SP,NVIDIA Corporation - Common Stock (NVDA) [ST] F S : New,NVDA,P,False,2024-07-26,2024-07-26,1000001,5000000
+2024_20025819,9/11/2024,SP,"REOF XXVI, LLC [AB] F S : New San Francisco, CA.",,P,False,2024-08-13,2024-08-13,250001,500000
+2025_20026590,1/17/2025,SP,Alphabet Inc. - Class A Common Stock (GOOGL) [OP] F S : New,GOOGL,P,False,2025-01-14,2025-01-14,250001,500000
+2025_20026590,1/17/2025,SP,"Amazon.com, Inc. - Common Stock (AMZN) [OP] F S : New",AMZN,P,False,2025-01-14,2025-01-14,250001,500000
+2025_20026590,1/17/2025,SP,Apple Inc. - Common Stock (AAPL) [ST] F S : New,AAPL,S,True,2024-12-31,2024-12-31,5000001,25000000
+2025_20026590,1/17/2025,SP,NVIDIA Corporation - Common Stock (NVDA) [ST] F S : New,NVDA,S,True,2024-12-31,2024-12-31,1000001,5000000
+2025_20026590,1/17/2025,SP,NVIDIA Corporation - Common Stock (NVDA) [ST] F S : New of 12/20/24.,NVDA,P,False,2024-12-20,2024-12-20,500001,1000000
+2025_20026590,1/17/2025,SP,NVIDIA Corporation - Common Stock (NVDA) [OP] F S : New ID Owner Asset Transaction Date Notification Amount,NVDA,P,False,2025-01-14,2025-01-14,250001,500000
+2025_20026590,1/17/2025,SP,"Palo Alto Networks, Inc. (PANW) [ST] F S : New expiration date of 12/20/24.",PANW,P,False,2024-12-20,2024-12-20,1000001,5000000
+2025_20026590,1/17/2025,SP,"Tempus AI, Inc. - Class A Common Stock (TEM) [OP] F S : New",TEM,P,False,2025-01-14,2025-01-14,50001,100000
+2025_20026590,1/17/2025,SP,Vistra Corp. Common Stock (VST) [OP] F S : New,VST,P,False,2025-01-14,2025-01-14,500001,1000000
+2025_20030630,7/9/2025,SP,Broadcom Inc. - Common Stock (AVGO) [ST] F S : New of 6/20/25.,AVGO,P,False,2025-06-20,2025-06-20,1000001,5000000
+2025_20030630,7/9/2025,SP,Matthews International Mutual Fund [OT] F S : New L : US C : Loss of,,S,False,2025-06-20,2025-06-20,15001,50000
+2025_20033337,10/24/2025,SP,Apple Inc. - Common Stock (AAPL) [ST] F S : New,AAPL,S,True,2025-10-22,2025-10-22,100001,250000
+2026_20033725,1/23/2026,SP,AllianceBernstein Holding L.P. Units (AB) [AB] F S : New,AB,P,False,2026-01-16,2026-01-16,1000001,5000000
+2026_20033725,1/23/2026,SP,Alphabet Inc. - Class A Common Stock (GOOGL) [ST] F S : New 1/16/26.,GOOGL,P,False,2026-01-16,2026-01-16,500001,1000000
+2026_20033725,1/23/2026,SP,Alphabet Inc. - Class A Common Stock (GOOGL) [OP] F S : New,GOOGL,P,False,2025-12-30,2025-12-30,250001,500000
+2026_20033725,1/23/2026,SP,Alphabet Inc. - Class A Common Stock (GOOGL) [ST] F S : New,GOOGL,S,True,2025-12-30,2025-12-30,1000001,5000000
+2026_20033725,1/23/2026,SP,"Amazon.com, Inc. - Common Stock (AMZN) [OP] F S : New",AMZN,P,False,2025-12-30,2025-12-30,100001,250000
+2026_20033725,1/23/2026,SP,"Amazon.com, Inc. - Common Stock (AMZN) [ST] F S : New ID Owner Asset Transaction Date Notification Amount",AMZN,S,True,2025-12-24,2025-12-24,1000001,5000000
+2026_20033725,1/23/2026,SP,"Amazon.com, Inc. - Common Stock (AMZN) [ST] F S : New 1/16/26.",AMZN,P,False,2026-01-16,2026-01-16,500001,1000000
+2026_20033725,1/23/2026,SP,Apple Inc. - Common Stock (AAPL) [ST] F S : New,AAPL,S,True,2025-12-24,2025-12-24,5000001,25000000
+2026_20033725,1/23/2026,SP,Apple Inc. - Common Stock (AAPL) [OP] F S : New,AAPL,P,False,2025-12-30,2025-12-30,250001,500000
+2026_20033725,1/23/2026,SP,Apple Inc. - Common Stock (AAPL) [ST] F S : New,AAPL,S,True,2025-12-30,2025-12-30,5000001,25000000
+2026_20033725,1/23/2026,SP,NVIDIA Corporation - Common Stock (NVDA) [OP] F S : New,NVDA,P,False,2025-12-30,2025-12-30,100001,250000
+2026_20033725,1/23/2026,SP,NVIDIA Corporation - Common Stock (NVDA) [ST] F S : New,NVDA,S,True,2025-12-24,2025-12-24,1000001,5000000
+2026_20033725,1/23/2026,SP,NVIDIA Corporation - Common Stock (NVDA) [ST] F S : New 1/16/26.,NVDA,P,False,2026-01-16,2026-01-16,250001,500000
+2026_20033725,1/23/2026,SP,"PayPal Holdings, Inc. - Common Stock (PYPL) [ST] F S : New",PYPL,S,False,2025-12-30,2025-12-30,250001,500000
+2026_20033725,1/23/2026,SP,"Tempus AI, Inc. - Class A Common ID Owner Asset Transaction Date Notification Amount",,P,False,2026-01-16,2026-01-16,50001,100000
+2026_20033725,1/23/2026,SP,Vistra Corp. Common Stock (VST) [ST] F S : New 1/16/26.,VST,P,False,2026-01-16,2026-01-16,100001,250000
+2026_20033725,1/23/2026,SP,Walt Disney Company (DIS) [ST] F S : New,DIS,S,False,2025-12-30,2025-12-30,1000001,5000000
+2026_20034836,6/23/2026,SP,Intel Corporation - Common Stock (INTC) [OP] F S : New,INTC,P,False,2026-05-29,2026-05-29,1000001,5000000
+2026_20034836,6/23/2026,SP,"Uber Technologies, Inc. Common Stock (UBER) [OP] F S : New",UBER,P,False,2026-05-29,2026-05-29,500001,1000000
+2026_20035143,8/21/2026,SP,Bloom Energy Corporation Class A Common Stock (BE) [ST] F S : New,BE,P,False,2026-07-24,2026-07-24,1000001,5000000
+2026_20035143,8/21/2026,SP,Bloom Energy Corporation Class A Common Stock (BE) [ST] F S : New,BE,P,False,2026-07-28,2026-07-28,500001,1000000
+2026_20035143,8/21/2026,SP,Intel Corporation - Common Stock (INTC) [OP] F S : New,INTC,P,False,2026-07-24,2026-07-24,250001,500000
+2026_20035143,8/21/2026,SP,Intel Corporation - Common Stock (INTC) [ST] F S : New ID Owner Asset Transaction Date Notification Amount,INTC,P,False,2026-07-24,2026-07-24,500001,1000000
+2026_20035143,8/21/2026,SP,"REOF XXV, LLC [AB] F S : New",,P,False,2026-07-27,2026-07-27,500001,1000000
+2026_20035553,10/2/2026,SP,"REOF XXX, LLC [AB] F S : New Francisco, CA.",,P,False,2026-09-08,2026-09-08,500001,1000000
+2026_20035780,11/6/2026,SP,"Warner Bros. Discovery, Inc. - Series A Common Stock (WBD) [ST] F S : New",WBD,S,False,2026-10-07,2026-10-07,50001,100000
+2026_20037991,12/11/2026,SP,"1635 Chestnut Street [OT] F S : New L : San Francisco, CA, US",,P,False,2026-11-16,2026-11-16,1000001,5000000

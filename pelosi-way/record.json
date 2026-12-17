@@ -1,0 +1,556 @@
+{
+  "study": "Trading like a Pro, Nancy Pelosi way",
+  "definition": {
+    "private_period": "transacted date close -> filing date close: what the household earned before disclosure",
+    "copyable_period": "filing date close -> N sessions later: what a reader of the disclosure could have earned",
+    "benchmarks": "SPY (the market) and QQQ (the growth beta the book is concentrated in)"
+  },
+  "sample": {
+    "filings": 67,
+    "transactions_parsed": 216,
+    "transactions": 216,
+    "with_ticker": 179,
+    "priced": 122,
+    "unique_tickers": 42,
+    "first_transaction": "2014-09-22",
+    "last_transaction": "2026-11-16"
+  },
+  "disclosure_lag_days": {
+    "n": 216,
+    "median": 25.0,
+    "mean": 30.44,
+    "p90": 42.0,
+    "share_over_45_days": 0.0417,
+    "max": 244
+  },
+  "private_period": {
+    "raw": {
+      "n": 122,
+      "mean": 0.03209,
+      "median": 0.0288,
+      "sd": 0.12024,
+      "t": 2.95,
+      "ci95": [
+        0.00147,
+        0.06405
+      ],
+      "share_positive": 0.6885
+    },
+    "excess_vs_spy": {
+      "n": 122,
+      "mean": 0.01978,
+      "median": 0.0108,
+      "sd": 0.11092,
+      "t": 1.97,
+      "ci95": [
+        -0.0023,
+        0.04389
+      ],
+      "share_positive": 0.582
+    },
+    "excess_vs_qqq": {
+      "n": 122,
+      "mean": 0.01109,
+      "median": 0.00732,
+      "sd": 0.09699,
+      "t": 1.26,
+      "ci95": [
+        -0.00605,
+        0.02923
+      ],
+      "share_positive": 0.5492
+    }
+  },
+  "copyable_period": {
+    "21_sessions": {
+      "raw": {
+        "n": 122,
+        "mean": 0.03879,
+        "median": 0.01543,
+        "sd": 0.18028,
+        "t": 2.38,
+        "ci95": [
+          -0.00488,
+          0.083
+        ],
+        "share_positive": 0.5574
+      },
+      "excess_vs_spy": {
+        "n": 122,
+        "mean": 0.02876,
+        "median": 0.00142,
+        "sd": 0.16436,
+        "t": 1.93,
+        "ci95": [
+          -0.00247,
+          0.06516
+        ],
+        "share_positive": 0.5082
+      },
+      "excess_vs_qqq": {
+        "n": 122,
+        "mean": 0.02273,
+        "median": 0.00035,
+        "sd": 0.15929,
+        "t": 1.58,
+        "ci95": [
+          -0.00383,
+          0.05498
+        ],
+        "share_positive": 0.5
+      }
+    },
+    "63_sessions": {
+      "raw": {
+        "n": 122,
+        "mean": 0.02874,
+        "median": 0.01895,
+        "sd": 0.2048,
+        "t": 1.55,
+        "ci95": [
+          -0.03402,
+          0.09165
+        ],
+        "share_positive": 0.5656
+      },
+      "excess_vs_spy": {
+        "n": 122,
+        "mean": 0.01703,
+        "median": -0.01095,
+        "sd": 0.16929,
+        "t": 1.11,
+        "ci95": [
+          -0.02433,
+          0.06178
+        ],
+        "share_positive": 0.4344
+      },
+      "excess_vs_qqq": {
+        "n": 122,
+        "mean": 0.00343,
+        "median": -0.0209,
+        "sd": 0.15382,
+        "t": 0.25,
+        "ci95": [
+          -0.02613,
+          0.03792
+        ],
+        "share_positive": 0.4262
+      }
+    },
+    "126_sessions": {
+      "raw": {
+        "n": 116,
+        "mean": 0.14809,
+        "median": 0.08897,
+        "sd": 0.30723,
+        "t": 5.19,
+        "ci95": [
+          0.06708,
+          0.22618
+        ],
+        "share_positive": 0.6897
+      },
+      "excess_vs_spy": {
+        "n": 116,
+        "mean": 0.07841,
+        "median": 0.02635,
+        "sd": 0.27319,
+        "t": 3.09,
+        "ci95": [
+          0.0218,
+          0.14081
+        ],
+        "share_positive": 0.5948
+      },
+      "excess_vs_qqq": {
+        "n": 116,
+        "mean": 0.03368,
+        "median": -0.02136,
+        "sd": 0.26571,
+        "t": 1.37,
+        "ci95": [
+          -0.00923,
+          0.08823
+        ],
+        "share_positive": 0.3966
+      }
+    }
+  },
+  "by_side": {
+    "P_21": {
+      "raw": {
+        "n": 75,
+        "mean": 0.04066,
+        "median": 0.0098,
+        "sd": 0.20314,
+        "t": 1.73,
+        "ci95": [
+          -0.01483,
+          0.10252
+        ],
+        "share_positive": 0.52
+      },
+      "excess_vs_spy": {
+        "n": 75,
+        "mean": 0.03009,
+        "median": -0.00621,
+        "sd": 0.19017,
+        "t": 1.37,
+        "ci95": [
+          -0.01614,
+          0.08555
+        ],
+        "share_positive": 0.4667
+      },
+      "excess_vs_qqq": {
+        "n": 75,
+        "mean": 0.03163,
+        "median": 0.0008,
+        "sd": 0.18269,
+        "t": 1.5,
+        "ci95": [
+          -0.00925,
+          0.08095
+        ],
+        "share_positive": 0.5067
+      }
+    },
+    "S_21": {
+      "raw": {
+        "n": 47,
+        "mean": 0.0358,
+        "median": 0.02549,
+        "sd": 0.13818,
+        "t": 1.78,
+        "ci95": [
+          -0.01953,
+          0.07778
+        ],
+        "share_positive": 0.617
+      },
+      "excess_vs_spy": {
+        "n": 47,
+        "mean": 0.02663,
+        "median": 0.01818,
+        "sd": 0.11347,
+        "t": 1.61,
+        "ci95": [
+          -0.0022,
+          0.04875
+        ],
+        "share_positive": 0.5745
+      },
+      "excess_vs_qqq": {
+        "n": 47,
+        "mean": 0.00853,
+        "median": -0.00011,
+        "sd": 0.11277,
+        "t": 0.52,
+        "ci95": [
+          -0.01131,
+          0.03177
+        ],
+        "share_positive": 0.4894
+      }
+    },
+    "P_63": {
+      "raw": {
+        "n": 75,
+        "mean": 0.00344,
+        "median": -0.03043,
+        "sd": 0.22278,
+        "t": 0.13,
+        "ci95": [
+          -0.07549,
+          0.0914
+        ],
+        "share_positive": 0.48
+      },
+      "excess_vs_spy": {
+        "n": 75,
+        "mean": -0.00179,
+        "median": -0.03491,
+        "sd": 0.17783,
+        "t": -0.09,
+        "ci95": [
+          -0.05531,
+          0.05556
+        ],
+        "share_positive": 0.4267
+      },
+      "excess_vs_qqq": {
+        "n": 75,
+        "mean": -0.00126,
+        "median": -0.02848,
+        "sd": 0.16256,
+        "t": -0.07,
+        "ci95": [
+          -0.04287,
+          0.04777
+        ],
+        "share_positive": 0.3733
+      }
+    },
+    "S_63": {
+      "raw": {
+        "n": 47,
+        "mean": 0.06911,
+        "median": 0.03805,
+        "sd": 0.16668,
+        "t": 2.84,
+        "ci95": [
+          -0.00443,
+          0.118
+        ],
+        "share_positive": 0.7021
+      },
+      "excess_vs_spy": {
+        "n": 47,
+        "mean": 0.04706,
+        "median": -0.01068,
+        "sd": 0.1517,
+        "t": 2.13,
+        "ci95": [
+          -0.00804,
+          0.08648
+        ],
+        "share_positive": 0.4468
+      },
+      "excess_vs_qqq": {
+        "n": 47,
+        "mean": 0.01091,
+        "median": 0.00105,
+        "sd": 0.14011,
+        "t": 0.53,
+        "ci95": [
+          -0.01949,
+          0.04224
+        ],
+        "share_positive": 0.5106
+      }
+    },
+    "P_126": {
+      "raw": {
+        "n": 69,
+        "mean": 0.10996,
+        "median": 0.0924,
+        "sd": 0.28058,
+        "t": 3.26,
+        "ci95": [
+          0.01747,
+          0.20725
+        ],
+        "share_positive": 0.6812
+      },
+      "excess_vs_spy": {
+        "n": 69,
+        "mean": 0.04978,
+        "median": 0.01485,
+        "sd": 0.23411,
+        "t": 1.77,
+        "ci95": [
+          -0.00827,
+          0.12522
+        ],
+        "share_positive": 0.5797
+      },
+      "excess_vs_qqq": {
+        "n": 69,
+        "mean": 0.03515,
+        "median": -0.01089,
+        "sd": 0.22967,
+        "t": 1.27,
+        "ci95": [
+          -0.01885,
+          0.1079
+        ],
+        "share_positive": 0.4203
+      }
+    },
+    "S_126": {
+      "raw": {
+        "n": 47,
+        "mean": 0.20406,
+        "median": 0.08554,
+        "sd": 0.33795,
+        "t": 4.14,
+        "ci95": [
+          0.09036,
+          0.28929
+        ],
+        "share_positive": 0.7021
+      },
+      "excess_vs_spy": {
+        "n": 47,
+        "mean": 0.12044,
+        "median": 0.04293,
+        "sd": 0.32021,
+        "t": 2.58,
+        "ci95": [
+          0.03407,
+          0.19416
+        ],
+        "share_positive": 0.617
+      },
+      "excess_vs_qqq": {
+        "n": 47,
+        "mean": 0.03152,
+        "median": -0.03209,
+        "sd": 0.31389,
+        "t": 0.69,
+        "ci95": [
+          -0.0263,
+          0.11273
+        ],
+        "share_positive": 0.3617
+      }
+    }
+  },
+  "timing": {
+    "21_spy": {
+      "n_buys": 75,
+      "n_sells": 47,
+      "buys_mean": 0.03009,
+      "sells_mean": 0.02663,
+      "difference": 0.00346,
+      "ci95": [
+        -0.04939,
+        0.06317
+      ]
+    },
+    "21_qqq": {
+      "n_buys": 75,
+      "n_sells": 47,
+      "buys_mean": 0.03163,
+      "sells_mean": 0.00853,
+      "difference": 0.0231,
+      "ci95": [
+        -0.02765,
+        0.07741
+      ]
+    },
+    "63_spy": {
+      "n_buys": 75,
+      "n_sells": 47,
+      "buys_mean": -0.00179,
+      "sells_mean": 0.04706,
+      "difference": -0.04886,
+      "ci95": [
+        -0.11462,
+        0.0286
+      ]
+    },
+    "63_qqq": {
+      "n_buys": 75,
+      "n_sells": 47,
+      "buys_mean": -0.00126,
+      "sells_mean": 0.01091,
+      "difference": -0.01217,
+      "ci95": [
+        -0.06476,
+        0.04789
+      ]
+    },
+    "126_spy": {
+      "n_buys": 69,
+      "n_sells": 47,
+      "buys_mean": 0.04978,
+      "sells_mean": 0.12044,
+      "difference": -0.07066,
+      "ci95": [
+        -0.15832,
+        0.03848
+      ]
+    },
+    "126_qqq": {
+      "n_buys": 69,
+      "n_sells": 47,
+      "buys_mean": 0.03515,
+      "sells_mean": 0.03152,
+      "difference": 0.00362,
+      "ci95": [
+        -0.09155,
+        0.09339
+      ]
+    }
+  },
+  "non_overlapping_126": {
+    "excess_vs_spy_21": {
+      "n": 12,
+      "mean": -0.02318,
+      "median": -0.04513
+    },
+    "excess_vs_spy_63": {
+      "n": 12,
+      "mean": 0.04665,
+      "median": -0.03974
+    },
+    "excess_vs_spy_126": {
+      "n": 11,
+      "mean": 0.20071,
+      "median": 0.04031
+    }
+  },
+  "dollar_weighted": {
+    "buys_21": {
+      "n": 75,
+      "weighted_mean_excess_vs_spy": 0.01852,
+      "unweighted_mean_excess_vs_spy": 0.03009
+    },
+    "buys_63": {
+      "n": 75,
+      "weighted_mean_excess_vs_spy": 0.00991,
+      "unweighted_mean_excess_vs_spy": -0.00179
+    },
+    "buys_126": {
+      "n": 69,
+      "weighted_mean_excess_vs_spy": 0.09465,
+      "unweighted_mean_excess_vs_spy": 0.04978
+    }
+  },
+  "copy_etfs": {
+    "NANC": {
+      "start": "2023-02-07",
+      "end": "2026-12-16",
+      "total_return": 0.7004,
+      "cagr": 0.1477,
+      "ann_vol": 0.2202,
+      "sharpe_rf0": 0.74,
+      "max_drawdown": -0.211,
+      "beta_to_spy": 0.989,
+      "beta_to_qqq": 0.706,
+      "ann_excess_vs_spy": 0.0003
+    },
+    "KRUZ": {
+      "start": "2023-02-07",
+      "end": "2026-12-16",
+      "total_return": 0.4687,
+      "cagr": 0.1049,
+      "ann_vol": 0.2737,
+      "sharpe_rf0": 0.51,
+      "max_drawdown": -0.2221,
+      "beta_to_spy": 0.667,
+      "beta_to_qqq": 0.458,
+      "ann_excess_vs_spy": -0.0425
+    },
+    "SPY": {
+      "start": "2023-02-07",
+      "end": "2026-12-17",
+      "total_return": 0.6997,
+      "cagr": 0.1474,
+      "ann_vol": 0.155,
+      "sharpe_rf0": 0.97,
+      "max_drawdown": -0.1988
+    },
+    "QQQ": {
+      "start": "2023-02-07",
+      "end": "2026-12-17",
+      "total_return": 1.1033,
+      "cagr": 0.2126,
+      "ann_vol": 0.2147,
+      "sharpe_rf0": 1.01,
+      "max_drawdown": -0.2405
+    }
+  }
+}

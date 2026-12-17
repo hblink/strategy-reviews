@@ -1,0 +1,26 @@
+{
+ "content": "{\n  \"what_it_is\": \"LuxAlgo Market Trackers turns the public record of US markets into one clean dataset you can query, subscribe to, or hand to an AI agent; every row links back to the government document it came from.\",\n  \"congress_sources\": [\n    {\n      \"source\": \"Senate eFD\",\n      \"primary_document\": \"Periodic Transaction Reports via efdsearch.senate.gov (web-table PTR at /search/view/ptr/{uuid}/; scanned paper PTR at /search/view/paper/{uuid}/)\"\n    },\n    {\n      \"source\": \"House Clerk financial disclosures\",\n      \"primary_document\": \"Yearly index ZIP at disclosures-clerk.house.gov/public_disc/financial-pdfs/{YYYY}FD.zip containing {YYYY}FD.xml; per-filing PTR PDFs under public_disc/ptr-pdfs/{YYYY}/{DocID}.pdf\"\n    }\n  ],\n  \"trade_record_fields\": [\"id\", \"chamber\", \"member\", \"ticker\", \"asset\", \"assetType\", \"owner\", \"transactionType\", \"transactedAt\", \"filedAt\", \"amountRange\", \"amountRangeText\", \"provenance\", \"bioguideId\", \"party\", \"state\", \"needsReview\", \"confidence\"],\n  \"date_semantics\": {\n    \"transactedAt\": \"the trade date from the filing (often weeks earlier and non-public until filed)\",\n    \"filedAt\": \"the disclosure date \u2014 the moment the transaction became public information\",\n    \"which_one_price_joins_use\": \"filedAt\"\n  },\n  \"amount_semantics\": \"The disclosed amount is a range as printed on the filing (e.g. \\\"$1,001 - $15,000\\\"); it is not a midpoint, a single dollar amount, a position size, or a dollar return, and LuxAlgo Market Trackers never invents one.\",\n  \"price_data\": \"The repository ships no price data and expects the caller to supply their own price series (CSV with header date,ticker,close); nothing in the module fetches, stores, or bundles a price.\",\n  \"stated_limitations\": [\n    \"Descriptive arithmetic over public records and user-supplied prices. Not investment advice; no predictive claim is made.\",\n    \"Not a signal \u2014 a price moved after a filing became public; that is a fact about two numbers, not a claim that the trade caused the move, that the member acted on non-public information, or that any pattern here repeats.\",\n    \"Not a dollar return \u2014 disclosed amounts are ranges (\\\"$1,001 - $15,000\\\"); there is no single dollar figure to compute a return on, so this only ever reports a price percentage \u2014 never a position size, P&L, or portfolio impact.\",\n    \"Not risk-adjusted, not benchmarked \u2014 changePct is not compared to the ticker's sector, the broad market, or any baseline.\",\n    \"Coverage gaps are gaps, not absence \u2014 only rows with a resolved ticker are usable; asset descriptions LuxAlgo Market Trackers couldn't resolve to a ticker are excluded \u2014 a gap in this join, not a claim that the excluded trades didn't happen.\",\n    \"No statistical significance testing \u2014 mean/median are plain descriptive summaries of whatever rows happened to price successfully \u2014 no p-values, no confidence intervals, no claim of significance is computed here or anywhere in LuxAlgo Market Trackers.\"\n  ],\n  \"citable_provenance\": \"Every row carries a `provenance` column with `sourceUrl` \u2014 a deep link to the actual Senate eFD or House Clerk filing the row was parsed from.\",\n  \"license\": \"CC0\"\n}",
+ "usage": {
+  "prompt_tokens": 12554,
+  "completion_tokens": 799,
+  "total_tokens": 13353,
+  "cost": 0,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0,
+   "upstream_inference_prompt_cost": 0,
+   "upstream_inference_completions_cost": 0
+  }
+ },
+ "model": "nvidia/nemotron-3.5-super-vl:free"
+}
