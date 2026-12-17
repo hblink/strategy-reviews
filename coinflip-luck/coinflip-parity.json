@@ -1,0 +1,93 @@
+{
+  "what": "Pine port against the MQL5 sequence model, bar for bar",
+  "bars_file": "gold-1h.json",
+  "results": [
+    {
+      "seed": 1,
+      "hold": 24,
+      "bars": 11465,
+      "checks": [
+        {
+          "port": "exact",
+          "pine": "CoinFlip.splitmix64.pine",
+          "rng": "splitmix64",
+          "trades": 477,
+          "reference_entries": 478,
+          "compared": 477,
+          "match": true,
+          "first_difference": null,
+          "directions_head": "LSSLSLSSSLLLLSSLSLLSSSLLSLLSLSLS"
+        },
+        {
+          "port": "plain",
+          "pine": "CoinFlip.pine",
+          "rng": "lcg",
+          "trades": 477,
+          "reference_entries": 478,
+          "compared": 477,
+          "match": true,
+          "first_difference": null,
+          "directions_head": "SSLSSSSSLSSSLSSSLSSLSLLLSSSSSLSL"
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "hold": 24,
+      "bars": 11465,
+      "checks": [
+        {
+          "port": "exact",
+          "pine": "CoinFlip.splitmix64.pine",
+          "rng": "splitmix64",
+          "trades": 477,
+          "reference_entries": 478,
+          "compared": 477,
+          "match": true,
+          "first_difference": null,
+          "directions_head": "SLSLLLLLSSSLSSSSLLSLLLSLLSSSSSLL"
+        },
+        {
+          "port": "plain",
+          "pine": "CoinFlip.pine",
+          "rng": "lcg",
+          "trades": 477,
+          "reference_entries": 478,
+          "compared": 477,
+          "match": true,
+          "first_difference": null,
+          "directions_head": "LSLLLSSLSSSLSLLLSLLLLSLLSLLSLSLL"
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "hold": 24,
+      "bars": 11465,
+      "checks": [
+        {
+          "port": "exact",
+          "pine": "CoinFlip.splitmix64.pine",
+          "rng": "splitmix64",
+          "trades": 477,
+          "reference_entries": 478,
+          "compared": 477,
+          "match": true,
+          "first_difference": null,
+          "directions_head": "LSLLLSSLLSLSLLSLLLSSLLLLLLSSSSSS"
+        },
+        {
+          "port": "plain",
+          "pine": "CoinFlip.pine",
+          "rng": "lcg",
+          "trades": 477,
+          "reference_entries": 478,
+          "compared": 477,
+          "match": true,
+          "first_difference": null,
+          "directions_head": "LLLSSLSSLSSSLLLSSLSLLSSLLSSSSLSL"
+        }
+      ]
+    }
+  ]
+}

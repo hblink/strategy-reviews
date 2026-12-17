@@ -1,0 +1,140 @@
+//@version=6
+// CoinFlip — a port of CoinFlipEA.mq5 (MetaTrader 5) to Pine v6.
+//
+// The expert advisor has no edge by construction: at each new bar, if flat, it
+// flips a seeded coin, buys or sells, and closes after a fixed number of bars.
+// Optimising the seed over many values is how it shows what the best of N
+// luck-only strategies looks like.
+//
+// The port keeps the *sequence*, not just the behaviour. MQL5 uses SplitMix64 on
+// a 64-bit word, and Pine has neither bitwise operators nor exact 64-bit
+// integers, so the arithmetic below is done on 16-bit limbs in float64 — every
+// intermediate product is below 2^34 and therefore exact. XOR is done bit by bit
+// in a 32-step loop, which is slow but exact.
+//
+// Parity is checked against coinflip_reference.py: for a given seed the two must
+// produce the same direction on the same bar, entry for entry.
+strategy("CoinFlip (SplitMix64, MQL5 parity)", overlay=true, process_orders_on_close=false, pyramiding=0,
+     initial_capital=100000, default_qty_type=strategy.fixed, default_qty_value=1)
+
+seedIn = input.int(1, "Seed", minval=1, tooltip="CoinFlipEA InpSeed: the seed itself is hashed before use")
+holdIn = input.int(24, "Bars to hold", minval=1, tooltip="CoinFlipEA InpHoldBars")
+
+// --- 64-bit arithmetic on float64 limbs ---------------------------------------
+// A word is a two-element array [hi, lo], each half in [0, 2^32).
+
+xor32(a, b) =>
+    r = 0.0
+    p = 1.0
+    x = a
+    y = b
+    for i = 0 to 31
+        ba = x % 2
+        bb = y % 2
+        if ba != bb
+            r += p
+        x := math.floor(x / 2)
+        y := math.floor(y / 2)
+        p := p * 2
+    r
+
+xor64(ah, al, bh, bl) =>
+    array.from(xor32(ah, bh), xor32(al, bl))
+
+mul64(ah, al, bh, bl) =>
+    a0 = al % 65536
+    a1 = math.floor(al / 65536)
+    a2 = ah % 65536
+    a3 = math.floor(ah / 65536)
+    b0 = bl % 65536
+    b1 = math.floor(bl / 65536)
+    b2 = bh % 65536
+    b3 = math.floor(bh / 65536)
+    c0 = a0 * b0
+    c1 = a0 * b1 + a1 * b0
+    c2 = a0 * b2 + a1 * b1 + a2 * b0
+    c3 = a0 * b3 + a1 * b2 + a2 * b1 + a3 * b0
+    r0 = c0 % 65536
+    k = math.floor(c0 / 65536)
+    s1 = c1 + k
+    r1 = s1 % 65536
+    k := math.floor(s1 / 65536)
+    s2 = c2 + k
+    r2 = s2 % 65536
+    k := math.floor(s2 / 65536)
+    s3 = c3 + k
+    r3 = s3 % 65536
+    array.from(r2 + r3 * 65536, r0 + r1 * 65536)
+
+shr64(ah, al, n) =>
+    hi = ah
+    lo = al
+    if n > 0
+        if n < 32
+            p = math.pow(2, n)
+            lo := math.floor(al / p) + (ah % p) * math.pow(2, 32 - n)
+            hi := math.floor(ah / p)
+        else
+            lo := math.floor(ah / math.pow(2, n - 32))
+            hi := 0.0
+    array.from(hi, lo)
+
+// SplitMix64 exactly as Mix64() in the advisor.
+mix64(ah, al) =>
+    t1 = shr64(ah, al, 30)
+    x1 = xor64(ah, al, array.get(t1, 0), array.get(t1, 1))
+    p1 = mul64(array.get(x1, 0), array.get(x1, 1), 3210233709.0, 484763065.0)
+    t2 = shr64(array.get(p1, 0), array.get(p1, 1), 27)
+    x2 = xor64(array.get(p1, 0), array.get(p1, 1), array.get(t2, 0), array.get(t2, 1))
+    p2 = mul64(array.get(x2, 0), array.get(x2, 1), 2496678331.0, 321982955.0)
+    t3 = shr64(array.get(p2, 0), array.get(p2, 1), 31)
+    xor64(array.get(p2, 0), array.get(p2, 1), array.get(t3, 0), array.get(t3, 1))
+
+// --- the sequence ------------------------------------------------------------
+var array<float> st = array.from(0.0, 0.0)
+var bool ready = false
+var int held = 0
+var int draws = 0
+
+// NextRand(): advance by the golden gamma, mix, return the top bit as "buy".
+nextBuy() =>
+    hi = array.get(st, 0) + 2654435769.0
+    lo = array.get(st, 1) + 2135587861.0
+    if lo >= 4294967296.0
+        lo := lo - 4294967296.0
+        hi := hi + 1.0
+    if hi >= 4294967296.0
+        hi := hi - 4294967296.0
+    // NextRand() advances the state by the gamma and returns the mix: the mixed
+    // word is an output, it is not written back. Keeping that distinction is what
+    // makes draw k equal mix64(init + k*gamma) as in the advisor.
+    array.set(st, 0, hi)
+    array.set(st, 1, lo)
+    m = mix64(hi, lo)
+    array.get(m, 0) >= 2147483648.0
+
+// OnInit(): hash the seed, so neighbouring seeds give unrelated sequences.
+if not ready
+    m0 = mix64(0.0, seedIn)
+    array.set(st, 0, array.get(m0, 0))
+    array.set(st, 1, array.get(m0, 1))
+    ready := true
+
+// OnTick(): one decision per bar, close and reopen on the same bar.
+doOpen = false
+if strategy.position_size != 0
+    held += 1
+    if held >= holdIn
+        strategy.close("flip", comment="hold")
+        held := 0
+        doOpen := true
+else
+    doOpen := true
+
+if doOpen
+    isLong = nextBuy()
+    draws += 1
+    strategy.entry("flip", isLong ? strategy.long : strategy.short)
+    held := 0
+
+plot(draws, "Draws", color=color.new(color.teal, 0), display=display.data_window)

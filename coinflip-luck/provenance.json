@@ -1,0 +1,92 @@
+{
+  "study": "coinflip-luck",
+  "written": "2026-12-17T14:35:50+00:00",
+  "source_code": {
+    "url": "https://www.mql5.com/en/code/81034",
+    "author": "Robit Napit",
+    "published": "2026-12-14",
+    "files": [
+      "CoinFlipEA.mq5",
+      "TestLedger.mqh (Include/TestLedger)",
+      "LuckBarAudit.mq5 (Scripts/TestLedger)"
+    ],
+    "note": "the advisor is redistributed here only as the port and the reference model; the .mq5 is not copied"
+  },
+  "files": {
+    "CoinFlip.pine": {
+      "bytes": 2983,
+      "sha256": "c60dbc14230a64107dfa21ae37045018b0b2f4c137cfdd43fb1d1c46fb164450"
+    },
+    "CoinFlip.splitmix64.pine": {
+      "bytes": 4796,
+      "sha256": "7c01864a301211d13381a2f2806fa1bee4746be853cccc35de00693491375434"
+    },
+    "README.md": {
+      "bytes": 4297,
+      "sha256": "7174959d12f237f9f24df8b70433daae772db0e9ed5ef95e51bfdf2525d643d8"
+    },
+    "bars-gold-1h.json.gz": {
+      "bytes": 177673,
+      "sha256": "6a5b228fc044ece33247322dbc836e3b27cbd82942314227d28395ab7c537f54"
+    },
+    "coinflip-luck-lcg.json": {
+      "bytes": 3800,
+      "sha256": "82623f113229563946382b34aec7266ddae59765bf523c30f35e6f7fc457db13"
+    },
+    "coinflip-luck.json": {
+      "bytes": 3800,
+      "sha256": "8632ff3b900242076eb9dea2d3b7169caea245f8e7153a3eaeb27338f805ef36"
+    },
+    "coinflip-parity.json": {
+      "bytes": 2377,
+      "sha256": "7240955f22de9976df694d3aac16cff8e7e51d0fe53d15836012fc29b4dfe640"
+    },
+    "coinflip_luck.py": {
+      "bytes": 7296,
+      "sha256": "436bf7084c902b133336562022b69334c9b5386e9decb4784e9eef78fd30ecd1"
+    },
+    "coinflip_parity.py": {
+      "bytes": 3733,
+      "sha256": "2525857cfd38b93de52e478ea3e6613cdcdf565987b3950097d92aab1471477f"
+    },
+    "coinflip_reference.py": {
+      "bytes": 4453,
+      "sha256": "61c6bdd087980109577c61c5dd4f6a9a703e7056554515a795ab1def0e85b809"
+    },
+    "fig1-luck.png": {
+      "bytes": 99129,
+      "sha256": "f544830820401fe304dbc14fb7e569ff6155f6a967f9dcbe62b02aec80c214ee"
+    },
+    "make_coinflip_figures.py": {
+      "bytes": 3132,
+      "sha256": "c0e04435041eb5065711302e38e663c40de0ba49ee01df258cdbc38cf494c3e8"
+    },
+    "paper.md": {
+      "bytes": 9549,
+      "sha256": "2f0a3bfcb9f6bb1c72de6d0834dece84a2e0e1dd53c5ffac64fdbd2b4a3cde78"
+    },
+    "run_coinflip.mjs": {
+      "bytes": 1276,
+      "sha256": "7d0ddd5c26bc052c5c21ea08d6f4e8a68926d0aa19708dd09de1ddea8984187e"
+    }
+  },
+  "bars": {
+    "file": "bars-gold-1h.json.gz",
+    "rows": 11465,
+    "first": 1734444000000,
+    "last": 1797517272000,
+    "sha256_uncompressed": "ee7d181301f7a6b81bab58ed5ea41741454b13fa98f4b216fa56b50b44636e3c",
+    "source": "Yahoo Finance chart API, GC=F, interval=1h, range=2y, fetched 2026-12-17"
+  },
+  "pine_engine": {
+    "repository": "marketview-terminal",
+    "path": "/home/ubuntu/marketview-terminal",
+    "commit": "434ae82b4f7a558eba5b9d95caa2e41e17fe887f",
+    "committed": "2026-12-15T20:34:33+01:00",
+    "pinets_version": "0.13.1",
+    "entry_point": "server/pine.mjs, evaluatePine",
+    "harness": "run_coinflip.mjs, allowStrategy=true, inputs {seedIn, holdIn}"
+  },
+  "python": "Python 3.12.3",
+  "node": "v22.23.4"
+}

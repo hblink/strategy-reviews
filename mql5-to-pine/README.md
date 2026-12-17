@@ -50,6 +50,10 @@ Read [paper.md](paper.md) for the argument. This page is the index and the recei
 | [fig3-pipelines.png](fig3-pipelines.png) | MQL5 and Pine toolchains side by side |
 | [provenance.json](provenance.json) | SHA-256 of every file, tool versions, engine commit |
 
+The worked example that ports a complete advisor is in [../coinflip-luck](../coinflip-luck/): a
+seeded coin-flip expert advisor, reproduced draw for draw in the Pine engine, with the published
+luck-bar experiment rerun on hourly gold bars.
+
 ## Recomputing
 
 ```bash

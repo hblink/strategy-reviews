@@ -1,0 +1,67 @@
+//@version=6
+// CoinFlip — CoinFlipEA.mq5 (MetaTrader 5) ported to Pine v6 for MarketView Terminal.
+//
+// The expert advisor has no edge by construction: at each new bar, if it holds no
+// position, it flips a seeded coin, buys or sells, and closes after a fixed number
+// of bars. Optimising the seed over many values is how it shows what the best of N
+// luck-only strategies looks like (mql5.com/en/code/81034).
+//
+// What is kept: the structure (one decision per bar, close and reopen on the same
+// bar), the seed as the only parameter that changes the trades, and reproducibility
+// — the same seed gives the same sequence every run.
+//
+// What is replaced: the advisor's 64-bit SplitMix64 hash. Pine has no bitwise
+// operators and its numbers are float64, so the exact port needs 16-bit limb
+// arithmetic and a 32-step XOR loop (that version is in CoinFlip.splitmix64.pine,
+// and it does reproduce the advisor's sequence bit for bit). This file uses a plain
+// equivalent instead: a Lehmer generator, 48271 * state mod 2^31-1, whose product
+// stays below 2^53 and is therefore exact in float64, and whose direction is the top
+// bit of the 31-bit state. Neighbouring seeds land 16,807 steps apart on the same
+// cycle, so two seeds do not share a window of trades.
+//
+// The sequence is not the advisor's, so a given seed trades differently here. The
+// experiment the advisor exists to run — best t of N luck-only passes against the
+// luck bar sqrt(2 ln N) — does not depend on which hash produced the coin.
+strategy("CoinFlip", overlay=true, process_orders_on_close=false, pyramiding=0,
+     initial_capital=100000, default_qty_type=strategy.fixed, default_qty_value=1)
+
+seedIn = input.int(1, "Seed", minval=1, tooltip="InpSeed: the only parameter that changes the trades")
+holdIn = input.int(24, "Bars to hold", minval=1, tooltip="InpHoldBars")
+
+// --- the coin -----------------------------------------------------------------
+// state lives in an array because a Pine function may mutate an object but may not
+// rebind a global scalar.
+var array<float> rng = array.new_float(1, 0.0)
+var bool ready = false
+var int held = 0
+var int draws = 0
+
+nextBuy() =>
+    s = (48271.0 * array.get(rng, 0)) % 2147483647.0
+    array.set(rng, 0, s)
+    s > 1073741823.0
+
+// OnInit(): spread neighbouring seeds far apart on the cycle before the first draw.
+if not ready
+    s0 = (16807.0 * seedIn) % 2147483647.0
+    array.set(rng, 0, s0 == 0.0 ? 1.0 : s0)
+    ready := true
+
+// OnTick(): one decision per bar; close and reopen on the same bar, as the advisor does.
+doOpen = false
+if strategy.position_size != 0
+    held += 1
+    if held >= holdIn
+        strategy.close("flip", comment="hold")
+        held := 0
+        doOpen := true
+else
+    doOpen := true
+
+if doOpen
+    isLong = nextBuy()
+    draws += 1
+    strategy.entry("flip", isLong ? strategy.long : strategy.short)
+    held := 0
+
+plot(draws, "Draws", color=color.new(color.teal, 0), display=display.data_window)
