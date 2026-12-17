@@ -1,0 +1,89 @@
+{
+ "subject": "Gotobi / Tokyo-fix USDJPY short",
+ "sources": {
+  "thread": {
+   "url": "https://www.reddit.com/r/ai_trading/comments/1ymr032/everyone_talks_about_the_gotobi_strategy_i/",
+   "author": "u/EAForexLab",
+   "posted": "2026-12-17T02:00:00Z",
+   "extraction": "full comment JSON via the fetch tool (Reddit blocks the sandbox IP); post text and the four gallery images transcribed with OpenRouter @preset/free-fast"
+  },
+  "repository": {
+   "url": "https://github.com/ea-forexlab/open-source-forex-ea",
+   "revision": "c2d8c9f85141b9f68dcf8fcb2632c0cc560505fe",
+   "licence": "MIT",
+   "ea": "experiments/market-anomalies/tokyo-fix-usdjpy-h1-darwinex-2022-2026/source/ForexLAB_TokyoFix_USDJPY.mq5",
+   "ea_sha256": "05266f84bb765958fd08c679463c5d191ed9ad5dbaca36c063888c23e2b936a6",
+   "lines": 716,
+   "version": "1.10",
+   "pinescript_present": false,
+   "note": "The repository contains MQL5 only. gotobi-tokyofix.pine is a reconstruction written from the EA source, not a recovered or ported TradingView script."
+  },
+  "metadata_json": {
+   "net_profit": 401.28,
+   "profit_factor": 1.77,
+   "trades": 264,
+   "max_balance_dd_pct": 6.92,
+   "max_equity_dd_pct": 7.44,
+   "window": "2022-01-01..2026-11-12",
+   "commission": 0,
+   "swap": 0
+  },
+  "post_screenshot": {
+   "profit_factor": 1.82,
+   "net_profit": 647.73,
+   "trades": 264,
+   "max_balance_dd_pct": 9.88,
+   "max_equity_dd_pct": 10.66,
+   "sharpe_printed": 17.53,
+   "note": "MetaTrader prints a per-trade ratio there, not an annualised Sharpe; it is not comparable to a daily Sharpe"
+  }
+ },
+ "data": {
+  "venue": "London Strategic Edge, /v3/export, market=forex, symbol=USD_JPY, timeframe=1h, format=csv",
+  "symbol": "USDJPY",
+  "interval": "1h",
+  "timezone": "UTC (LSE stamps are UTC; Tokyo derived as UTC+9, no DST)",
+  "bars": 62192,
+  "first_bar": "2016-12-18T22:00:00Z",
+  "last_bar": "2026-12-17T07:00:00Z",
+  "export_note": "one calendar year per request; a ten-year window is refused with export-too-wide (2.5M source rows)",
+  "engine_slice": {
+   "bars": 20000,
+   "from": "2023-09-28T23:00:00Z",
+   "to": "2026-12-17T07:00:00Z",
+   "reason": "the terminal refuses more than 20,000 bars per run"
+  }
+ },
+ "engine": {
+  "repository": "hblink/marketview-terminal",
+  "revision": "434ae82b4f7a558eba5b9d95caa2e41e17fe887f",
+  "entry_point": "server/pine.mjs evaluatePine with allowStrategy: true, driven by scripts/pine-strategy.mjs",
+  "interval_key": "1h (the app's key, not the Pine literal '60')",
+  "reference": "gotobi_reference.py, pandas 2.x, no engine code imported"
+ },
+ "costs": {
+  "python_record": "gross, plus an explicit round-trip charge of 0.0 to 3.0 pips",
+  "default_assumption": "2.0 pips round trip = 1.0 commission (7 USD per 100k a side) + 0.6 spread + 0.4 slippage at 01:00 UTC",
+  "breakeven": 1.55,
+  "pine_run": "commission 0, slippage 0: parity is compared on gross fills only, so no cost model of the engine is exercised"
+ },
+ "doctrine": {
+  "notebooklm": "unavailable in this environment: no CLI, no storage_state.json, no Google session. No notebook reference is cited",
+  "substitute": [
+   "Ito & Yamada, Puzzles in the Tokyo fixing in the forex market: order imbalances and bank pricing, Journal of International Economics 109 (2017) 214-234, NBER WP 22820",
+   "FSB, Foreign Exchange Benchmarks, final report, 30 September 2014"
+  ]
+ },
+ "hashes": {
+  "gotobi-tokyofix.pine": "in record.json",
+  "gotobi_reference.py": "in record.json",
+  "trades.csv": "in record.json"
+ },
+ "limits": [
+  "H1 bars approximate a tick-level entry window: the EA enters on the first tick between 00:55 and 01:10 UTC with a 2.0-pip spread filter, which an hourly bar cannot resolve",
+  "the 15-pip stop is evaluated against the bar's high/low; a real tick path inside the hour is unknown, so a stop that was touched is assumed filled at the stop price",
+  "no swap, no financing, no weekend gap risk modelled: the trade is intraday, but a Friday entry before a Japanese holiday is not",
+  "one instrument, one rule, one feed; the gross result is a property of this sample, not a forward test",
+  "the in-sample label is honest but weak: the filters were proposed by the thread, not fitted here, yet sixteen variants were still tried and the best in-sample ones failed out of sample"
+ ]
+}

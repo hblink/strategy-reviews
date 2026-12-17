@@ -1,0 +1,91 @@
+//@version=6
+// Gotobi / Tokyo-fix USDJPY short — Pine v6 reconstruction of
+// ForexLAB_TokyoFix_USDJPY.mq5 v1.10 (github.com/ea-forexlab/open-source-forex-ea, MIT).
+//
+// The repository ships MQL5 only. There is no TradingView script in it, so this file
+// is a reconstruction written from the EA source, not a port of published Pine.
+// Baseline semantics are the EA's; the "Enhanced" mode adds the toggles the Reddit
+// thread asked for (weekend shift, holiday skip, trend and volatility filters).
+//
+// Clock: the EA works on a UTC schedule (entry 00:55-01:10, exit 02:00) and derives
+// the Gotobi day from the Tokyo (UTC+9) calendar date. On H1 bars the entry window
+// collapses to the close of the 00:00 UTC bar and the exit to the close of the
+// 01:00 UTC bar.
+strategy("Gotobi / Tokyo fix short (USDJPY H1)", overlay = true, process_orders_on_close = true,
+     initial_capital = 1000000, default_qty_type = strategy.fixed, default_qty_value = 1000,
+     commission_type = strategy.commission.percent, commission_value = 0, slippage = 0,
+     calc_on_every_tick = false)
+
+// ── inputs ────────────────────────────────────────────────────────────────────
+string mode = input.string("Faithful", "Mode", options = ["Faithful", "Enhanced"],
+     tooltip = "Faithful = the EA as written. Enhanced = weekend shift to Friday, " +
+     "New-Year skip, 200-hour trend filter and an ATR ceiling.")
+int    entryHour = input.int(0, "Entry bar (UTC hour whose close is the fill)", minval = 0, maxval = 22)
+int    exitHour  = input.int(1, "Exit bar (UTC hour whose close is the fill)", minval = 1, maxval = 23)
+float  slPips    = input.float(15.0, "Stop loss (pips, above entry)", minval = 1.0, step = 0.5)
+float  pipSize   = input.float(0.01, "Pip size (JPY)", step = 0.001)
+bool   useLast   = input.bool(true, "Include the last Tokyo business day of the month")
+bool   shiftWeekend = input.bool(true, "Enhanced: a Gotobi day on Sat/Sun trades the Friday before",
+     tooltip = "Thread comment: 'Gotobi days that fall on a weekend move to the Friday.' " +
+     "The EA skips them without rescheduling.")
+bool   skipNewYear = input.bool(true, "Enhanced: skip 31 Dec - 3 Jan (Tokyo date)")
+bool   useTrend   = input.bool(true, "Enhanced: short only below the 200-hour SMA")
+int    trendLen   = input.int(200, "Trend SMA length (H1 bars)", minval = 20)
+bool   useVolCap  = input.bool(true, "Enhanced: skip days whose ATR is above the ceiling")
+int    atrLen     = input.int(24, "ATR length (H1 bars)", minval = 2)
+float  atrCapPips = input.float(60.0, "ATR ceiling (pips)", minval = 5.0, step = 5.0)
+
+bool enhanced = mode == "Enhanced"
+
+// ── Tokyo calendar ────────────────────────────────────────────────────────────
+// Pine's `time` is epoch milliseconds and the time-zone builtins default to the
+// chart's exchange zone (America/New_York here), so every calendar read passes an
+// explicit "UTC". Tokyo has no DST, so a fixed +9h shift is exact.
+tokyo     = time + 9 * 3600000
+tokyoDom  = dayofmonth(tokyo, "UTC")
+tokyoWd   = dayofweek(tokyo, "UTC")       // 1 = Sunday ... 7 = Saturday
+domNext   = dayofmonth(tokyo + 86400000, "UTC")
+domNext2  = dayofmonth(tokyo + 172800000, "UTC")
+lastOfMonth = domNext != tokyoDom + 1   // tomorrow is the 1st
+
+f_gotobi(int d, bool isLast) =>
+    d == 5 or d == 10 or d == 15 or d == 20 or d == 25 or d == 30 or (useLast and isLast)
+
+weekendDay = tokyoWd == 1 or tokyoWd == 7   // 1 = Sunday, 7 = Saturday
+eligible  = f_gotobi(tokyoDom, lastOfMonth) and not weekendDay
+// Friday before a weekend Gotobi day: Saturday is wd 7, Sunday is wd 1.
+lastTom   = domNext2 != domNext + 1
+lastDay2  = dayofmonth(tokyo + 259200000, "UTC") != domNext2 + 1
+friShift  = enhanced and shiftWeekend and tokyoWd == 6 and
+     (f_gotobi(domNext, lastTom) or f_gotobi(domNext2, lastDay2))
+gotobiDay = eligible or friShift
+
+newYear = tokyoDom <= 3 or (month(tokyo, "UTC") == 12 and tokyoDom == 31)
+smaTrend = ta.sma(close, trendLen)
+atrPips  = ta.atr(atrLen) / pipSize
+
+filtersOk = (not enhanced or not skipNewYear or not newYear) and
+     (not enhanced or not useTrend or close < smaTrend) and
+     (not enhanced or not useVolCap or na(atrPips) or atrPips <= atrCapPips)
+
+// ── clock ─────────────────────────────────────────────────────────────────────
+hourUtc = hour(time, "UTC")
+isEntryBar = hourUtc == entryHour
+isExitBar  = hourUtc == exitHour
+
+// ── orders ────────────────────────────────────────────────────────────────────
+flat = strategy.position_size == 0
+if isEntryBar and gotobiDay and filtersOk and flat
+    strategy.entry("gotobi", strategy.short)
+
+if strategy.position_size < 0
+    stopPrice = strategy.position_avg_price + slPips * pipSize
+    strategy.exit("stop", from_entry = "gotobi", stop = stopPrice)
+    if isExitBar
+        strategy.close("gotobi", comment = "time exit")
+
+// ── chart ─────────────────────────────────────────────────────────────────────
+plot(smaTrend, "SMA 200", color = color.new(color.orange, 60), display = enhanced ? display.all : display.none)
+bgcolor(gotobiDay and isEntryBar ? color.new(color.teal, 85) : na, title = "Gotobi entry bar")
+plotchar(gotobiDay and isEntryBar and filtersOk, "signal", "", location = location.abovebar,
+     color = color.new(color.teal, 0), size = size.tiny)

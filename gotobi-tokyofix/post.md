@@ -1,0 +1,1 @@
+Gotobi/Tokyo-fix USDJPY, 558 trades 2017-26: +1.64 pips a trade gross (t=3.06), breakeven at 1.55 pips of cost, PF 0.93 at 2.0. Repo claims 1.77 with zero costs. Engine parity 178/178 entries; stops ignored intrabar. github.com/hblink/strategy-reviews/tree/main/gotobi-tokyofix

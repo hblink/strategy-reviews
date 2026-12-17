@@ -10,6 +10,13 @@ and record that let a reader recompute the verdict. One folder per script.
 | Weinstein Stage Analysis | iLanat8, open source, Pine v6, read 2026-12-16 | not measured — code review and rewrite: the original maps the higher timeframe with lookahead and calls every pullback inside an advance Stage 3; v2 removes the repaint, implements stages 1 and 3 as a flat average with price near it, and adds a Trend Template score | [weinstein-stage-analysis](weinstein-stage-analysis/) |
 | Arnaud Legoux Moving Average | Legoux & Kouzis-Loukas, 2009; our own Pine v6 implementation, written 2026-12-16 | parity: worst 5.27e-9 against TA-Lib's reference output on 244 bars, 0 warm-up violations; lag 2 bars against the SMA's 4 on a step; noise 1.43x the SMA's, not the 2x its description claims; a smoother, no strategy claim | [alma](alma/) |
 | EMA 11 + VWAP (algojan) | @algojan, described rule, reimplemented Pine v6, read 2026-12-16 | negative on ES: 213 trades, 27.2% win rate, PF 1.095, gross +$245 against $1,065 of costs, net -$820; SPY +$15 over 173 trades; 0 of 24 settings profitable on ES; the stated 56.6% win rate and 396 trades do not reproduce | [algojan-emavwap](algojan-emavwap/) |
+| Gotobi / Tokyo-fix USDJPY short | u/EAForexLab, MQL5 expert advisor (MIT), Pine v6 reconstruction written 2026-12-17 | gross edge real, net edge absent: 558 trades over ten years, +1.64 pips a trade gross (t = 3.06), breakeven at 1.55 pips of round-trip cost, profit factor 0.93 and −199 pips at 2.0; the repository's 1.77 is a zero-cost tick run and reproduces at 1.32 gross on H1; no filter survives out of sample | [gotobi-tokyofix](gotobi-tokyofix/) |
+
+The Gotobi folder is the first review of a source that is not a TradingView script at all: the
+repository ships MQL5, so the Pine was written from the expert advisor and every number comes from
+bars measured here rather than from the author's screenshots. It is also the first where the deciding
+statistic is a cost: the gross effect is three standard errors from zero and still smaller than the
+round trip needed to collect it.
 
 ## What a review contains
 

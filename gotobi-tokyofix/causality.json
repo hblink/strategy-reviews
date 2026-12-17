@@ -1,0 +1,35 @@
+{
+ "fullEntries": 178,
+ "prefixes": [
+  {
+   "pct": 82,
+   "bars": 16400,
+   "lastBar": "2026-05-21T06:00:00.000Z",
+   "fullEntriesInWindow": 147,
+   "prefixEntries": 147,
+   "identical": true,
+   "extra": [],
+   "missing": []
+  },
+  {
+   "pct": 93,
+   "bars": 18600,
+   "lastBar": "2026-09-27T22:00:00.000Z",
+   "fullEntriesInWindow": 166,
+   "prefixEntries": 166,
+   "identical": true,
+   "extra": [],
+   "missing": []
+  },
+  {
+   "pct": 97,
+   "bars": 19400,
+   "lastBar": "2026-11-12T07:00:00.000Z",
+   "fullEntriesInWindow": 173,
+   "prefixEntries": 173,
+   "identical": true,
+   "extra": [],
+   "missing": []
+  }
+ ]
+}
