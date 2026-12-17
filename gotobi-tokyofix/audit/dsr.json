@@ -1,0 +1,43 @@
+{
+  "source": "record.json",
+  "observations": 558,
+  "mean_gross_pips": 1.6434,
+  "sd_pips": 12.677,
+  "sharpe_per_trade": 0.1296,
+  "sharpe_annualised_55_8_per_year": 0.968,
+  "trials": 19,
+  "trial_labels": [
+    "shift=0 ny=0 trend=0 atr=0",
+    "shift=0 ny=0 trend=0 atr=60",
+    "shift=0 ny=0 trend=1 atr=0",
+    "shift=0 ny=0 trend=1 atr=60",
+    "shift=0 ny=1 trend=0 atr=0",
+    "shift=0 ny=1 trend=0 atr=60",
+    "shift=0 ny=1 trend=1 atr=0",
+    "shift=0 ny=1 trend=1 atr=60",
+    "shift=1 ny=0 trend=0 atr=0",
+    "shift=1 ny=0 trend=0 atr=60",
+    "shift=1 ny=0 trend=1 atr=0",
+    "shift=1 ny=0 trend=1 atr=60",
+    "shift=1 ny=1 trend=0 atr=0",
+    "shift=1 ny=1 trend=0 atr=60",
+    "shift=1 ny=1 trend=1 atr=0",
+    "shift=1 ny=1 trend=1 atr=60",
+    "enhanced hold=2h",
+    "enhanced hold=3h",
+    "faithful long (control)"
+  ],
+  "trial_sd": 0.0607,
+  "expected_max_under_null": 0.1141,
+  "t_stat": 3.062,
+  "dsr": {
+    "normal": 0.6429,
+    "mild fat tails": 0.6385,
+    "fat tails": 0.6342
+  },
+  "min_track_record_observations": {
+    "normal": 11236,
+    "mild fat tails": 12004,
+    "fat tails": 12820
+  }
+}

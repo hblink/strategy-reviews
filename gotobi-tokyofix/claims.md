@@ -20,7 +20,7 @@ Each claim is marked **verified** (an independent recomputation agrees), **obser
 | --- | --- | --- |
 | 6 | "Would the result change if u add swap and commissions?" | **verified, and it decides the strategy**: breakeven is 1.55 pips of round-trip cost; at 2.0 pips the profit factor is 0.93 and ten years lose 199 pips. The repository's backtest sets commission and swap to zero |
 | 7 | "Gotobi days that fall on a weekend move to the Friday" | **verified as market mechanics** (113 weekend Gotobi dates in ten years; a Tokyo-date Saturday settles on the preceding Friday), **not verified as edge**: the shift adds 213 trades, improves in-sample mean from −0.44 to −0.23 pips and makes out-of-sample worse (−0.17 to −0.75) |
-| 8 | "You need an out-of-sample holdout" | **done**: 2024-2026 held out. No variant of the sixteen tested is positive in both halves; the best in-sample variants are the worst out of sample |
+| 8 | "You need an out-of-sample holdout" | **done, insufficient as validation**: 2024-2026 was held out and no variant of the sixteen is positive in both halves, but a single holdout evaluates the rule as if only one trial had been run (Bailey, Borwein, López de Prado & Zhu, 2015). Deflating for the nineteen variants actually tried gives a deflated Sharpe of 0.64 against a 0.95 threshold, and the sample needed to separate the result from selection at that trial count is 11,236 trades — see `AUDIT-NOTEBOOK.md` |
 | 9 | "The logic is already available on YouTube" | **unverified** and irrelevant to the arithmetic; no source was supplied |
 | 10 | "Real ticks, 99% history quality, 197 million ticks" | **unverified**: no tick archive was available, and the H1 reconstruction cannot confirm or deny tester-level fills. It also cannot explain a 1.32 to 1.77 profit factor gap on its own |
 
@@ -32,3 +32,12 @@ is not a limitation, it is the result. The three findings in this review that th
 did not state are: the two sets of published numbers disagree with each other; the gross
 profit factor does not reproduce (1.32 against 1.77); and the weekend rule the thread
 raised is correct but worthless.
+
+## What the notebook audit changed
+
+Claim 8 was re-marked on 2026-12-17, when the reference NotebookLM library was
+re-authenticated and could be consulted. No other status moved: the audit found no
+arithmetic error in the measurements, only that a t-statistic was doing work that a
+deflated statistic should have done. The library also turned out to contain nothing on the
+Tokyo fix, so claims 4 and 5 still rest on Ito & Yamada and the FSB report rather than on
+the notebook.

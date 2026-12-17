@@ -33,10 +33,14 @@ of the 00:00 UTC bar, exit at the close of the 01:00 UTC bar, 15-pip stop live i
 
 ## Doctrine
 
-The intended reference for this review was a NotebookLM notebook of trading literature.
-**No NotebookLM session exists in this environment** — the CLI is absent, there is no
-`storage_state.json` and no Google cookies — so that reference could not be consulted and
-is not cited. The doctrine here is public and checkable instead:
+The reference library for this series is a NotebookLM notebook, *Secrets of the Trading Pros*,
+twenty sources. It was re-authenticated on 17 December 2026 and **contains nothing on the Tokyo
+fix or Gotobi**: asked directly it returns no citations, and its Harris volume is a summary
+that never reaches benchmark mechanics. The doctrine below is therefore cited from the primary
+papers — not because the library was unreachable, as an earlier draft of this section said, but
+because it is silent on this instrument. What it did supply is the multiple-testing standard
+applied in [AUDIT-NOTEBOOK.md](AUDIT-NOTEBOOK.md), which is harsher on the headline than the
+cost test is.
 
 - Ito & Yamada, *Puzzles in the Tokyo fixing in the forex market: order imbalances and
   bank pricing*, Journal of International Economics 109 (2017) 214–234, NBER WP 22820.
@@ -81,6 +85,13 @@ The intervals say the same thing less dramatically. Bootstrap 95% on the gross m
 [+0.63, +2.69] pips, which excludes zero; on the net mean at 2.0 pips it is [−1.37, +0.69],
 which does not. The defensible claim is therefore that the gross effect is real and the
 net result is indistinguishable from zero — not that the strategy is proven to lose.
+
+One qualification, added after the library was re-authenticated. A t-statistic asks whether
+the mean is positive, not whether it is the best of nineteen attempts. Deflating the same
+result for the nineteen variants in the grid gives a deflated Sharpe of **0.64** against the
+0.95 threshold Bailey and López de Prado use, and the sample that would separate it from
+selection at that trial count is **11,236 trades** against the 558 available. The gross edge
+clears the cost test; it does not clear the selection test. `audit/dsr.py` recomputes both.
 
 ![Cumulative pips, gross and net](gotobi-equity.png)
 
@@ -149,6 +160,8 @@ in [ACCURACY-REPORT.md](ACCURACY-REPORT.md).
 | `claims.md` | the post and thread claims, each marked verified, observed or unverified |
 | `provenance.json` | repository revision, EA hash, bar source and window, engine revision |
 | `ACCURACY-REPORT.md` | the Pine broker parity run and the four defects |
+| `AUDIT-NOTEBOOK.md` | the review checked against the NotebookLM library, and the deflated Sharpe |
+| `audit/dsr.py` | deflated Sharpe and minimum track record, read from `record.json` |
 | `causality.json` | prefix runs at 82%, 93%, 97% — 147/147, 166/166, 173/173 entries identical |
 | `bars-usdjpy-1h-20k.json.gz` | the 20,000-bar slice the engine was given |
 
