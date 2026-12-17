@@ -164,9 +164,14 @@ checks that its best-per-search values match the stored JSON to 5e-4. The doctri
 
 ## References
 
-[1]: https://www.notebooklm.google.com/ "Bailey & Lopez de Prado (2014), The Deflated Sharpe Ratio, source in the notebook Secrets of the Trading Pros"
-[2]: https://www.notebooklm.google.com/ "Lopez de Prado, Advances in Financial Machine Learning, ch. 11 and ch. 14, source in the same notebook"
-[3]: https://www.notebooklm.google.com/ "Harvey & Liu (2014) as cited in The Deflated Sharpe Ratio"
-[4]: https://www.notebooklm.google.com/ "Chan, Quantitative Trading, ch. 3, data-snooping bias, source in the same notebook"
+[1]: https://www.pm-research.com/content/iijpormgmt/40/5/94 "Bailey and Lopez de Prado, The Deflated Sharpe Ratio, Journal of Portfolio Management 40(5), 2014"
+[2]: https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086 "Lopez de Prado, Advances in Financial Machine Learning, Wiley, 2018, ch. 11 and ch. 14"
+[3]: https://www.pm-research.com/content/iijpormgmt/42/1/13 "Harvey and Liu, Backtesting, Journal of Portfolio Management 42(1), 2015"
+[4]: https://www.wiley.com/en-us/Quantitative+Trading-p-9780470284889 "Chan, Quantitative Trading, Wiley, 2009, ch. 3, data-snooping bias"
 [5]: https://www.mql5.com/en/code/81034 "CoinFlip EA and LuckBarAudit, Robit Napit, 14 December 2026"
 [6]: https://www.mql5.com/en/articles/25662 "How Many Strategies Did You Test? Why the Best Optimization Pass Is Usually Luck"
+
+All four doctrine sources are held as PDFs in the notebook "Secrets of the Trading Pros"
+(id a37e3fda-4f93-41f3-a357-b8c2fb794299), where the question in section 4 was asked; the
+quotations and the formula above are from that answer, captured with its citations in
+[doctrine-notebooklm.json](doctrine-notebooklm.json).

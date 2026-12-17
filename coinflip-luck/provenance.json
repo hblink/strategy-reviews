@@ -1,6 +1,6 @@
 {
   "study": "coinflip-luck",
-  "written": "2026-12-17T15:18:15+00:00",
+  "written": "2026-12-17T15:18:38+00:00",
   "source_code": {
     "url": "https://www.mql5.com/en/code/81034",
     "author": "Robit Napit",
@@ -70,8 +70,8 @@
       "sha256": "61c6bdd087980109577c61c5dd4f6a9a703e7056554515a795ab1def0e85b809"
     },
     "comparison.md": {
-      "bytes": 10238,
-      "sha256": "6b468185dc620aa7cd9a059b6b17e6986f2b4b2ee82efb6dda98bd413b7d6ead"
+      "bytes": 10647,
+      "sha256": "8dc15cef55d16cf253076706e69df757f7b65454c4e285dd7199b01329a11345"
     },
     "doctrine-notebooklm.json": {
       "bytes": 32507,
