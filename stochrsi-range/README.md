@@ -194,6 +194,11 @@ accident — but to see whether the sign is stable.
 | no range filter | −0.81 (7,217) | −4.68 | −0.06 (7,267) | −0.32 |
 | no stop or target | −0.50 (1,232) | −0.36 | +0.14 (1,180) | 0.12 |
 
+The `no range filter` row is not quite the `cross_all` variant: it runs the same crosses through
+the gate machinery with the thresholds switched off, so the 2,000-bar warm-up still drops out
+where the width percentile is undefined. That is the 7,217 against 7,463 signals, and the reason
+its mean (−0.81) differs slightly from the ungated table (−0.85).
+
 USDJPY is negative in all ten. EURUSD changes sign three times and none of the positive cells
 clears t = 1.2. That is the noise signature: an effect that exists would not care whether the
 stochastic window is 14 or 20.
