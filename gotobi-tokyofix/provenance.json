@@ -64,7 +64,7 @@
   "costs": {
     "python_record": "gross, plus an explicit round-trip charge of 0.0 to 3.0 pips",
     "default_assumption": "2.0 pips round trip = 1.0 commission (7 USD per 100k a side) + 0.6 spread + 0.4 slippage at 01:00 UTC",
-    "breakeven": 1.55,
+    "breakeven": 1.6434,
     "pine_run": "commission 0, slippage 0: parity is compared on gross fills only, so no cost model of the engine is exercised"
   },
   "doctrine": {

@@ -1385,7 +1385,7 @@
  },
  "verdict": {
   "gross": "positive and measurable: +1.64 pips per trade, t = 3.06, 558 trades, 10 years",
-  "net": "negative at retail cost: breakeven 1.55 pips, -0.36 per trade and PF 0.93 at 2.0 pips",
+  "net": "negative at retail cost: breakeven 1.64 pips, -0.36 per trade and PF 0.93 at 2.0 pips",
   "replication": "gross profit factor 1.32 in the author's own window, against 1.77 in metadata.json and 1.82 in the post screenshot",
   "enhancements": "none of 16 filter combinations is positive in both halves of the sample; long control -3.69 pips per trade",
   "label": "gross anomaly real, net edge absent at retail cost"

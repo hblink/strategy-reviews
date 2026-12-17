@@ -76,7 +76,7 @@ USDJPY H1, 62,192 bars, 2016-12-18 to 2026-12-17, UTC, from London Strategic Edg
 The gross edge is not noise: +1.64 pips a trade with a t of 3.06 over ten years, and it is
 positive in nine of the eleven calendar years (2016 is a two-trade partial year). But the
 breakeven round-trip cost is
-**1.55 pips**, and a one-hour USDJPY round trip on an ECN account costs about 1.0 pip of
+**1.64 pips**, and a one-hour USDJPY round trip on an ECN account costs about 1.0 pip of
 commission (7 USD per 100k per side), 0.6 of spread and 0.2–0.4 of slippage at 01:00 UTC
 — 1.8 to 2.0 pips. Above 1.5 pips of cost the rule is a losing system, and at the cost a
 retail account actually pays it loses 199 pips over ten years.
@@ -162,6 +162,9 @@ in [ACCURACY-REPORT.md](ACCURACY-REPORT.md).
 | `ACCURACY-REPORT.md` | the Pine broker parity run and the four defects |
 | `AUDIT-NOTEBOOK.md` | the review checked against the NotebookLM library, and the deflated Sharpe |
 | `audit/dsr.py` | deflated Sharpe and minimum track record, read from `record.json` |
+| `reddit-reply.md` | the reply written for the thread, with the numbers it quotes |
+| `gotobi-cost-ladder.png` | the cost ladder figure used as the post image |
+| `plot_post.py` | renders that figure from `record.json` |
 | `causality.json` | prefix runs at 82%, 93%, 97% — 147/147, 166/166, 173/173 entries identical |
 | `bars-usdjpy-1h-20k.json.gz` | the 20,000-bar slice the engine was given |
 

@@ -104,7 +104,7 @@ worse-than-expected execution".
 
 Measured that way, this strategy is not marginal, it is inverted. Gross performance of 1.6434
 pips against 2.0 pips of execution cost gives a ratio of **0.82**; at one pip it is 1.64. There
-is no multiple. The review's 1.55-pip breakeven and the library's ratio are the same finding
+is no multiple. The review's 1.64-pip breakeven and the library's ratio are the same finding
 stated two ways, and the library's version is the more damning of the two.
 
 ## 5. Fill assumptions: one engine defect needs restating
@@ -157,7 +157,7 @@ library's standard is a deflated one, and that standard is not met.
 | --- | --- | --- |
 | "The edge survives the arithmetic" | DSR 0.64 against a 0.95 threshold, N = 19 | **over-claimed**: survives the cost test, not the selection test |
 | "t = 3.06, PF 1.42, a genuine if thin edge" | minimum track record 11,236 trades | **over-claimed**: the sample cannot separate this from noise at this trial count |
-| "Breakeven is 1.55 pips" | Chan's cost model, López de Prado's cost ratio | **confirmed**, and understated — the ratio is 0.82 |
+| "Breakeven is 1.64 pips" | Chan's cost model, López de Prado's cost ratio | **confirmed**, and understated — the ratio is 0.82 |
 | "No variant is positive in both halves" | PBO on holdout method | **confirmed as a screen**, insufficient as validation |
 | "The Tokyo fix creates predictable flow" | no fixing content in twenty sources | **unchanged**: cited to Ito & Yamada and the FSB, as it should be |
 | "Intrabar stops are the honest fill" | Chan on high/low noise; AFML on barrier fills | **direction confirmed, wording refined**: the fill is the defect, not the close-based evaluation |

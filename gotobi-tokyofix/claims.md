@@ -18,7 +18,7 @@ Each claim is marked **verified** (an independent recomputation agrees), **obser
 
 | # | Claim | Status |
 | --- | --- | --- |
-| 6 | "Would the result change if u add swap and commissions?" | **verified, and it decides the strategy**: breakeven is 1.55 pips of round-trip cost; at 2.0 pips the profit factor is 0.93 and ten years lose 199 pips. The repository's backtest sets commission and swap to zero |
+| 6 | "Would the result change if u add swap and commissions?" | **verified, and it decides the strategy**: breakeven is 1.64 pips of round-trip cost; at 2.0 pips the profit factor is 0.93 and ten years lose 199 pips. The repository's backtest sets commission and swap to zero |
 | 7 | "Gotobi days that fall on a weekend move to the Friday" | **verified as market mechanics** (113 weekend Gotobi dates in ten years; a Tokyo-date Saturday settles on the preceding Friday), **not verified as edge**: the shift adds 213 trades, improves in-sample mean from −0.44 to −0.23 pips and makes out-of-sample worse (−0.17 to −0.75) |
 | 8 | "You need an out-of-sample holdout" | **done, insufficient as validation**: 2024-2026 was held out and no variant of the sixteen is positive in both halves, but a single holdout evaluates the rule as if only one trial had been run (Bailey, Borwein, López de Prado & Zhu, 2015). Deflating for the nineteen variants actually tried gives a deflated Sharpe of 0.64 against a 0.95 threshold, and the sample needed to separate the result from selection at that trial count is 11,236 trades — see `AUDIT-NOTEBOOK.md` |
 | 9 | "The logic is already available on YouTube" | **unverified** and irrelevant to the arithmetic; no source was supplied |
