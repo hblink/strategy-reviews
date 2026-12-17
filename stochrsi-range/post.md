@@ -1,0 +1,1 @@
+StochRSI for range trading, USDJPY/EURUSD H1 2017-26: no variant pays. The range gate halves the loss (-0.85 to -0.42 pips/signal) but creates no edge; band setup fires 31x in 10y. Pine v6 indicator + record: github.com/hblink/strategy-reviews/tree/main/stochrsi-range

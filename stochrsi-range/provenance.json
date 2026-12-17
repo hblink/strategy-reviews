@@ -1,0 +1,133 @@
+{
+  "subject": "Stochastic RSI, range gated — USDJPY and EURUSD, H1, 2017-2026",
+  "review_date": "2026-12-17",
+  "verdict": "No positive expectancy in any variant on either pair; the range gate halves the USDJPY loss without creating an edge; the band variant is too rare to evaluate",
+  "sources": {
+    "primary_definition": {
+      "work": "Tushar S. Chande and Stanley Kroll, The New Technical Trader",
+      "year": 1994,
+      "formula": "StochRSI = (RSI - lowest RSI over n) / (highest RSI over n - lowest RSI over n)",
+      "note": "cited through StockCharts ChartSchool's restatement of the book's own motivation (RSI oscillating between 20 and 80 for extended periods); the book itself is not held here"
+    },
+    "usage_reference": {
+      "url": "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/stochrsi",
+      "retrieved": "2026-12-17",
+      "quotes": [
+        "an indicator of an indicator, which makes it the second derivative of price",
+        "There will be more overbought/oversold readings, more centerline crosses, more good signals and more bad signals",
+        "Trend identification is the key to successfully choosing between overbought and oversold levels",
+        "oversold conditions ... serve as a warning to watch for a bounce"
+      ],
+      "scale_note": "ChartSchool expresses the ratio on 0-1; this study and the indicator use 0-100, so its .20/.80 are the 20/80 here"
+    },
+    "notebook": {
+      "product": "NotebookLM",
+      "id": "a37e3fda-4f93-41f3-a357-b8c2fb794299",
+      "title": "Secrets of the Trading Pros",
+      "sources": 20,
+      "consulted": "2026-12-17",
+      "finding": "no StochRSI construction, parameters or study in any source; asked directly it returns no citation",
+      "relevant_doctrine": [
+        "Minervini, Trade Like a Stock Market Wizard, ch. 4 (p. 56): oscillators look accurate only in hindsight; extremes persist for months; buying oversold against a trend is 'risky business'",
+        "Manning, Proven Chart Patterns: the 'Bottom (Stochastics)' panes are reproduced blank, with no commentary"
+      ]
+    }
+  },
+  "data": {
+    "venue": "London Strategic Edge, /v3/export, market=forex, timeframe=1h, format=csv",
+    "timezone": "UTC",
+    "window": "2017-01-01..2026-12-17",
+    "export_note": "one calendar year per request; a ten-year window is refused as export-too-wide",
+    "instruments": {
+      "USDJPY": {
+        "bars": 61977,
+        "first_bar": "2017-01-01T23:00:00Z",
+        "last_bar": "2026-12-17T09:00:00Z",
+        "csv_sha256": "7e8508d0de8150b8ca470dbbd4df350965db59f5462f3843895a8036cb5201b4",
+        "pip": 0.01,
+        "regime_share": {"range": 0.1796, "trend": 0.4595}
+      },
+      "EURUSD": {
+        "bars": 61977,
+        "first_bar": "2017-01-01T22:00:00Z",
+        "last_bar": "2026-12-17T09:00:00Z",
+        "csv_sha256": "566a6f4bded9144ce485c8760fb08a681245f780ba31237dc20bfe038aa00468",
+        "pip": 0.0001,
+        "regime_share": {"range": 0.1744, "trend": 0.4800}
+      }
+    },
+    "engine_slice": {
+      "file": "bars-usdjpy-1h-20k.json.gz",
+      "bars": 20000,
+      "from": "2023-09-29T01:00:00Z",
+      "to": "2026-12-17T09:00:00Z",
+      "reason": "the terminal evaluates at most 20,000 bars per run"
+    }
+  },
+  "parameters": {
+    "rsi_len": 14,
+    "stoch_len": 14,
+    "k_smooth": 3,
+    "d_smooth": 3,
+    "os_level": 20,
+    "ob_level": 80,
+    "adx_len": 14,
+    "adx_max": 20,
+    "trend_adx_min": 25,
+    "donch_len": 96,
+    "width_lookback": 2000,
+    "width_pct_max": 0.40,
+    "trend_doc_means": [240, 1440]
+  },
+  "execution": {
+    "entry": "next bar open",
+    "horizon_bars": 12,
+    "stop_pips": 15.0,
+    "target_pips": 15.0,
+    "both_touched_in_one_bar": "stop assumed first (conservative)",
+    "costs": "none: the record measures signal information, not net profitability",
+    "bootstrap": "block bootstrap, 24-bar blocks, 4,000 iterations, seed 7"
+  },
+  "variants": ["cross", "cross_all", "level", "band", "trend", "trend_doc"],
+  "engine": {
+    "repository": "hblink/marketview-terminal",
+    "revision": "434ae82b4f7a558eba5b9d95caa2e41e17fe887f",
+    "entry_point": "server/pine.mjs evaluatePine with allowStrategy: false, driven by parity.mjs (pine-strategy.mjs refuses indicators)",
+    "symbol": "USDJPY",
+    "timeframe": "1h",
+    "bars": 20000,
+    "parity": {
+      "longs": {"python": 177, "pine": 180, "identical": 177},
+      "shorts": {"python": 226, "pine": 229, "identical": 226},
+      "regime_flags": {"disagreements": 47, "in_warmup": 39, "after_warmup": 8, "after_warmup_percentile": 0.4005},
+      "k_series": {"median_abs_diff": 0.0, "p99_abs_diff": 1e-05, "max_abs_diff": 58.804, "bars_over_5_points": 36}
+    },
+    "parity_explanation": "ta.percentrank returns an integer over the available window, so Pine opens the gate during the 2,094-bar warm-up where pandas' rolling rank is undefined, and at the ceiling where pandas reads 0.4005 and Pine reads 40. The three extra longs and three extra shorts all fall inside that warm-up"
+  },
+  "files": {
+    "stochrsi-range.pine": "b084ddf4e03fa411872e4d0900ab32fdb9c7af0fc503f69e3f1c04c7f458f6aa",
+    "stochrsi_study.py": "f985060487d48d6f1438111f92253f3bb01b150af0b249b620151bbdd0cd0ee5",
+    "make_figures.py": "e0b42b9af170aedc37877634691869bb723901d50a64f64f5dc08807aa9d7729",
+    "compare_parity.py": "deb32eafdbc55ebbdff14ec7026ba0a2c48f0888ce8d818ae1d2b29ff23e4759",
+    "parity.mjs": "7462ebff883c49ea859ca4f3b773513146c6a5be2f308a9ea7e7a0813e378974",
+    "parity.json": "bbb1d5f13e285a99dd052b960e13450b45857290013a7b01174a4d7761503fce",
+    "record.json": "70d92df16b31d3e35e0de3d09b7d96ddf23bb582426c94134836f7426bd81536",
+    "signals-usdjpy.csv": "de8b95bd2585821c36097e2a21d89076dad6d917c5fab04061975efd9feb3712",
+    "signals-eurusd.csv": "8a7e7c7848977f44e39dd6d5dc00418d90f857a610f996c03013bab231b5beb3",
+    "bars-usdjpy-1h-20k.json.gz": "5ec0adc03cd3ab0452ec554e4bf5136a1946a86d98455e3f7a68e0177abfba6c",
+    "fetch_bars.py": "9553161aff31ece515ae103ee3e91edf81c8d17a8bac253dfb00d28279b9a5e7",
+    "stochrsi-chart.png": "2944ab5cba6b7db82fddd5bfcba29b0754141efa7160dc544d44bc7dcb175dfe",
+    "stochrsi-result.png": "75469e8dadbbf2dfb745fa941da430127d321dbd4637ddfbcf607983a98b826b"
+  },
+  "tooling": {
+    "python": "3.12.3",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "node": "v22.23.4"
+  },
+  "notes": [
+    "The indicator is written for this review; there is no published source script to recover, so the usual integrity checks (author claims, code tab, repainting) do not apply.",
+    "Two corrections were made while preparing this record: the parity explanation was first written with the percentile boundary backwards (pandas 0.400 passing, Pine 39), and the trend variant was first implemented with a 200-bar mean, which is not ChartSchool's 10-day/60-day condition. Both are fixed here; trend_doc was added so the doctrine is tested as stated."
+  ]
+}

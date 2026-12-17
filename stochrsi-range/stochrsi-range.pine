@@ -1,0 +1,106 @@
+//@version=6
+// Stochastic RSI, read only where the market is ranging.
+//
+// Chande & Kroll's StochRSI (The New Technical Trader, 1994) measures where RSI sits inside its own
+// recent range, so it saturates at 0 and 100 far more often than RSI reaches 30 or 70. That makes it
+// a good locator and a poor trigger: most %K/%D crosses happen inside noise, and in a trend the
+// oversold reading simply stays oversold. This indicator therefore gates every signal behind a range
+// test that uses no future data, and shades the bars where that test passes.
+//
+// Range test: ADX(14) below a ceiling AND the Donchian(96) width below its own trailing percentile.
+// Signals: %K crossing %D while oversold/overbought (or the level and band variants, selectable).
+//
+// Measured on USDJPY and EURUSD H1, 2017-2026: no variant earns a positive mean forward return, and
+// the range gate roughly halves the loss rather than creating an edge. Use it to locate price inside
+// a range, not as a standalone entry. See README.md in this folder for the numbers.
+
+indicator("Stochastic RSI — range gated", shorttitle="StochRSI-R", overlay=false)
+
+// ---------------------------------------------------------------- inputs
+grpS = "StochRSI"
+rsiLen   = input.int(14, "RSI length", minval=2, group=grpS)
+stochLen = input.int(14, "Stochastic length", minval=2, group=grpS)
+kSmooth  = input.int(3, "%K smoothing", minval=1, group=grpS)
+dSmooth  = input.int(3, "%D smoothing", minval=1, group=grpS)
+obLevel  = input.float(80, "Overbought", minval=50, maxval=100, group=grpS)
+osLevel  = input.float(20, "Oversold", minval=0, maxval=50, group=grpS)
+
+grpR = "Range gate"
+useGate   = input.bool(true, "Require a range regime", group=grpR)
+adxLen    = input.int(14, "ADX length", minval=2, group=grpR)
+adxMax    = input.float(20, "ADX ceiling", minval=5, maxval=60, group=grpR)
+donchLen  = input.int(96, "Donchian length", minval=10, group=grpR)
+widthLook = input.int(2000, "Width percentile lookback", minval=100, group=grpR)
+widthMax  = input.float(40, "Width percentile ceiling", minval=1, maxval=100, group=grpR)
+
+grpE = "Entry reading"
+mode = input.string("cross", "Signal", options=["cross", "level", "band"], group=grpE,
+     tooltip="cross: %K crosses %D while oversold/overbought. level: %K crosses back through 20/80. band: either, with price in the outer 10% of the Donchian channel.")
+
+grpV = "Display"
+showBg   = input.bool(true, "Shade the range regime", group=grpV)
+showLvls = input.bool(true, "Draw 20/50/80", group=grpV)
+showTbl  = input.bool(true, "Show regime table", group=grpV)
+
+// ---------------------------------------------------------------- StochRSI
+rsi  = ta.rsi(close, rsiLen)
+lo   = ta.lowest(rsi, stochLen)
+hi   = ta.highest(rsi, stochLen)
+raw  = hi > lo ? 100.0 * (rsi - lo) / (hi - lo) : 50.0
+k    = ta.sma(raw, kSmooth)
+d    = ta.sma(k, dSmooth)
+
+// ---------------------------------------------------------------- regime
+[diPlus, diMinus, adx] = ta.dmi(adxLen, adxLen)
+width   = (ta.highest(high, donchLen) - ta.lowest(low, donchLen)) / close
+wpct    = ta.percentrank(width, widthLook)
+inRange = adx < adxMax and wpct <= widthMax
+gate    = useGate ? inRange : true
+
+// ---------------------------------------------------------------- signals
+pos      = (close - ta.lowest(low, donchLen)) / math.max(ta.highest(high, donchLen) - ta.lowest(low, donchLen), syminfo.mintick)
+crossUp  = ta.crossover(k, d)
+crossDn  = ta.crossunder(k, d)
+levelUp  = ta.crossover(k, osLevel)
+levelDn  = ta.crossunder(k, obLevel)
+
+longRaw  = mode == "cross" ? (crossUp and k[1] < osLevel) : mode == "level" ? levelUp : ((crossUp and k[1] < osLevel) or levelUp) and pos <= 0.10
+shortRaw = mode == "cross" ? (crossDn and k[1] > obLevel) : mode == "level" ? levelDn : ((crossDn and k[1] > obLevel) or levelDn) and pos >= 0.90
+
+longSig  = longRaw  and gate
+shortSig = shortRaw and gate
+
+// ---------------------------------------------------------------- plots
+plot(k, "%K", color=color.new(#1c1a17, 0), linewidth=1)
+plot(d, "%D", color=color.new(#8a6a1f, 0), linewidth=1)
+hline(80, "Overbought", color=color.new(#a8402c, 55), linestyle=hline.style_dashed)
+hline(50, "Midline",    color=color.new(#1c1a17, 78), linestyle=hline.style_dotted)
+hline(20, "Oversold",   color=color.new(#0d6b5c, 55), linestyle=hline.style_dashed)
+
+bgcolor(showBg and inRange ? color.new(#0d6b5c, 92) : na, title="Range regime")
+plotshape(longSig,  title="Long",  style=shape.triangleup,   location=location.bottom, color=color.new(#0d6b5c, 0), size=size.tiny)
+plotshape(shortSig, title="Short", style=shape.triangledown, location=location.top,    color=color.new(#a8402c, 0), size=size.tiny)
+
+// numeric series kept for parity tests against the Python reference
+plot(longSig  ? 1 : 0, "sigLong",  display=display.none)
+plot(shortSig ? 1 : 0, "sigShort", display=display.none)
+plot(inRange  ? 1 : 0, "inRange",  display=display.none)
+plot(k, "kRaw", display=display.none)
+plot(d, "dRaw", display=display.none)
+
+// ---------------------------------------------------------------- table
+if showTbl and barstate.islast
+    var table t = table.new(position.top_right, 2, 4, border_width=1, border_color=color.new(#1c1a17, 80))
+    table.cell(t, 0, 0, "regime", text_size=size.small)
+    table.cell(t, 1, 0, inRange ? "range" : "not range", text_size=size.small,
+         text_color=inRange ? color.new(#0d6b5c, 0) : color.new(#6b655c, 0))
+    table.cell(t, 0, 1, "ADX", text_size=size.small)
+    table.cell(t, 1, 1, str.tostring(adx, "#.0"), text_size=size.small)
+    table.cell(t, 0, 2, "width pct", text_size=size.small)
+    table.cell(t, 1, 2, str.tostring(wpct, "#"), text_size=size.small)
+    table.cell(t, 0, 3, "gate", text_size=size.small)
+    table.cell(t, 1, 3, gate ? "open" : "closed", text_size=size.small)
+
+// ---------------------------------------------------------------- alerts
+alertcondition(longSig,  "StochRSI range long",  "StochRSI long in a range on {{ticker}}")
+alertcondition(shortSig, "StochRSI range short", "StochRSI short in a range on {{ticker}}")

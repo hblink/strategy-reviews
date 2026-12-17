@@ -1,0 +1,1138 @@
+{
+  "study": "Stochastic RSI for range trading",
+  "formula": "StochRSI = (RSI - min RSI(n)) / (max RSI(n) - min RSI(n)), %K and %D smoothed",
+  "params": {
+    "rsi_len": 14,
+    "stoch_len": 14,
+    "k_smooth": 3,
+    "d_smooth": 3,
+    "os_level": 20,
+    "ob_level": 80,
+    "adx_len": 14,
+    "adx_max": 20,
+    "trend_adx_min": 25,
+    "donch_len": 96,
+    "width_lookback": 2000,
+    "width_pct_max": 0.4
+  },
+  "execution": {
+    "entry": "next bar open",
+    "horizon_bars": 12,
+    "stop_pips": 15.0,
+    "target_pips": 15.0,
+    "costs": "none: this record measures signal information, not net profitability"
+  },
+  "instruments": {
+    "USDJPY": {
+      "bars": 61977,
+      "first_bar": "2017-01-01 23:00:00",
+      "last_bar": "2026-12-17 09:00:00",
+      "regime_share": {
+        "range": 0.1796,
+        "trend": 0.4595
+      },
+      "baseline_12h": {
+        "range": {
+          "n": 11122,
+          "mean_pips": 1.876,
+          "median_pips": 1.6,
+          "sd_pips": 47.418,
+          "t": 4.17,
+          "ci95": [
+            NaN,
+            NaN
+          ],
+          "hit_rate": 0.529,
+          "profit_factor": 1.131
+        },
+        "trend": {
+          "n": 28477,
+          "mean_pips": -0.045,
+          "median_pips": 2.5,
+          "sd_pips": 52.17,
+          "t": -0.15,
+          "ci95": [
+            NaN,
+            NaN
+          ],
+          "hit_rate": 0.532,
+          "profit_factor": 0.997
+        },
+        "all": {
+          "n": 61965,
+          "mean_pips": 0.971,
+          "median_pips": 2.3,
+          "sd_pips": 51.225,
+          "t": 4.72,
+          "ci95": [
+            NaN,
+            NaN
+          ],
+          "hit_rate": 0.532,
+          "profit_factor": 1.059
+        }
+      },
+      "variants": {
+        "cross": {
+          "variant": "cross",
+          "n": 1232,
+          "pooled": {
+            "n": 1232,
+            "mean_pips": -0.417,
+            "median_pips": -2.35,
+            "sd_pips": 14.341,
+            "t": -1.02,
+            "ci95": [
+              -1.139,
+              0.277
+            ],
+            "hit_rate": 0.485,
+            "profit_factor": 0.942
+          },
+          "by_regime": {
+            "range": {
+              "n": 1232,
+              "mean_pips": -0.417,
+              "median_pips": -2.35,
+              "sd_pips": 14.341,
+              "t": -1.02,
+              "ci95": [
+                -1.139,
+                0.277
+              ],
+              "hit_rate": 0.485,
+              "profit_factor": 0.942
+            },
+            "trend": {
+              "n": 0
+            }
+          },
+          "long": {
+            "n": 567,
+            "mean_pips": -0.489,
+            "median_pips": -2.0,
+            "sd_pips": 14.387,
+            "t": -0.81,
+            "ci95": [
+              -1.535,
+              0.459
+            ],
+            "hit_rate": 0.485,
+            "profit_factor": 0.933
+          },
+          "short": {
+            "n": 665,
+            "mean_pips": -0.355,
+            "median_pips": -2.5,
+            "sd_pips": 14.312,
+            "t": -0.64,
+            "ci95": [
+              -1.395,
+              0.738
+            ],
+            "hit_rate": 0.486,
+            "profit_factor": 0.95
+          },
+          "exits": {
+            "stop": 569,
+            "target": 537,
+            "horizon": 126
+          }
+        },
+        "cross_all": {
+          "variant": "cross_all",
+          "n": 7463,
+          "pooled": {
+            "n": 7463,
+            "mean_pips": -0.855,
+            "median_pips": -15.0,
+            "sd_pips": 14.628,
+            "t": -5.05,
+            "ci95": [
+              -1.203,
+              -0.505
+            ],
+            "hit_rate": 0.472,
+            "profit_factor": 0.888
+          },
+          "by_regime": {
+            "range": {
+              "n": 1232,
+              "mean_pips": -0.417,
+              "median_pips": -2.35,
+              "sd_pips": 14.341,
+              "t": -1.02,
+              "ci95": [
+                -1.139,
+                0.277
+              ],
+              "hit_rate": 0.485,
+              "profit_factor": 0.942
+            },
+            "trend": {
+              "n": 3542,
+              "mean_pips": -0.711,
+              "median_pips": -15.0,
+              "sd_pips": 14.717,
+              "t": -2.88,
+              "ci95": [
+                -1.154,
+                -0.248
+              ],
+              "hit_rate": 0.477,
+              "profit_factor": 0.907
+            }
+          },
+          "long": {
+            "n": 3618,
+            "mean_pips": -0.617,
+            "median_pips": -8.45,
+            "sd_pips": 14.66,
+            "t": -2.53,
+            "ci95": [
+              -1.105,
+              -0.126
+            ],
+            "hit_rate": 0.481,
+            "profit_factor": 0.918
+          },
+          "short": {
+            "n": 3845,
+            "mean_pips": -1.079,
+            "median_pips": -15.0,
+            "sd_pips": 14.596,
+            "t": -4.58,
+            "ci95": [
+              -1.556,
+              -0.61
+            ],
+            "hit_rate": 0.463,
+            "profit_factor": 0.861
+          },
+          "exits": {
+            "stop": 3747,
+            "target": 3313,
+            "horizon": 403
+          }
+        },
+        "level": {
+          "variant": "level",
+          "n": 1046,
+          "pooled": {
+            "n": 1046,
+            "mean_pips": -0.272,
+            "median_pips": -0.45,
+            "sd_pips": 14.276,
+            "t": -0.62,
+            "ci95": [
+              -1.052,
+              0.492
+            ],
+            "hit_rate": 0.497,
+            "profit_factor": 0.961
+          },
+          "by_regime": {
+            "range": {
+              "n": 1046,
+              "mean_pips": -0.272,
+              "median_pips": -0.45,
+              "sd_pips": 14.276,
+              "t": -0.62,
+              "ci95": [
+                -1.052,
+                0.492
+              ],
+              "hit_rate": 0.497,
+              "profit_factor": 0.961
+            },
+            "trend": {
+              "n": 0
+            }
+          },
+          "long": {
+            "n": 486,
+            "mean_pips": -0.115,
+            "median_pips": 0.8,
+            "sd_pips": 14.422,
+            "t": -0.18,
+            "ci95": [
+              -1.295,
+              1.139
+            ],
+            "hit_rate": 0.51,
+            "profit_factor": 0.984
+          },
+          "short": {
+            "n": 560,
+            "mean_pips": -0.408,
+            "median_pips": -2.8,
+            "sd_pips": 14.16,
+            "t": -0.68,
+            "ci95": [
+              -1.406,
+              0.534
+            ],
+            "hit_rate": 0.486,
+            "profit_factor": 0.942
+          },
+          "exits": {
+            "stop": 475,
+            "target": 455,
+            "horizon": 116
+          }
+        },
+        "band": {
+          "variant": "band",
+          "n": 31,
+          "pooled": {
+            "n": 31,
+            "mean_pips": -0.306,
+            "median_pips": 0.9,
+            "sd_pips": 14.362,
+            "t": -0.12,
+            "ci95": [
+              -3.281,
+              2.668
+            ],
+            "hit_rate": 0.516,
+            "profit_factor": 0.956
+          },
+          "by_regime": {
+            "range": {
+              "n": 31,
+              "mean_pips": -0.306,
+              "median_pips": 0.9,
+              "sd_pips": 14.362,
+              "t": -0.12,
+              "ci95": [
+                -3.281,
+                2.668
+              ],
+              "hit_rate": 0.516,
+              "profit_factor": 0.956
+            },
+            "trend": {
+              "n": 0
+            }
+          },
+          "long": {
+            "n": 0
+          },
+          "short": {
+            "n": 31,
+            "mean_pips": -0.306,
+            "median_pips": 0.9,
+            "sd_pips": 14.362,
+            "t": -0.12,
+            "ci95": [
+              -3.281,
+              2.668
+            ],
+            "hit_rate": 0.516,
+            "profit_factor": 0.956
+          },
+          "exits": {
+            "stop": 14,
+            "target": 13,
+            "horizon": 4
+          }
+        },
+        "trend": {
+          "variant": "trend",
+          "n": 3699,
+          "pooled": {
+            "n": 3699,
+            "mean_pips": -0.972,
+            "median_pips": -15.0,
+            "sd_pips": 14.621,
+            "t": -4.04,
+            "ci95": [
+              -1.477,
+              -0.432
+            ],
+            "hit_rate": 0.469,
+            "profit_factor": 0.874
+          },
+          "by_regime": {
+            "range": {
+              "n": 556,
+              "mean_pips": -0.688,
+              "median_pips": -2.5,
+              "sd_pips": 14.227,
+              "t": -1.14,
+              "ci95": [
+                -1.939,
+                0.541
+              ],
+              "hit_rate": 0.475,
+              "profit_factor": 0.905
+            },
+            "trend": {
+              "n": 1805,
+              "mean_pips": -0.944,
+              "median_pips": -15.0,
+              "sd_pips": 14.75,
+              "t": -2.72,
+              "ci95": [
+                -1.661,
+                -0.187
+              ],
+              "hit_rate": 0.469,
+              "profit_factor": 0.879
+            }
+          },
+          "long": {
+            "n": 2041,
+            "mean_pips": -0.649,
+            "median_pips": -5.1,
+            "sd_pips": 14.559,
+            "t": -2.01,
+            "ci95": [
+              -1.326,
+              0.04
+            ],
+            "hit_rate": 0.48,
+            "profit_factor": 0.913
+          },
+          "short": {
+            "n": 1658,
+            "mean_pips": -1.371,
+            "median_pips": -15.0,
+            "sd_pips": 14.691,
+            "t": -3.8,
+            "ci95": [
+              -2.171,
+              -0.559
+            ],
+            "hit_rate": 0.454,
+            "profit_factor": 0.828
+          },
+          "exits": {
+            "stop": 1876,
+            "target": 1622,
+            "horizon": 201
+          }
+        },
+        "trend_doc": {
+          "variant": "trend_doc",
+          "n": 3572,
+          "pooled": {
+            "n": 3572,
+            "mean_pips": -0.625,
+            "median_pips": -6.6,
+            "sd_pips": 14.623,
+            "t": -2.56,
+            "ci95": [
+              -1.162,
+              -0.112
+            ],
+            "hit_rate": 0.481,
+            "profit_factor": 0.917
+          },
+          "by_regime": {
+            "range": {
+              "n": 579,
+              "mean_pips": -1.146,
+              "median_pips": -7.1,
+              "sd_pips": 14.297,
+              "t": -1.93,
+              "ci95": [
+                -2.173,
+                -0.202
+              ],
+              "hit_rate": 0.466,
+              "profit_factor": 0.848
+            },
+            "trend": {
+              "n": 1699,
+              "mean_pips": -0.098,
+              "median_pips": -0.3,
+              "sd_pips": 14.727,
+              "t": -0.27,
+              "ci95": [
+                -0.802,
+                0.616
+              ],
+              "hit_rate": 0.498,
+              "profit_factor": 0.987
+            }
+          },
+          "long": {
+            "n": 2140,
+            "mean_pips": -0.415,
+            "median_pips": -2.8,
+            "sd_pips": 14.62,
+            "t": -1.31,
+            "ci95": [
+              -1.083,
+              0.254
+            ],
+            "hit_rate": 0.49,
+            "profit_factor": 0.944
+          },
+          "short": {
+            "n": 1432,
+            "mean_pips": -0.94,
+            "median_pips": -15.0,
+            "sd_pips": 14.626,
+            "t": -2.43,
+            "ci95": [
+              -1.784,
+              -0.088
+            ],
+            "hit_rate": 0.469,
+            "profit_factor": 0.878
+          },
+          "exits": {
+            "stop": 1763,
+            "target": 1604,
+            "horizon": 205
+          }
+        }
+      }
+    },
+    "EURUSD": {
+      "bars": 61977,
+      "first_bar": "2017-01-01 22:00:00",
+      "last_bar": "2026-12-17 09:00:00",
+      "regime_share": {
+        "range": 0.1744,
+        "trend": 0.48
+      },
+      "baseline_12h": {
+        "range": {
+          "n": 10806,
+          "mean_pips": 0.196,
+          "median_pips": -0.1,
+          "sd_pips": 35.577,
+          "t": 0.57,
+          "ci95": [
+            NaN,
+            NaN
+          ],
+          "hit_rate": 0.498,
+          "profit_factor": 1.015
+        },
+        "trend": {
+          "n": 29738,
+          "mean_pips": -0.768,
+          "median_pips": -0.6,
+          "sd_pips": 33.928,
+          "t": -3.9,
+          "ci95": [
+            NaN,
+            NaN
+          ],
+          "hit_rate": 0.489,
+          "profit_factor": 0.94
+        },
+        "all": {
+          "n": 61965,
+          "mean_pips": 0.105,
+          "median_pips": -0.2,
+          "sd_pips": 35.08,
+          "t": 0.74,
+          "ci95": [
+            NaN,
+            NaN
+          ],
+          "hit_rate": 0.496,
+          "profit_factor": 1.008
+        }
+      },
+      "variants": {
+        "cross": {
+          "variant": "cross",
+          "n": 1180,
+          "pooled": {
+            "n": 1180,
+            "mean_pips": -0.111,
+            "median_pips": 0.25,
+            "sd_pips": 14.388,
+            "t": -0.26,
+            "ci95": [
+              -0.993,
+              0.805
+            ],
+            "hit_rate": 0.501,
+            "profit_factor": 0.984
+          },
+          "by_regime": {
+            "range": {
+              "n": 1180,
+              "mean_pips": -0.111,
+              "median_pips": 0.25,
+              "sd_pips": 14.388,
+              "t": -0.26,
+              "ci95": [
+                -0.993,
+                0.805
+              ],
+              "hit_rate": 0.501,
+              "profit_factor": 0.984
+            },
+            "trend": {
+              "n": 0
+            }
+          },
+          "long": {
+            "n": 565,
+            "mean_pips": -0.305,
+            "median_pips": -0.8,
+            "sd_pips": 14.406,
+            "t": -0.5,
+            "ci95": [
+              -1.567,
+              0.847
+            ],
+            "hit_rate": 0.494,
+            "profit_factor": 0.958
+          },
+          "short": {
+            "n": 615,
+            "mean_pips": 0.068,
+            "median_pips": 0.7,
+            "sd_pips": 14.381,
+            "t": 0.12,
+            "ci95": [
+              -1.274,
+              1.351
+            ],
+            "hit_rate": 0.507,
+            "profit_factor": 1.01
+          },
+          "exits": {
+            "stop": 539,
+            "target": 523,
+            "horizon": 118
+          }
+        },
+        "cross_all": {
+          "variant": "cross_all",
+          "n": 7521,
+          "pooled": {
+            "n": 7521,
+            "mean_pips": -0.031,
+            "median_pips": 0.6,
+            "sd_pips": 14.485,
+            "t": -0.19,
+            "ci95": [
+              -0.361,
+              0.298
+            ],
+            "hit_rate": 0.504,
+            "profit_factor": 0.996
+          },
+          "by_regime": {
+            "range": {
+              "n": 1180,
+              "mean_pips": -0.111,
+              "median_pips": 0.25,
+              "sd_pips": 14.388,
+              "t": -0.26,
+              "ci95": [
+                -0.993,
+                0.805
+              ],
+              "hit_rate": 0.501,
+              "profit_factor": 0.984
+            },
+            "trend": {
+              "n": 3753,
+              "mean_pips": -0.084,
+              "median_pips": 0.3,
+              "sd_pips": 14.499,
+              "t": -0.35,
+              "ci95": [
+                -0.559,
+                0.379
+              ],
+              "hit_rate": 0.501,
+              "profit_factor": 0.988
+            }
+          },
+          "long": {
+            "n": 3726,
+            "mean_pips": 0.065,
+            "median_pips": 1.2,
+            "sd_pips": 14.474,
+            "t": 0.28,
+            "ci95": [
+              -0.415,
+              0.526
+            ],
+            "hit_rate": 0.507,
+            "profit_factor": 1.009
+          },
+          "short": {
+            "n": 3795,
+            "mean_pips": -0.125,
+            "median_pips": 0.1,
+            "sd_pips": 14.497,
+            "t": -0.53,
+            "ci95": [
+              -0.627,
+              0.363
+            ],
+            "hit_rate": 0.5,
+            "profit_factor": 0.983
+          },
+          "exits": {
+            "stop": 3470,
+            "target": 3425,
+            "horizon": 626
+          }
+        },
+        "level": {
+          "variant": "level",
+          "n": 1043,
+          "pooled": {
+            "n": 1043,
+            "mean_pips": -0.054,
+            "median_pips": -0.1,
+            "sd_pips": 14.458,
+            "t": -0.12,
+            "ci95": [
+              -1.029,
+              0.865
+            ],
+            "hit_rate": 0.499,
+            "profit_factor": 0.992
+          },
+          "by_regime": {
+            "range": {
+              "n": 1043,
+              "mean_pips": -0.054,
+              "median_pips": -0.1,
+              "sd_pips": 14.458,
+              "t": -0.12,
+              "ci95": [
+                -1.029,
+                0.865
+              ],
+              "hit_rate": 0.499,
+              "profit_factor": 0.992
+            },
+            "trend": {
+              "n": 0
+            }
+          },
+          "long": {
+            "n": 499,
+            "mean_pips": -0.539,
+            "median_pips": -5.1,
+            "sd_pips": 14.448,
+            "t": -0.83,
+            "ci95": [
+              -1.755,
+              0.724
+            ],
+            "hit_rate": 0.483,
+            "profit_factor": 0.927
+          },
+          "short": {
+            "n": 544,
+            "mean_pips": 0.391,
+            "median_pips": 2.95,
+            "sd_pips": 14.466,
+            "t": 0.63,
+            "ci95": [
+              -1.033,
+              1.761
+            ],
+            "hit_rate": 0.513,
+            "profit_factor": 1.057
+          },
+          "exits": {
+            "stop": 477,
+            "target": 471,
+            "horizon": 95
+          }
+        },
+        "band": {
+          "variant": "band",
+          "n": 12,
+          "pooled": {
+            "n": 12,
+            "mean_pips": 5.0,
+            "median_pips": 15.0,
+            "sd_pips": 14.771,
+            "t": 1.17,
+            "ci95": [
+              NaN,
+              NaN
+            ],
+            "hit_rate": 0.667,
+            "profit_factor": 2.0
+          },
+          "by_regime": {
+            "range": {
+              "n": 12,
+              "mean_pips": 5.0,
+              "median_pips": 15.0,
+              "sd_pips": 14.771,
+              "t": 1.17,
+              "ci95": [
+                NaN,
+                NaN
+              ],
+              "hit_rate": 0.667,
+              "profit_factor": 2.0
+            },
+            "trend": {
+              "n": 0
+            }
+          },
+          "long": {
+            "n": 5,
+            "mean_pips": 9.0,
+            "median_pips": 15.0,
+            "sd_pips": 13.416,
+            "t": 1.5,
+            "ci95": [
+              NaN,
+              NaN
+            ],
+            "hit_rate": 0.8,
+            "profit_factor": 4.0
+          },
+          "short": {
+            "n": 7,
+            "mean_pips": 2.143,
+            "median_pips": 15.0,
+            "sd_pips": 16.036,
+            "t": 0.35,
+            "ci95": [
+              NaN,
+              NaN
+            ],
+            "hit_rate": 0.571,
+            "profit_factor": 1.333
+          },
+          "exits": {
+            "target": 8,
+            "stop": 4
+          }
+        },
+        "trend": {
+          "variant": "trend",
+          "n": 3738,
+          "pooled": {
+            "n": 3738,
+            "mean_pips": -0.099,
+            "median_pips": -0.1,
+            "sd_pips": 14.501,
+            "t": -0.42,
+            "ci95": [
+              -0.569,
+              0.371
+            ],
+            "hit_rate": 0.499,
+            "profit_factor": 0.986
+          },
+          "by_regime": {
+            "range": {
+              "n": 533,
+              "mean_pips": 0.042,
+              "median_pips": -0.1,
+              "sd_pips": 14.274,
+              "t": 0.07,
+              "ci95": [
+                -1.349,
+                1.349
+              ],
+              "hit_rate": 0.499,
+              "profit_factor": 1.006
+            },
+            "trend": {
+              "n": 1928,
+              "mean_pips": -0.378,
+              "median_pips": -3.6,
+              "sd_pips": 14.575,
+              "t": -1.14,
+              "ci95": [
+                -1.053,
+                0.332
+              ],
+              "hit_rate": 0.491,
+              "profit_factor": 0.949
+            }
+          },
+          "long": {
+            "n": 1840,
+            "mean_pips": 0.007,
+            "median_pips": 0.6,
+            "sd_pips": 14.547,
+            "t": 0.02,
+            "ci95": [
+              -0.622,
+              0.649
+            ],
+            "hit_rate": 0.503,
+            "profit_factor": 1.001
+          },
+          "short": {
+            "n": 1898,
+            "mean_pips": -0.201,
+            "median_pips": -0.85,
+            "sd_pips": 14.459,
+            "t": -0.61,
+            "ci95": [
+              -0.895,
+              0.526
+            ],
+            "hit_rate": 0.496,
+            "profit_factor": 0.972
+          },
+          "exits": {
+            "stop": 1736,
+            "target": 1701,
+            "horizon": 301
+          }
+        },
+        "trend_doc": {
+          "variant": "trend_doc",
+          "n": 3655,
+          "pooled": {
+            "n": 3655,
+            "mean_pips": -0.031,
+            "median_pips": 0.5,
+            "sd_pips": 14.48,
+            "t": -0.13,
+            "ci95": [
+              -0.557,
+              0.465
+            ],
+            "hit_rate": 0.505,
+            "profit_factor": 0.996
+          },
+          "by_regime": {
+            "range": {
+              "n": 585,
+              "mean_pips": -0.024,
+              "median_pips": 0.7,
+              "sd_pips": 14.437,
+              "t": -0.04,
+              "ci95": [
+                -1.741,
+                1.472
+              ],
+              "hit_rate": 0.504,
+              "profit_factor": 0.997
+            },
+            "trend": {
+              "n": 1840,
+              "mean_pips": 0.296,
+              "median_pips": 2.5,
+              "sd_pips": 14.504,
+              "t": 0.88,
+              "ci95": [
+                -0.305,
+                0.964
+              ],
+              "hit_rate": 0.515,
+              "profit_factor": 1.043
+            }
+          },
+          "long": {
+            "n": 1704,
+            "mean_pips": 0.017,
+            "median_pips": 0.8,
+            "sd_pips": 14.529,
+            "t": 0.05,
+            "ci95": [
+              -0.704,
+              0.732
+            ],
+            "hit_rate": 0.507,
+            "profit_factor": 1.002
+          },
+          "short": {
+            "n": 1951,
+            "mean_pips": -0.073,
+            "median_pips": 0.4,
+            "sd_pips": 14.442,
+            "t": -0.22,
+            "ci95": [
+              -0.754,
+              0.629
+            ],
+            "hit_rate": 0.503,
+            "profit_factor": 0.99
+          },
+          "exits": {
+            "stop": 1687,
+            "target": 1664,
+            "horizon": 304
+          }
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "USDJPY": [
+      {
+        "variant": "literal 14/14/3/3, h=12",
+        "range_n": 1232,
+        "range_mean": -0.417,
+        "range_t": -1.02,
+        "all_n": 1232,
+        "all_mean": -0.417
+      },
+      {
+        "variant": "faster stoch 10",
+        "range_n": 1412,
+        "range_mean": -0.569,
+        "range_t": -1.5,
+        "all_n": 1412,
+        "all_mean": -0.569
+      },
+      {
+        "variant": "slower stoch 20",
+        "range_n": 1050,
+        "range_mean": -0.827,
+        "range_t": -1.88,
+        "all_n": 1050,
+        "all_mean": -0.827
+      },
+      {
+        "variant": "levels 30/70",
+        "range_n": 1535,
+        "range_mean": -0.271,
+        "range_t": -0.74,
+        "all_n": 1535,
+        "all_mean": -0.271
+      },
+      {
+        "variant": "horizon 6",
+        "range_n": 1232,
+        "range_mean": -0.293,
+        "range_t": -0.77,
+        "all_n": 1232,
+        "all_mean": -0.293
+      },
+      {
+        "variant": "horizon 24",
+        "range_n": 1232,
+        "range_mean": -0.433,
+        "range_t": -1.02,
+        "all_n": 1232,
+        "all_mean": -0.433
+      },
+      {
+        "variant": "ADX ceiling 15",
+        "range_n": 479,
+        "range_mean": -0.12,
+        "range_t": -0.18,
+        "all_n": 479,
+        "all_mean": -0.12
+      },
+      {
+        "variant": "ADX ceiling 25",
+        "range_n": 1951,
+        "range_mean": -0.695,
+        "range_t": -2.13,
+        "all_n": 1951,
+        "all_mean": -0.695
+      },
+      {
+        "variant": "no range filter",
+        "range_n": 7217,
+        "range_mean": -0.805,
+        "range_t": -4.68,
+        "all_n": 7217,
+        "all_mean": -0.805
+      },
+      {
+        "variant": "no stop or target",
+        "range_n": 1232,
+        "range_mean": -0.5,
+        "range_t": -0.36,
+        "all_n": 1232,
+        "all_mean": -0.5
+      }
+    ],
+    "EURUSD": [
+      {
+        "variant": "literal 14/14/3/3, h=12",
+        "range_n": 1180,
+        "range_mean": -0.111,
+        "range_t": -0.26,
+        "all_n": 1180,
+        "all_mean": -0.111
+      },
+      {
+        "variant": "faster stoch 10",
+        "range_n": 1392,
+        "range_mean": -0.312,
+        "range_t": -0.81,
+        "all_n": 1392,
+        "all_mean": -0.312
+      },
+      {
+        "variant": "slower stoch 20",
+        "range_n": 1018,
+        "range_mean": 0.427,
+        "range_t": 0.94,
+        "all_n": 1018,
+        "all_mean": 0.427
+      },
+      {
+        "variant": "levels 30/70",
+        "range_n": 1472,
+        "range_mean": -0.032,
+        "range_t": -0.09,
+        "all_n": 1472,
+        "all_mean": -0.032
+      },
+      {
+        "variant": "horizon 6",
+        "range_n": 1180,
+        "range_mean": -0.317,
+        "range_t": -0.83,
+        "all_n": 1180,
+        "all_mean": -0.317
+      },
+      {
+        "variant": "horizon 24",
+        "range_n": 1180,
+        "range_mean": -0.168,
+        "range_t": -0.39,
+        "all_n": 1180,
+        "all_mean": -0.168
+      },
+      {
+        "variant": "ADX ceiling 15",
+        "range_n": 449,
+        "range_mean": 0.638,
+        "range_t": 0.93,
+        "all_n": 449,
+        "all_mean": 0.638
+      },
+      {
+        "variant": "ADX ceiling 25",
+        "range_n": 1898,
+        "range_mean": 0.381,
+        "range_t": 1.16,
+        "all_n": 1898,
+        "all_mean": 0.381
+      },
+      {
+        "variant": "no range filter",
+        "range_n": 7267,
+        "range_mean": -0.055,
+        "range_t": -0.32,
+        "all_n": 7267,
+        "all_mean": -0.055
+      },
+      {
+        "variant": "no stop or target",
+        "range_n": 1180,
+        "range_mean": 0.135,
+        "range_t": 0.12,
+        "all_n": 1180,
+        "all_mean": 0.135
+      }
+    ]
+  }
+}
