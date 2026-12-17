@@ -16,7 +16,7 @@ and record that let a reader recompute the verdict. One folder per script.
 | Volume Order Blocks [BigBeluga] | BigBeluga, open source, Pine v6, read 2026-12-16; brought up by @FxTraderCourse | negative on the four claims in that post: a touched bullish zone held 24 bars 41.6% of the time against 52.8% for a geometry-matched band on ES (z = -2.84, p = 0.0045) and 30.9% against 47.6% on SPY (p = 0.027); the green/purple cloud separates 24-bar returns by 1.44 bps (CI -2.34 to +5.11); the dip-buy flip returns -23.65 bps on SPY with a CI that excludes zero; the engine renders the script faithfully but keeps 26 na-price "NaN%" ghost labels | [vob-bigbeluga](vob-bigbeluga/) |
 | NQ 4-day Williams %R dip | @PropQuantX, described rule, reimplemented Pine v6, read 2026-12-16 | reproduces: 191 trades, 78.0% win rate, PF 3.33 gross and 3.12 with costs, +1.01% per trade (CI +0.64 to +1.36), no out-of-sample decay, deflated Sharpe 0.87 at 2,000 trials; the +$208,174 headline is full-size NQ while the post recommends MNQ, which pays about $26,600 | [propquantx-nq-wr4](propquantx-nq-wr4/) |
 | MQL5 compiler against the Pine engine | MetaQuotes MetaTrader 5 toolchain, closed, against marketview-terminal's Pine engine at 434ae82, read 2026-12-17 with REA | the container is recoverable and the bytecode is not: identical build constants in both headers, 16 and 32 bytes of per-file salt, a compile timestamp, and one high-entropy run at 7.97 bits per byte with no identifier surviving; the Pine side is a source-to-source transpile to JavaScript, so it fails with a line and a column; mechanical translation maps 71.7% and 82.1% of two real advisors and neither compiles, which is why the working route is a rewrite, as the Gotobi port already showed | [mql5-to-pine](mql5-to-pine/) |
-| CoinFlip, a luck-only expert advisor | Robit Napit, MQL5 expert advisor at mql5.com/en/code/81034, Pine v6 port written 2026-12-17 | exact port: 477 closed trades, seeds 1, 2 and 7, no direction differs from the advisor's SplitMix64 sequence; the experiment reproduces on 10,656 hourly gold bars, 200 searches of 500 seeds: all 200 clear t = 1.96, the luck bar 3.53 lets 6.5% through (article 4.5%), the Bonferroni bar 3.72 lets 4.0% (1.5%); the readable Lehmer port shipped alongside passes the luck bar twice as often, 14.0%, because its seeds correlate +0.0247 at a distance of 500 against +0.0009 | [coinflip-luck](coinflip-luck/) |
+| CoinFlip, a luck-only expert advisor | Robit Napit, MQL5 expert advisor at mql5.com/en/code/81034, Pine v6 port written 2026-12-17 | exact port: 477 closed trades per seed, 60 seeds run in the engine with the engine's t equal to the replay's to 1e-6, and every direction matching the advisor's SplitMix64 sequence on seeds 1, 2 and 7; the experiment reproduces on 10,656 hourly gold bars, 200 searches of 500 seeds: all 200 clear t = 1.96, the luck bar 3.53 lets 6.5% through (article 4.5%), the Bonferroni bar 3.72 lets 4.0% (1.5%); the readable Lehmer port shipped alongside passes the luck bar twice as often, 14.0%, because its per-pass tail is twice as heavy (30 of 100,000 passes clear 3.53 against 15); with the Deflated Sharpe Ratio no search of either coin survives deflation, 0 of 200 above 0.95 | [coinflip-luck](coinflip-luck/) |
 
 The Pelosi folder is the first study of a claim rather than a script: the repository it reviews is an
 ingestion and backtest engine for congressional disclosures, and what it measures is the return after
@@ -47,8 +47,11 @@ edge by construction, published to show how often a luck-only pass clears a sign
 port reproduces its SplitMix64 sequence draw for draw, and the experiment rerun here reproduces the
 published pass rates within the width of their intervals. It also finds something the article could
 not: the coin is not innocent. The readable Lehmer generator shipped as the default file clears the
-luck bar twice as often as the advisor's hash, because seeds 16,807 steps apart on a multiplicative
-cycle are not independent coins.
+luck bar twice as often as the advisor's hash, because its per-pass tail is twice as heavy - 30 of
+its 100,000 passes clear 3.53 against 15 of the exact port's - and the maximum over 500 seeds
+multiplies that difference by 500. Put against the Deflated Sharpe Ratio the notebook's sources
+prefer, neither coin survives: no search of either reaches 0.95, and the winner's Sharpe sits below
+the deflated hurdle on average.
 
 ## What a review contains
 

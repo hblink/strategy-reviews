@@ -123,17 +123,22 @@ The same experiment with the plain Lehmer coin gives a different and less comfor
 | luck bar 3.53 | 13 of 200, 6.5% (3.8-10.8) | 28 of 200, 14.0% (9.9-19.5) |
 | Bonferroni 3.72 | 8 of 200, 4.0% (2.0-7.7) | 14 of 200, 7.0% (4.2-11.4) |
 
-Twice the pass rate, on the same bars and the same cost. The per-pass distributions are the
-same shape (P(t > 3) is 0.170% against 0.135%, and both are close to the normal 0.135%), so
-the difference is not a fat tail; it is dependence between seeds. Measured on 20,000 seeds,
-the correlation between the direction vectors of two seeds is +0.0247 at a distance of 500
-for the Lehmer coin against +0.0009 for SplitMix64, and -0.0114 against -0.0006 for adjacent
-seeds. A multiplicative generator with seeds 16,807 steps apart keeps a memory of where it
-started, and a search of 500 of them is not 500 independent coins.
+Twice the pass rate, on the same bars and the same cost. The cause is the far tail of the
+per-pass distribution, not dependence between seeds: over all 100,000 passes, 30 of the plain
+coin's clear 3.53 against 15 of the exact coin's (0.030% against 0.015% one-pass, where the
+normal tail is 0.021%), and `1 - (1 - p)^500` then predicts 13.9% against 7.2%, which is what
+the two grids show. The correlation between seeds is real - the direction vectors of seeds 500
+apart correlate at +0.0247 for Lehmer against +0.0009 for SplitMix64, an effective 62 trials
+against 292 - but it points the other way, since fewer independent trials should mean fewer
+passes, and the plain coin passes more. [comparison.md](comparison.md) works this through with
+an out-of-sample tail estimate and a deflated-Sharpe check, and corrects an earlier version of
+this paragraph that blamed dependence.
 
 That is a finding about the port, not about the advisor: **use the exact port when the
 number matters.** `CoinFlip.pine` is the readable file; `CoinFlip.splitmix64.pine` is the
-faithful one, and it is the one whose pass rates reproduce the article.
+faithful one, and it is the one whose pass rates reproduce the article. The rerun of the full
+grid with the exact port, the side-by-side table, and the Deflated Sharpe check are in
+[comparison.md](comparison.md).
 
 ## 6. What the conversion cost
 

@@ -1,0 +1,259 @@
+{
+  "experiment": "CoinFlipEA rerun: exact SplitMix64 port vs plain Lehmer port",
+  "source": {
+    "code": "https://www.mql5.com/en/code/81034",
+    "article": "https://www.mql5.com/en/articles/25662",
+    "author": "Robit Napit"
+  },
+  "bars": {
+    "file": "gold-1h.json",
+    "symbol": "GC=F hourly (Yahoo front-month gold futures)",
+    "from": "2024-12-17T14:00:00.000",
+    "to": "2026-10-28",
+    "bars": 10656,
+    "trades_per_pass": 443,
+    "hold_bars": 24,
+    "cost_per_round_trip_usd": 0.08
+  },
+  "searches": 200,
+  "seeds_per_search": 500,
+  "passes": 100000,
+  "null_reference": {
+    "expected_max_of_500_standard_normals": 2.966,
+    "note": "sqrt(2 ln 500) = 3.53 is an upper-tail approximation; the expected maximum of 500 iid standard normals is 2.97, and the Bonferroni quantile 3.72 corresponds to a nominal 4.9% chance of a false pass"
+  },
+  "coins": {
+    "splitmix64": {
+      "rng": "splitmix64",
+      "t_distribution": {
+        "mean": -0.018,
+        "sd": 1.002
+      },
+      "best_t_per_search": {
+        "min": 2.284,
+        "median": 2.951,
+        "max": 4.341
+      },
+      "rules": [
+        {
+          "rule": "t = 1.96",
+          "threshold": 1.96,
+          "passed": 200,
+          "searches": 200,
+          "pct": 100.0,
+          "ci95": [
+            98.12,
+            100.0
+          ],
+          "nominal_pct": 100.0,
+          "passes_above_bar": 2398,
+          "p_one_pass": 0.02398,
+          "implied_pct_from_own_tail": 100.0
+        },
+        {
+          "rule": "luck bar sqrt(2 ln 500)",
+          "threshold": 3.5255,
+          "passed": 13,
+          "searches": 200,
+          "pct": 6.5,
+          "ci95": [
+            3.84,
+            10.8
+          ],
+          "nominal_pct": 10.03,
+          "passes_above_bar": 15,
+          "p_one_pass": 0.00015,
+          "implied_pct_from_own_tail": 7.23
+        },
+        {
+          "rule": "Bonferroni 3.72",
+          "threshold": 3.719,
+          "passed": 8,
+          "searches": 200,
+          "pct": 4.0,
+          "ci95": [
+            2.04,
+            7.69
+          ],
+          "nominal_pct": 4.88,
+          "passes_above_bar": 8,
+          "p_one_pass": 8e-05,
+          "implied_pct_from_own_tail": 3.92
+        }
+      ],
+      "reproduced_stored_best_t": {
+        "max_abs_diff": 0.000497
+      },
+      "holdout": [
+        {
+          "rule": "t = 1.96",
+          "threshold": 1.96,
+          "tail_from_first_half": 0.02398,
+          "predicted_pct": 100.0,
+          "observed_pct_second_half": 100.0,
+          "observed_count": 100,
+          "of": 100,
+          "ci95": [
+            96.3,
+            100.0
+          ]
+        },
+        {
+          "rule": "luck bar sqrt(2 ln 500)",
+          "threshold": 3.5255,
+          "tail_from_first_half": 0.00015,
+          "predicted_pct": 7.23,
+          "observed_pct_second_half": 4.0,
+          "observed_count": 4,
+          "of": 100,
+          "ci95": [
+            1.57,
+            9.84
+          ]
+        },
+        {
+          "rule": "Bonferroni 3.72",
+          "threshold": 3.719,
+          "tail_from_first_half": 8e-05,
+          "predicted_pct": 3.92,
+          "observed_pct_second_half": 1.0,
+          "observed_count": 1,
+          "of": 100,
+          "ci95": [
+            0.18,
+            5.45
+          ]
+        }
+      ],
+      "trials": {
+        "seeds_per_search": 500,
+        "mean_pairwise_direction_corr": 0.00143,
+        "effective_trials": 291.6,
+        "independent_trials": 500
+      },
+      "dsr": {
+        "mean_sr_of_winner": 0.1425,
+        "mean_sr_star": 0.1452,
+        "median_dsr": 0.4555,
+        "searches_with_dsr_gt_0.95": 0,
+        "max_dsr": 0.9117
+      }
+    },
+    "lcg": {
+      "rng": "lcg",
+      "t_distribution": {
+        "mean": -0.024,
+        "sd": 1.003
+      },
+      "best_t_per_search": {
+        "min": 2.122,
+        "median": 2.959,
+        "max": 4.334
+      },
+      "rules": [
+        {
+          "rule": "t = 1.96",
+          "threshold": 1.96,
+          "passed": 200,
+          "searches": 200,
+          "pct": 100.0,
+          "ci95": [
+            98.12,
+            100.0
+          ],
+          "nominal_pct": 100.0,
+          "passes_above_bar": 2429,
+          "p_one_pass": 0.02429,
+          "implied_pct_from_own_tail": 100.0
+        },
+        {
+          "rule": "luck bar sqrt(2 ln 500)",
+          "threshold": 3.5255,
+          "passed": 28,
+          "searches": 200,
+          "pct": 14.0,
+          "ci95": [
+            9.87,
+            19.49
+          ],
+          "nominal_pct": 10.03,
+          "passes_above_bar": 30,
+          "p_one_pass": 0.0003,
+          "implied_pct_from_own_tail": 13.93
+        },
+        {
+          "rule": "Bonferroni 3.72",
+          "threshold": 3.719,
+          "passed": 14,
+          "searches": 200,
+          "pct": 7.0,
+          "ci95": [
+            4.22,
+            11.41
+          ],
+          "nominal_pct": 4.88,
+          "passes_above_bar": 15,
+          "p_one_pass": 0.00015,
+          "implied_pct_from_own_tail": 7.23
+        }
+      ],
+      "reproduced_stored_best_t": {
+        "max_abs_diff": 0.000499
+      },
+      "holdout": [
+        {
+          "rule": "t = 1.96",
+          "threshold": 1.96,
+          "tail_from_first_half": 0.02429,
+          "predicted_pct": 100.0,
+          "observed_pct_second_half": 100.0,
+          "observed_count": 100,
+          "of": 100,
+          "ci95": [
+            96.3,
+            100.0
+          ]
+        },
+        {
+          "rule": "luck bar sqrt(2 ln 500)",
+          "threshold": 3.5255,
+          "tail_from_first_half": 0.0003,
+          "predicted_pct": 13.93,
+          "observed_pct_second_half": 15.0,
+          "observed_count": 15,
+          "of": 100,
+          "ci95": [
+            9.31,
+            23.28
+          ]
+        },
+        {
+          "rule": "Bonferroni 3.72",
+          "threshold": 3.719,
+          "tail_from_first_half": 0.00015,
+          "predicted_pct": 7.23,
+          "observed_pct_second_half": 9.0,
+          "observed_count": 9,
+          "of": 100,
+          "ci95": [
+            4.81,
+            16.23
+          ]
+        }
+      ],
+      "trials": {
+        "seeds_per_search": 500,
+        "mean_pairwise_direction_corr": 0.01403,
+        "effective_trials": 62.5,
+        "independent_trials": 500
+      },
+      "dsr": {
+        "mean_sr_of_winner": 0.1434,
+        "mean_sr_star": 0.1455,
+        "median_dsr": 0.4585,
+        "searches_with_dsr_gt_0.95": 0,
+        "max_dsr": 0.9236
+      }
+    }
+  }
+}

@@ -22,10 +22,15 @@ Read [paper.md](paper.md). This page is the index and the receipts.
    t = 1.96; the luck bar sqrt(2 ln 500) = 3.53 lets 6.5% through (article: 4.5%); the
    Bonferroni bar 3.72 lets 4.0% through (article: 1.5%).
 4. **The coin is not innocent.** The same experiment with the plain Lehmer coin passes the
-   luck bar 14.0% of the time instead of 6.5%. The per-pass tails are the same; the
-   dependence between seeds is not: direction vectors of two seeds correlate +0.0247 at a
-   distance of 500 for Lehmer against +0.0009 for SplitMix64. A search of 500 Lehmer seeds is
-   not 500 independent coins, so use the exact port when the pass rate is the number you want.
+   luck bar 14.0% of the time instead of 6.5%. The cause is the far tail of the per-pass
+   distribution, not the dependence between seeds: 30 of the plain coin's 100,000 passes clear
+   3.53 against 15 of the exact coin's, and 1 - (1 - p)^500 predicts 13.9% against 7.2%. A tail
+   estimated on the first 100 searches predicts the pass rate of the second 100 for both coins.
+   Use the exact port when the pass rate is the number you want.
+5. **The doctrine rejects both coins.** With the Deflated Sharpe Ratio, N = 500, V[SR_n]
+   measured across each search's trials and the winner's own skew and kurtosis, no search of
+   either coin survives deflation: 0 of 200 above 0.95, the highest 0.912. The winner's Sharpe
+   (0.1425) sits below the deflated hurdle (0.1452) on average. See [comparison.md](comparison.md).
 
 ## Files
 
@@ -43,6 +48,15 @@ Read [paper.md](paper.md). This page is the index and the receipts.
 | [coinflip-luck-lcg.json](coinflip-luck-lcg.json) | the rerun with the plain coin |
 | [fig1-luck.png](fig1-luck.png) | best pass per search against the three rules, and the pass rates |
 | [make_coinflip_figures.py](make_coinflip_figures.py) | builds the figure |
+| [comparison.md](comparison.md) | the exact port against the plain one: full table, tail arithmetic, Deflated Sharpe |
+| [coinflip_compare.py](coinflip_compare.py) | the comparison, the holdout test and the DSR check, writes `coinflip-compare.json` |
+| [coinflip_engine_grid.py](coinflip_engine_grid.py) | runs the exact port in the engine seed by seed against the replay of its own fills |
+| [engine-grid.json](engine-grid.json) | 60 seeds, 477 trades each, engine t equal to the replay's to 1e-6 |
+| [coinflip-compare.json](coinflip-compare.json) | both grids, nominal rates, effective trials, holdout, DSR |
+| [coinflip-diagnostics.json](coinflip-diagnostics.json) | per-pass tail counts, skew, kurtosis, seed-order autocorrelation |
+| [fig2-compare.png](fig2-compare.png) | pass rates against the bars, with the rate each coin's own tail implies |
+| [doctrine-notebooklm.json](doctrine-notebooklm.json) | the question put to the notebook and its cited answer |
+| [review-glm-5.4.md](review-glm-5.4.md) | the independent consistency review that removed two claims |
 | [bars-gold-1h.json.gz](bars-gold-1h.json.gz) | 11,465 hourly GC=F bars, 2024-12-17 to 2026-10-28 |
 | [provenance.json](provenance.json) | SHA-256 of every file, engine commit, PineTS version, sources |
 
@@ -55,6 +69,9 @@ python3 coinflip_parity.py --seeds 1,2,7
 python3 coinflip_luck.py --seeds 500 --searches 200
 python3 coinflip_luck.py --seeds 500 --searches 200 --rng lcg
 python3 make_coinflip_figures.py
+python3 coinflip_engine_grid.py --seeds 1-60
+python3 coinflip_compare.py
+python3 make_compare_figure.py
 ```
 
 `run_coinflip.mjs` imports `evaluatePine` from a marketview-terminal checkout at commit
@@ -68,3 +85,8 @@ It does not claim the port reproduces the article's numbers exactly: the instrum
 futures rather than spot XAUUSD, the window starts eleven months later, and no spread term is
 modelled. It does not claim `CoinFlip.pine` reproduces MT5's sequence - it does not, by
 design, and section 5 of the paper measures what that costs.
+
+It does not claim the Deflated Sharpe Ratio in [comparison.md](comparison.md) is exact under
+dependence: it assumes N = 500 independent trials, which overstates the hurdle for both coins,
+more so for the plain one, whose effective trials are 62 by direction correlation. The verdict
+(0 of 200) has room for that bias; the reported DSR values are conservative.

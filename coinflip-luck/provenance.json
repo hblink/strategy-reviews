@@ -1,6 +1,6 @@
 {
   "study": "coinflip-luck",
-  "written": "2026-12-17T14:35:50+00:00",
+  "written": "2026-12-17T15:18:15+00:00",
   "source_code": {
     "url": "https://www.mql5.com/en/code/81034",
     "author": "Robit Napit",
@@ -22,12 +22,20 @@
       "sha256": "7c01864a301211d13381a2f2806fa1bee4746be853cccc35de00693491375434"
     },
     "README.md": {
-      "bytes": 4297,
-      "sha256": "7174959d12f237f9f24df8b70433daae772db0e9ed5ef95e51bfdf2525d643d8"
+      "bytes": 6287,
+      "sha256": "43d5832edbb75f64ac3a148d79431336ba7ab990dbd22f1f5d771c3f14d017c0"
     },
     "bars-gold-1h.json.gz": {
       "bytes": 177673,
       "sha256": "6a5b228fc044ece33247322dbc836e3b27cbd82942314227d28395ab7c537f54"
+    },
+    "coinflip-compare.json": {
+      "bytes": 6558,
+      "sha256": "fc1bbc906cd9641e9c160fbaa42560f0733f5473dad3819db6393c3d3317583d"
+    },
+    "coinflip-diagnostics.json": {
+      "bytes": 1007,
+      "sha256": "c7b2a39363079e25aaa35affb9855526f3d0ed02190a6902a017370a183a16ea"
     },
     "coinflip-luck-lcg.json": {
       "bytes": 3800,
@@ -41,6 +49,14 @@
       "bytes": 2377,
       "sha256": "7240955f22de9976df694d3aac16cff8e7e51d0fe53d15836012fc29b4dfe640"
     },
+    "coinflip_compare.py": {
+      "bytes": 10433,
+      "sha256": "d03edbdfa885cbe0383ee95a8a5d3af11c7317d900684191b333384fa950276e"
+    },
+    "coinflip_engine_grid.py": {
+      "bytes": 3928,
+      "sha256": "965972054ca322f3c5fe1d4e849255b60343246136cde548b0226bc76c20e10b"
+    },
     "coinflip_luck.py": {
       "bytes": 7296,
       "sha256": "436bf7084c902b133336562022b69334c9b5386e9decb4784e9eef78fd30ecd1"
@@ -53,17 +69,41 @@
       "bytes": 4453,
       "sha256": "61c6bdd087980109577c61c5dd4f6a9a703e7056554515a795ab1def0e85b809"
     },
+    "comparison.md": {
+      "bytes": 10238,
+      "sha256": "6b468185dc620aa7cd9a059b6b17e6986f2b4b2ee82efb6dda98bd413b7d6ead"
+    },
+    "doctrine-notebooklm.json": {
+      "bytes": 32507,
+      "sha256": "47b9ba72dbfa92b3c935142ef83262d092ec19f7f077a35012e5e740a9acb541"
+    },
+    "engine-grid.json": {
+      "bytes": 39083,
+      "sha256": "a09cd5fba49878a0b536a012c9e610d906c2bc0d4087c40305a7db3f5f925b1c"
+    },
     "fig1-luck.png": {
       "bytes": 99129,
       "sha256": "f544830820401fe304dbc14fb7e569ff6155f6a967f9dcbe62b02aec80c214ee"
+    },
+    "fig2-compare.png": {
+      "bytes": 116674,
+      "sha256": "ff3d4ee09013f6e55252881de04d45177d0860580282db0cb2cfa00e90714758"
     },
     "make_coinflip_figures.py": {
       "bytes": 3132,
       "sha256": "c0e04435041eb5065711302e38e663c40de0ba49ee01df258cdbc38cf494c3e8"
     },
+    "make_compare_figure.py": {
+      "bytes": 2582,
+      "sha256": "5458897e28450926516d4faefbb42c9ba5ea40368cb35124eaa166a4f3992ee4"
+    },
     "paper.md": {
-      "bytes": 9549,
-      "sha256": "2f0a3bfcb9f6bb1c72de6d0834dece84a2e0e1dd53c5ffac64fdbd2b4a3cde78"
+      "bytes": 9951,
+      "sha256": "77852a773351f08f5098f096e8c1b803def23975c9502438c7de3bff14e6dc81"
+    },
+    "review-glm-5.4.md": {
+      "bytes": 4808,
+      "sha256": "f5a7cd57ceef0cc739681f6bee4bbd898275dfc17297668948ec9b0095cea878"
     },
     "run_coinflip.mjs": {
       "bytes": 1276,
