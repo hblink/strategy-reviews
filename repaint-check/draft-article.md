@@ -47,7 +47,13 @@ The control reads zero on all three, which is the point of having one: the bookk
 
 The write-back buffer changes between 4.26% and 5.07% of its closed bars, and it does so on every market, at two timeframes, over ten years of daily bars and two years of hourly ones. The share is not the finding; the sign is. A bar that showed nothing at its close shows a swing later, and a trader reading that bar in real time could not have seen it.
 
+![The same test on three markets: the control reads 0.00% everywhere, the write-back 4.26% to 5.07%](figures/repaint-summary.png)
+
 **Read the count as a floor, not a description.** MT5's ZigZag repaints in two ways: it writes a confirmed pivot back onto an older bar, and it revises the provisional last leg as the leg extends, sometimes erasing a value to empty. The port models the first. The second would add changes, so 4.45% on EURUSD is a lower bound on what a real ZigZag does, not a summary of it. The port also tests one buffer, with default inputs, on bars rather than ticks, and it cannot see a value that changes and reverts inside a single bar.
+
+![EURUSD 1H in write-back mode: a triangle marks a confirmed swing, a band marks the bar where its stored value stopped matching](figures/rc-eurusd-writeback.png)
+
+![The same chart in control mode: 517 closed bars checked, 0 changed](figures/rc-eurusd-control.png)
 
 ## What the books actually require
 
