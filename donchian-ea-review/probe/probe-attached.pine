@@ -1,0 +1,8 @@
+//@version=6
+// Probe: an entry and an exit placed on the SAME (signal) bar — is the stop live
+// during the fill bar, and is it checked before/after the fill?
+strategy("probe attached", overlay = true, initial_capital = 10000, margin_long = 1, margin_short = 1, default_qty_type = strategy.fixed, default_qty_value = 1)
+
+if bar_index == 2 and strategy.position_size == 0
+    strategy.entry("L", strategy.long)
+    strategy.exit("XL", "L", stop = 96)

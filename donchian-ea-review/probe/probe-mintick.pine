@@ -1,0 +1,5 @@
+//@version=6
+indicator("mintick probe", overlay = true)
+plot(syminfo.mintick, "mt")
+plot(syminfo.precision, "prec")
+plot(close, "c")

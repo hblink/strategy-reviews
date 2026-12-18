@@ -1,0 +1,12 @@
+{
+ "refTrades": 74,
+ "ledgerTrades": 74,
+ "compared": 74,
+ "matched": 74,
+ "mismatched": 0,
+ "mismatches": [],
+ "mode": "written",
+ "dataset": "SPY_1D",
+ "refFinalEquity": 10685.419033460292,
+ "ledgerNetProfit": 685.419030579996
+}

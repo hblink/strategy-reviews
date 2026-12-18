@@ -1,0 +1,111 @@
+Answer:
+### 1. Break-Even Stops and Moving a Stop to Break-Even
+
+Only one book in this notebook—and the ruleset document summarizing it—describes
+moving a stop loss to break-even:
+
+* ***Trade Like a Stock Market Wizard* (Mark Minervini)** — *source's own text* 
+*(discretionary guideline rather than a rigid mechanical rule)*
+  * **Chapter 12** (*"The Initial Stop-Loss"* and *"Selling at a Profit"*, cited
+in *MINERVINI-RULESET.md* as **p. 296 / PDF p. 311** [1]): Minervini writes that
+once a stock amasses a percentage gain that is a multiple of your initial stop 
+loss (for example, a 20% gain on a 7% stop), you should rarely allow the 
+position to turn into a loss and **"could move up your stop loss to breakeven or
+trail a stop to lock in the majority of the gain"** [2].
+  * **Chapter 13** (*"When to Move Up Your Stop"*, **p. 308** per the book's 
+index [3]): Framed explicitly as *"basic general guidelines"* [4], Minervini 
+states:
+    > *"When the price of a stock I own rises by three times my risk, I almost 
+always move my stop up to at least breakeven. Suppose I buy a stock at \$50 and 
+decide that I’m willing to risk 5 percent on the trade (\$47.50 stop loss for a 
+\$2.50 risk). If the stock advances to \$57.50 (3 × \$2.50), I move my stop to 
+at least \$50... Move your stop up when your stock rises by two or three times 
+your risk, especially if that number is above your historical average gain."* 
+[4]
+* ***MINERVINI-RULESET.md*** — *summary/specification document we wrote 
+ourselves*
+  * **Section 5 ("Risk rules (the survival layer)")**, citing **p. 296 / PDF p. 
+311**: Summarizes Minervini's guideline as: *"Once a gain is a multiple of the 
+stop, the stop moves to at least breakeven"* [1].
+
+*(Other sources—such as **Advances in Financial Machine Learning**, Chapter 10 
+and Chapter 19, and the **Option Volatility & Pricing** Bookey summary—mention 
+"breakeven" only in the context of limit-order scaling prices, market-maker 
+bid-ask spreads, or option expiration payoffs, not break-even stop-loss orders 
+[5-8].)*
+
+---
+
+### 2. ATR-Based Trailing Stops
+
+**No source in this notebook mentions ATR (Average True Range) or describes an 
+ATR-based trailing stop.**
+
+Where the sources discuss trailing stops or volatility-scaled stops, they use 
+other methods:
+
+* **Trailing stops without ATR**:
+  * ***Trade Like a Stock Market Wizard* (Minervini, Chapter 12, *"The Initial 
+Stop-Loss"* and *"Selling at a Profit"*)**: Recommends raising the sell point 
+with a **"trailing stop or back stop"** once a stock advances to protect 
+profits, without specifying ATR [2, 9].
+  * ***Stan Weinstein's Secrets For Profiting In Bull And Bear Markets*** 
+*(third-party Bookey book summary, **Chapter 6 Summary: "WHEN TO SELL"** and 
+**Q&A Question 7**)*: Advises raising protective **sell-stop orders** below key 
+support levels after significant rallies or corrections, or when a stock 
+approaches previous highs or breaks resistance, rather than using ATR [10, 11].
+* **Volatility-scaled stops (standard deviation, not ATR)**:
+  * ***Advances in Financial Machine Learning* (Marcos López de Prado, Chapter 
+3, Section 3.3 *"Computing Dynamic Thresholds"*)**: Sets dynamic profit-taking 
+and stop-loss barriers using an **exponentially weighted moving standard 
+deviation** of daily returns rather than ATR [12].
+  * ***The Probability of Backtest Overfitting* (Bailey, Borwein, López de Prado
+& Zhu, 2015, Section 6)**: Defines a stop loss as a **multiple of the series' 
+volatility** in its seasonal strategy test, without mentioning ATR [13].
+* **Pushback against volatility-widened stops**:
+  * ***Trade Like a Stock Market Wizard* (Minervini, Chapter 13, *"Not All 
+Ratios Are Created Equal"*)**: Explicitly **disagrees** with widening stops 
+based on a stock's volatility, arguing that high volatility usually occurs in 
+difficult markets where batting averages drop and stops should instead be 
+**tightened** (e.g., from 7–8% to 5–6%) [14, 15].
+
+---
+
+### 3. Does Moving a Stop to Break-Even Help or Hurt Expectancy?
+
+**The sources in this notebook do not test, measure, or state whether moving a 
+stop to break-even helps or hurts a trade's mathematical expectancy.**
+
+Here is what the sources do cover regarding break-even stops, stop losses, and 
+expectancy separately:
+
+* **Minervini's qualitative rationale (*Trade Like a Stock Market Wizard*, 
+Chapter 12 & Chapter 13, p. 308)**: Minervini justifies moving a stop to 
+break-even (after a 2×–3× risk gain) on capital-preservation and psychological 
+grounds—to prevent a decent gain from turning into a loss and to protect *"your 
+profits and your confidence"*—noting that *"You may feel dumb breaking even on a
+trade that was once at a profit; however, you’ll feel a lot worse if you turn a 
+good-size gain into a loser"* [2-4]. He does **not** evaluate whether moving to 
+break-even improves or degrades overall expectancy.
+* **Minervini on expectancy generally (Chapter 12 & Chapter 13, Figures 13.1 & 
+13.2)**: He defines positive mathematical expectation as maintaining a 
+reward/risk ratio greater than 1:1 net of costs (keeping average losses smaller 
+than average gains) [16], and shows that widening stops when a trader's batting 
+average falls below 50% drives the strategy into **negative expectancy** because
+losses compound geometrically [17-19].
+* **Ernest P. Chan on stop losses generally (*Quantitative Trading*, Chapter 7, 
+*"Is the Use of Stop Loss a Good Risk Management Practice?"* & Chapter 7 
+Summary)**: Chan argues that stop losses are beneficial in **momentum/trending 
+regimes** (when prices are expected to keep moving against the position) and 
+harmful in **mean-reverting regimes** (where a stop exits right before price 
+reverts), and warns that adding arbitrary stop-loss price parameters invites 
+**data-snooping bias** [20-23]. He does not address moving a stop to break-even.
+
+---
+
+🔍 Since your current sources don't cover **ATR-based trailing stops** or 
+empirical studies on **whether break-even stops help or hurt expectancy**, I can
+search the web for backtests and quantitative research on both topics and let 
+you choose which sources to import into your notebook.
+
+Conversation: b3afcdcc-ccb3-41ac-a2bd-2634a1de70f5 (turn 10)

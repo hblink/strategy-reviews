@@ -1,0 +1,122 @@
+//@version=6
+// Channel Breakout EA — MQL5 (alikantar, mql5.com/en/code/78886) ported to Pine v6
+// for the MarketView Terminal native strategy broker.
+//
+// Source: ChannelBreakoutEA.mq5, 153 lines, sha256 7bd02db4…
+//
+// The EA runs once per new bar on closed-bar data (shift 1 and the N bars before
+// it). This port evaluates at the bar close of the same bar the EA reads:
+//
+//   EA  (first tick of the new bar, shift 1 = the just-closed bar)
+//        close1 = iClose(1);  atr = iATR(14)[1];  ema = iEMA(200)[1];
+//        chHigh = iHigh(iHighest(MODE_HIGH, InpChannel, start=2));  same for low
+//   Pine (bar close, i.e. the same just-closed bar)
+//        close, ta.atr(14), ta.ema(close, 200),
+//        ta.highest(high, InpChannel)[1], ta.lowest(low, InpChannel)[1]
+//
+// Orders: the EA sends the entry with the stop attached; Pine's entry fills at the
+// next bar's open and a proportional `loss` bracket (ticks from the fill) is the
+// attached stop. From the fill bar's close on, the stop is managed with the same
+// arithmetic the EA runs on the first tick of the following bar: an exit level
+// computed on bar i's close is live from bar i+1 — the same one-bar timing.
+//
+// Fidelity ledger
+//   carried    channel of the N bars before the signal bar (shifts 2..N+1);
+//              EMA(200) and ATR(14) of the closed bar; risk = InpStopATR * ATR;
+//              stop = fill -/+ risk; break-even, trail and "only move in favour"
+//              (MathMax / MathMin); one position at a time, no reversal while open;
+//              risk-% sizing off equity (MT5: off balance, equal while flat);
+//              no target, no time exit.
+//   rounded    MT5 NormalizeDouble(ask-risk, digits) and the volume step are not
+//              modelled; the stop is rounded to a tick (math.ceil of risk/mintick)
+//              because the broker's loss bracket is in ticks.
+//   not run    MT5's volume step / minimum lot skip; a sub-minimum lot skips the
+//              trade in the EA, here a qty below one tick of size is skipped.
+//   modes      "As written (live ATR)": the break-even threshold uses the ATR of
+//              the latest closed bar, as line 115 of the EA recomputes it each bar.
+//              "As described (initial stop distance)": the page's wording, R
+//              frozen at the entry stop distance.
+strategy("Channel Breakout EA (MQL5 port)", overlay = true, initial_capital = 10000,
+     default_qty_type = strategy.fixed, default_qty_value = 1,
+     margin_long = 1, margin_short = 1, pyramiding = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.0,
+     calc_on_every_tick = false, process_orders_on_close = false)
+
+int    InpChannel  = input.int(20, "Channel length", minval = 2)
+bool   InpUseEMA   = input.bool(true, "Use EMA trend filter")
+int    InpEMA      = input.int(200, "EMA period", minval = 1)
+int    InpATR      = input.int(14, "ATR period", minval = 1)
+float  InpStopATR  = input.float(1.5, "Initial stop, x ATR", minval = 0.01, step = 0.1)
+float  InpTrailATR = input.float(3.0, "Trailing stop, x ATR (0 = off)", minval = 0, step = 0.1)
+float  InpBE_R     = input.float(1.0, "Move stop to break-even after +R (0 = off)", minval = 0, step = 0.1)
+float  InpRiskPct  = input.float(0.5, "Risk per trade, % of equity", minval = 0.01, step = 0.1)
+bool   InpLongs    = input.bool(true, "Allow long trades")
+bool   InpShorts   = input.bool(true, "Allow short trades")
+string InpMode     = input.string("As written (live ATR)", "Break-even R basis",
+     options = ["As written (live ATR)", "As described (initial stop distance)"],
+     tooltip = "The page says R = the initial stop distance; the code recomputes R from the latest ATR every bar. As written follows the code.")
+
+float atr = ta.atr(InpATR)
+float ema = ta.ema(close, InpEMA)
+float chHigh = ta.highest(high, InpChannel)[1]
+float chLow  = ta.lowest(low, InpChannel)[1]
+bool  useInitR = InpMode == "As described (initial stop distance)"
+
+var float curSL    = na   // the stop the position carries (MT5: POSITION_SL)
+var float entryRisk = na  // the stop distance sent with the order, rounded to a tick
+
+flat = strategy.position_size == 0
+
+if flat
+    curSL    := na
+    entryRisk := na
+    bool trendUp = not InpUseEMA or (not na(ema) and close > ema)
+    bool trendDn = not InpUseEMA or (not na(ema) and close < ema)
+    float risk = InpStopATR * atr
+    float ticks = math.ceil(risk / syminfo.mintick)
+    float stopDist = ticks * syminfo.mintick
+    float qty = stopDist > 0 ? (strategy.equity * InpRiskPct / 100.0) / stopDist : na
+
+    if InpLongs and close > chHigh and trendUp and not na(qty) and qty > 0
+        strategy.entry("L", strategy.long, qty = qty)
+        strategy.exit("XL", "L", loss = ticks)
+        entryRisk := stopDist
+    else if InpShorts and close < chLow and trendDn and not na(qty) and qty > 0
+        strategy.entry("S", strategy.short, qty = qty)
+        strategy.exit("XS", "S", loss = ticks)
+        entryRisk := stopDist
+
+if strategy.position_size > 0
+    float avg = strategy.position_avg_price
+    if na(curSL)
+        curSL := avg - entryRisk
+    float newSL = curSL
+    float rUsed = useInitR and not na(entryRisk) ? entryRisk : InpStopATR * atr
+    if InpBE_R > 0 and close - avg >= InpBE_R * rUsed
+        newSL := math.max(newSL, avg)
+    if InpTrailATR > 0
+        newSL := math.max(newSL, close - InpTrailATR * atr)
+    newSL := math.round(newSL / syminfo.mintick) * syminfo.mintick
+    if newSL > curSL + syminfo.mintick
+        curSL := newSL
+        strategy.exit("XL", "L", stop = newSL)
+
+if strategy.position_size < 0
+    float avg = strategy.position_avg_price
+    if na(curSL)
+        curSL := avg + entryRisk
+    float newSL = curSL
+    float rUsed = useInitR and not na(entryRisk) ? entryRisk : InpStopATR * atr
+    if InpBE_R > 0 and avg - close >= InpBE_R * rUsed
+        newSL := math.min(newSL, avg)
+    if InpTrailATR > 0
+        newSL := math.min(newSL, close + InpTrailATR * atr)
+    newSL := math.round(newSL / syminfo.mintick) * syminfo.mintick
+    if newSL < curSL - syminfo.mintick
+        curSL := newSL
+        strategy.exit("XS", "S", stop = newSL)
+
+plot(chHigh, "channel high", color = color.new(color.teal, 55))
+plot(chLow, "channel low", color = color.new(color.red, 55))
+plot(ema, "EMA", color = color.new(color.orange, 40))
+plot(curSL, "stop", color = color.new(color.red, 0))

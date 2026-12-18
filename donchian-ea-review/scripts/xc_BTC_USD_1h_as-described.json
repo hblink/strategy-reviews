@@ -1,0 +1,12 @@
+{
+ "refTrades": 496,
+ "ledgerTrades": 496,
+ "compared": 496,
+ "matched": 496,
+ "mismatched": 0,
+ "mismatches": [],
+ "mode": "described",
+ "dataset": "BTC-USD_1h",
+ "refFinalEquity": 16640.71129318021,
+ "ledgerNetProfit": 6640.977343267001
+}

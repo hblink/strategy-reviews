@@ -1,0 +1,16 @@
+//@version=6
+// Probe: entry signal on bar 1 attaches a tick-loss stop (loss=300 ticks at mintick 0.01 = 3.00).
+// From bar 3 onward (bar 2 is the fill bar) a stop= level is re-issued every bar.
+// Does it replace the loss leg, coexist, or get ignored?
+strategy("probe replace2", overlay = true, initial_capital = 10000, margin_long = 1, margin_short = 1,
+     default_qty_type = strategy.fixed, default_qty_value = 1, commission_type = strategy.commission.percent, commission_value = 0.1)
+float stopLvl = input.float(98.0, "tight stop from bar 3")
+int   lossTicks = input.int(300, "loss ticks attached at entry")
+int   rearmFrom = input.int(3, "re-arm stop from this bar")
+
+if bar_index == 1 and strategy.position_size == 0
+    strategy.entry("L", strategy.long)
+    strategy.exit("XL", "L", loss = lossTicks)
+
+if strategy.position_size > 0 and bar_index >= rearmFrom
+    strategy.exit("XL", "L", stop = stopLvl)

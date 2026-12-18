@@ -1,0 +1,47 @@
+{
+ "refTrades": 364,
+ "ledgerTrades": 364,
+ "compared": 364,
+ "matched": 362,
+ "mismatched": 2,
+ "mismatches": [
+  {
+   "index": 144,
+   "ref": {
+    "direction": "long",
+    "entryBar": 5070,
+    "exitBar": 5075,
+    "entryPrice": 1.164,
+    "exitPrice": 1.1623
+   },
+   "ledger": {
+    "direction": "long",
+    "entryBar": 5070,
+    "exitBar": 5073,
+    "entryPrice": 1.164,
+    "exitPrice": 1.1624
+   }
+  },
+  {
+   "index": 295,
+   "ref": {
+    "direction": "short",
+    "entryBar": 9914,
+    "exitBar": 9915,
+    "entryPrice": 1.1383,
+    "exitPrice": 1.1396
+   },
+   "ledger": {
+    "direction": "short",
+    "entryBar": 9914,
+    "exitBar": 9914,
+    "entryPrice": 1.1383,
+    "exitPrice": 1.1395
+   }
+  }
+ ],
+ "mode": "written",
+ "dataset": "EURUSD=X_1h",
+ "refFinalEquity": 8256.025117259573,
+ "ledgerNetProfit": -1741.668238064694
+}

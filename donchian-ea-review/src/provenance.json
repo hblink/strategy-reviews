@@ -1,0 +1,55 @@
+{
+  "study": "Channel Breakout EA (Donchian channel breakout with EMA filter, ATR stop, ATR trail, break-even) — MQL5 to Pine port, claims checked against code and measured on MarketView Terminal data",
+  "written": "2026-12-18",
+  "source_tool": {
+    "title": "Channel Breakout EA with ATR trailing stop and risk-percent sizing",
+    "author_on_page": "alikantar (Bolot Aliev)",
+    "author_profile": "https://www.mql5.com/en/users/alikantar",
+    "page": "https://www.mql5.com/en/code/78886",
+    "download": "https://www.mql5.com/en/code/download/78886.zip",
+    "published_on_page": "1 December 2026, 16:46",
+    "views_on_page": 1238,
+    "size_on_page": "6.93 KB",
+    "downloaded": "2026-12-18",
+    "file": "ChannelBreakoutEA.mq5",
+    "bytes": 7093,
+    "lines": 153,
+    "sha256": "7bd02db486543091b66632b24b182d5c03a3a193e765921d6df69b4605e23b0a",
+    "type": "MetaTrader 5 expert advisor (sends orders); one position per symbol and magic",
+    "quoted_from_page": {
+      "entry": "It opens a trade when a bar closes beyond the highest high or the lowest low of the previous N bars (Donchian channel breakout).",
+      "filter": "An optional EMA filter allows longs only above the EMA and shorts only below it.",
+      "closed_bar_claim": "Signals are calculated once per bar on the closed bar, so testing with \"Open prices only\" and \"Every tick\" gives the same entries.",
+      "position_rule": "The EA keeps one position per symbol and magic number, so it can run on several charts at once.",
+      "stop": "The initial stop-loss is k x ATR and is sent together with the order.",
+      "sizing": "The lot size is calculated so that the loss at the stop equals the chosen percentage of the balance. The volume is rounded down to the volume step; if it is below the minimum lot, the trade is skipped.",
+      "breakeven_claim": "The stop moves to break-even after the price closes +R in profit (R = the initial stop distance).",
+      "trail": "The ATR trailing stop follows the bar close and only moves in the trade's favour.",
+      "example_result": "Example: XAUUSD H1, January 2024 - October 2026, default inputs, 0.5% risk per trade: 428 trades, profit factor 1.40, maximum equity drawdown 7.8% (balance chart attached).",
+      "rally_caveat": "A large part of this result comes from the 2024-2026 gold rally; other symbols and periods will differ. H1-H4 timeframes on trending instruments suit the idea best."
+    }
+  },
+  "default_inputs": {
+    "InpChannel": 20,
+    "InpUseEMA": true,
+    "InpEMA": 200,
+    "InpATR": 14,
+    "InpStopATR": 1.5,
+    "InpTrailATR": 3.0,
+    "InpBE_R": 1.0,
+    "InpRiskPct": 0.5,
+    "InpMagic": 260110,
+    "InpLongs": true,
+    "InpShorts": true
+  },
+  "found_by_reading_the_source": [
+    "OnTick returns unless iTime(_Symbol,_Period,0) changed, so everything happens once per new bar on shift-1/2 values only: close[1], ATR(14)[1], EMA[200][1], iHighest(iHigh, InpChannel, start=2) and iLowest(iLow, InpChannel, start=2). The channel covers shifts 2..N+1, i.e. the N bars before the signal bar. No read touches shift 0 and no tick price is used for a decision; the ask/bid is only the execution price. The open-prices / every-tick claim is true by construction.",
+    "The initial stop is sized off the ATR of the closed bar: risk = InpStopATR * atr(shift 1), stop = ask - risk (long) or bid + risk (short), sent in the same trade call.",
+    "The break-even threshold is NOT the initial stop distance. Line 115 recomputes risk = InpStopATR * atr every bar from the latest closed bar's ATR, and line 124/130 compares close1 - openPrice >= InpBE_R * risk against that live number. The comment on line 115 says '1R used for break-even (survives restarts)', which is what the code does and is not what the page describes.",
+    "The trail is also live-ATR: close[1] - InpTrailATR*atr (long) / close[1] + ... (short), and it only tightens the existing stop (MathMax / MathMin), so the 'only moves in the trade's favour' sentence holds.",
+    "LotsByRisk computes riskMoney from ACCOUNT_BALANCE (not equity), divides by (stopDist/tickSize*tickValue) and floors to the volume step; below the minimum volume it returns 0 and the entry is skipped. The volume step / min lot / max lot are broker properties the Pine port does not model.",
+    "HasPosition matches on symbol and magic; while a position is open OnTick only manages the stop and returns before any entry check, so there is no second entry and no reversal while a trade is open.",
+    "There is no take-profit, no time exit and no opposite-signal exit: every trade leaves through its stop, which by then may be the initial stop, the break-even level or the trailing level.",
+    "Once a trade is open, the stop can only be modified on a new bar's first tick: the risk is recomputed from ATR(shift 1) of that moment and close[1] is the just-closed bar's close."
+  ]
+}

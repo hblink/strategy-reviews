@@ -1,0 +1,12 @@
+{
+ "refTrades": 318,
+ "ledgerTrades": 318,
+ "compared": 318,
+ "matched": 318,
+ "mismatched": 0,
+ "mismatches": [],
+ "mode": "described",
+ "dataset": "NQ=F_1h",
+ "refFinalEquity": 10062.527386057267,
+ "ledgerNetProfit": 62.52627163001231
+}

@@ -1,0 +1,13 @@
+//@version=6
+// Probe: exit placed with entry on the signal bar (stop 98), then re-issued on the
+// FILL bar with a different stop (95). Which level applies during the fill bar?
+strategy("probe rearm", overlay = true, initial_capital = 10000, margin_long = 1, margin_short = 1, default_qty_type = strategy.fixed, default_qty_value = 1)
+
+if bar_index == 2 and strategy.position_size == 0
+    strategy.entry("L", strategy.long)
+    strategy.exit("XL", "L", stop = 98)
+
+if strategy.position_size > 0
+    strategy.exit("XL", "L", stop = strategy.position_avg_price - 5)
+
+plot(strategy.position_avg_price, "avg")

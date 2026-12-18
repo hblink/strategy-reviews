@@ -1,0 +1,16 @@
+//@version=6
+// Probe: does a strategy.exit called once persist, and is its stop expression re-evaluated each bar?
+// Also: does strategy.equity and strategy.position_avg_price work?
+strategy("probe persist", overlay = true, initial_capital = 10000, margin_long = 1, margin_short = 1, default_qty_type = strategy.fixed, default_qty_value = 1)
+
+var float lvl = na
+if bar_index == 2
+    strategy.entry("L", strategy.long)
+    lvl := 80
+    strategy.exit("XL", "L", stop = lvl)
+if bar_index == 4
+    lvl := 95
+
+plot(lvl, "stop")
+plot(strategy.equity, "eq")
+plot(strategy.position_avg_price, "avg")

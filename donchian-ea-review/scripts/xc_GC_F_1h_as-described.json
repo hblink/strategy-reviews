@@ -1,0 +1,12 @@
+{
+ "refTrades": 285,
+ "ledgerTrades": 285,
+ "compared": 285,
+ "matched": 285,
+ "mismatched": 0,
+ "mismatches": [],
+ "mode": "described",
+ "dataset": "GC=F_1h",
+ "refFinalEquity": 12883.65130165944,
+ "ledgerNetProfit": 2883.6508599599806
+}

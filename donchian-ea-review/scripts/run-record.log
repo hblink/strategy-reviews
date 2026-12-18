@@ -1,0 +1,13 @@
+GC=F_1h as-written trades 286 pf 1.322 win% 30.07 be 43
+GC=F_1h as-described trades 285 pf 1.325 win% 30.18 be 42
+GC=F_1D as-written trades 62 pf 2.187 win% 37.1 be 6
+GC=F_1D as-described trades 62 pf 2.257 win% 37.1 be 7
+NQ=F_1h as-written trades 322 pf 0.998 win% 28.26 be 53
+NQ=F_1h as-described trades 318 pf 1.007 win% 28.62 be 44
+SPY_1D as-written trades 74 pf 1.369 win% 33.78 be 12
+SPY_1D as-described trades 75 pf 1.294 win% 33.33 be 12
+BTC-USD_1h as-written trades 494 pf 1.368 win% 25.91 be 73
+BTC-USD_1h as-described trades 496 pf 1.368 win% 25.6 be 75
+EURUSD=X_1h as-written trades 364 pf 0.834 win% 23.63 be 55
+EURUSD=X_1h as-described trades 361 pf 0.856 win% 24.38 be 54
+wrote record-raw.json

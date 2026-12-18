@@ -1,0 +1,17 @@
+//@version=6
+// Probe: does strategy.exit(stop=...) placed on bar i get hit inside bar i,
+// or only from the next bar? And does re-calling it move the level?
+strategy("probe stop", overlay = true, initial_capital = 10000, margin_long = 1, margin_short = 1)
+
+if bar_index == 2
+    strategy.entry("L", strategy.long, qty = 1)
+
+var float lvl = na
+if strategy.position_size > 0
+    float cand = strategy.position_avg_price - 5
+    int held = bar_index - strategy.opentrades.entry_bar_index(0)
+    lvl := held == 0 ? strategy.position_avg_price - 20 : math.max(lvl, cand)
+    strategy.exit("XL", "L", stop = lvl)
+
+plot(strategy.position_size, "pos")
+plot(lvl, "stop")

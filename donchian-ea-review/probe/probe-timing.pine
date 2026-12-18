@@ -1,0 +1,12 @@
+//@version=6
+// Timing probe: entry at bar 1 (fills bar 2 open). Exit called on bar 2 with a fixed stop.
+// The stop constant is passed as an input so one file covers every scenario.
+strategy("timing", overlay = true, initial_capital = 10000, margin_long = 1, margin_short = 1,
+     default_qty_type = strategy.fixed, default_qty_value = 1)
+float stopOnFillBar = input.float(96.0, "stop on fill bar")
+float stopLater = input.float(90.0, "stop on later bars")
+
+if bar_index == 1
+    strategy.entry("L", strategy.long)
+if strategy.position_size > 0
+    strategy.exit("XL", "L", stop = bar_index == 2 ? stopOnFillBar : stopLater)

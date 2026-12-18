@@ -1,0 +1,12 @@
+//@version=6
+// Probe: if the exit stop is placed on the FILL bar (the bar after the entry signal),
+// is a breach inside that same fill bar detected?
+strategy("probe fillbar", overlay = true, initial_capital = 10000, margin_long = 1, margin_short = 1, default_qty_type = strategy.fixed, default_qty_value = 1)
+
+if bar_index == 2
+    strategy.entry("L", strategy.long)
+
+if strategy.position_size > 0
+    strategy.exit("XL", "L", stop = strategy.position_avg_price - 5)
+
+plot(strategy.position_avg_price, "avg")

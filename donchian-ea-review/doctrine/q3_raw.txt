@@ -1,0 +1,144 @@
+Answer:
+None of the books or papers in this notebook set a pass/fail threshold for 
+**profit factor** (such as 1.40) or **maximum drawdown** (such as 7.8%), nor do 
+they judge a backtest solely by a raw trade count like 428 trades over two 
+years. Instead, the quantitative sources evaluate a backtest claim against 
+**statistical significance (adjusted for non-normality and track-record 
+length)**, **out-of-sample / cross-validation rigor**, **regime coverage**, and 
+**corrections for multiple testing** [1-5].
+
+By those standards, a headline claim of *"428 trades, profit factor 1.40, 
+maximum drawdown 7.8% over two years"* is **insufficient on its own** to be 
+believed without additional evidence:
+
+* **Two years is short for statistical confidence and regime diversity**: 
+*Advances in Financial Machine Learning* (**Chapter 14, Section 14.3, p. 196**) 
+requires a backtest time range long enough to cover a comprehensive set of 
+market regimes [3]. *Quantitative Trading* (**Chapter 3, "Sample Size"**) shows 
+that with daily data, even achieving 95% confidence that a strategy's true 
+Sharpe ratio is merely above 0 requires **2.71 years (681 data points)** at a 
+backtest Sharpe of 1.0—and proving a true Sharpe ratio of at least 1.0 requires 
+a backtest Sharpe of 1.5 over **10.87 years (2,739 data points)** [5].
+* **Headline metrics without trial counts invite false positives**: Both 
+*Advances in Financial Machine Learning* (**Chapter 11, Section 11.2**) and *The
+Probability of Backtest Overfitting* (**Section 6, pp. 26–27**) emphasize that a
+single historical simulation proves nothing on its own because high in-sample 
+performance is easily manufactured through repeated parameter tuning [6-8].
+
+---
+
+### 1. Sample Size and Minimum Backtest Length
+
+* ***Quantitative Trading* (Ernest P. Chan) — *source's own text*, Chapter 3 
+("Data-Snooping Bias" & "Sample Size", pp. 69–71 per index)**:
+  * **Parameter limit**: As a rule of thumb, Chan recommends employing **no more
+than five adjustable parameters** (including entry/exit thresholds, holding 
+periods, and lookback windows) and notes that regime shifts often limit useful 
+predictive stock data to roughly the past 10 years [9, 10].
+  * **Minimum Backtest Length (MinBTL)**: Citing Bailey et al. (2012), Chan 
+gives three 95%-confidence benchmarks relating backtest Sharpe ratio to required
+sample size [4, 5]:
+    1. True Sharpe \\(\ge 0\\): requires a backtest Sharpe of **1.0** with **681
+data points** (2.71 years of daily data) [5].
+    2. True Sharpe \\(\ge 0\\): requires a backtest Sharpe of **2.0+** with 
+**174 data points** (0.69 years of daily data) [5].
+    3. True Sharpe \\(\ge 1.0\\): requires a backtest Sharpe of **1.5+** with 
+**2,739 data points** (10.87 years of daily data) [5].
+* ***Advances in Financial Machine Learning* (Marcos López de Prado) — *source's
+own text*, Chapter 14 ("Backtest Statistics", Sections 14.7.2 & 14.7.4, pp. 
+203–205, Figure 14.2)**:
+  * Introduces the **Probabilistic Sharpe Ratio (PSR)**, which adjusts the 
+observed Sharpe ratio for sample length (\\(T\\)), return skewness 
+(\\(\gamma_3\\)), and kurtosis (\\(\gamma_4\\)), requiring **PSR > 0.95** at the
+standard 5% significance level [1, 11, 12].
+  * In **Chapter 15** (Figure 15.1, Snippet 15.4), López de Prado also shows how
+**betting frequency** (trades per year) and precision jointly determine the 
+achievable annualized Sharpe ratio [13, 14].
+* ***The Probability of Backtest Overfitting* (Bailey, Borwein, López de Prado &
+Zhu, 2015) — *source's own text*, Section 7 ("Conclusions", p. 27)**:
+  * Notes that **Minimum Track Record Length (MinTRL)** and PSR determine how 
+long a backtest or live track record must be for an observed Sharpe ratio to be 
+statistically significant [15].
+
+---
+
+### 2. Out-of-Sample (OOS) Testing and Cross-Validation
+
+* ***Quantitative Trading* (Ernest P. Chan) — *source's own text*, Chapter 3 
+("Out-of-Sample Testing", pp. 69–71)**:
+  * Recommends splitting historical data into a **training set** (for parameter 
+and qualitative choices) and a recent **test set**, or running paper trading for
+the same minimum length required by the MinBTL formula [16].
+  * Notes that a more rigorous alternative is **moving-window parameter 
+optimization** ("parameterless trading models"), where parameters adapt 
+dynamically rather than being fixed over the full sample [17, 18].
+* ***The Deflated Sharpe Ratio* (Bailey & López de Prado, 2014) — *source's own 
+text*, Section "Backtest Overfitting and the Holdout Method"**:
+  * Warns that a single **holdout split cannot prevent backtest overfitting** 
+because it evaluates the strategy as if only one trial occurred; if you re-run 
+holdout tests repeatedly (e.g., 20 times at a 95% confidence level), false 
+positives become expected [19, 20].
+* ***Advances in Financial Machine Learning* (Marcos López de Prado) — *source's
+own text***:
+  * **Purged K-Fold Cross-Validation** (**Chapter 7, Section 7.4, pp. 
+103–109**): Requires purging overlapping labels from the training set and 
+applying an **embargo** to observations immediately following the test set to 
+prevent serial-correlation leakage [21, 22].
+  * **Combinatorial Purged Cross-Validation (CPCV)** (**Chapter 12, Section 
+12.4.2, pp. 163–167**): Generates many OOS paths across all \\(N-k\\) / \\(k\\) 
+train-test combinations rather than relying on a single walk-forward history 
+[23, 24].
+  * **Synthetic Data / Scenario Testing** (**Chapter 11, Section 11.2; Chapter 
+13, pp. 169–193**): Recommends testing across thousands of synthetic scenarios 
+(e.g., Monte Carlo or Ornstein–Uhlenbeck processes) rather than overfitting to 
+one anecdotal historical path [8, 25-27].
+* ***The Probability of Backtest Overfitting* (Bailey et al., 2015) — *source's 
+own text*, Abstract, Section 2.1 (p. 9), Section 3.1 (p. 13), Figure 7 (p. 
+26)**:
+  * Proposes **Combinatorially Symmetric Cross-Validation (CSCV)** to measure 
+the **Probability of Backtest Overfitting (PBO)**—the likelihood that the best 
+in-sample configuration underperforms the median out-of-sample—and states that 
+under a Neyman-Pearson standard, models with **PBO > 0.05** should be rejected 
+[28-31].
+* ***Returns to Buying Winners and Selling Losers* (Jegadeesh & Titman, 1993) — 
+*source's own text*, Section VII**:
+  * Validates its 1965–1989 findings with an out-of-sample backtest over 
+**1927–1964** [32].
+
+---
+
+### 3. Multiple Testing and Selection Bias
+
+* ***Advances in Financial Machine Learning* (Marcos López de Prado) — *source's
+own text*, Chapter 11 (Section 11.2) & Chapter 14 (Sections 14.7.3–14.7.4, pp. 
+204–205)**:
+  * Requires researchers to **record every backtest trial conducted on a 
+dataset** so that the **Deflated Sharpe Ratio (DSR)** can adjust the Sharpe 
+ratio for non-normality, sample length, variance across trials, and the number 
+of independent trials (\\(N\\)) [1, 8, 33, 34].
+  * Sets the acceptance bar at **DSR > 0.95** (5% significance level) [1].
+* ***The Deflated Sharpe Ratio* (Bailey & López de Prado, 2014) — *source's own 
+text*, Abstract & Section "Expected Sharpe Ratios Under Multiple Trials"**:
+  * Shows that setting a fixed Sharpe threshold fails as more candidates are 
+tested, and derives DSR using Extreme Value Theory to separate genuine 
+discoveries from statistical flukes under multiple testing [2, 35, 36].
+* ***Quantitative Trading* (Ernest P. Chan) — *source's own text*, Chapter 3 
+("Data-Snooping Bias")**:
+  * Points out that multiple testing includes not just numeric parameters but 
+also **qualitative tweaks** (such as entering at the open vs. close, holding 
+overnight, or switching stock universes), and points to Bailey & López de 
+Prado's (2014) Deflated Sharpe Ratio to account for how many tweaks were made 
+[10].
+* ***Returns to Buying Winners and Selling Losers* (Jegadeesh & Titman, 1993) — 
+*source's own text*, Section II (Table I)**:
+  * Applies a **Bonferroni inequality** correction across its 32 tested 
+relative-strength strategies to verify that the *t*-statistics remain 
+significant after accounting for multiple tests [37].
+
+---
+
+🔍 If you'd like, I can help you evaluate a specific strategy's backtest metrics
+(such as computing its PSR, DSR, or required sample length) or search the web 
+for empirical benchmarks on profit factor and drawdown significance.
+
+Conversation: b3afcdcc-ccb3-41ac-a2bd-2634a1de70f5 (turn 11)

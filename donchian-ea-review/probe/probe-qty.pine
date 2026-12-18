@@ -1,0 +1,10 @@
+//@version=6
+// Probe: does strategy.entry accept a float qty, and does strategy.exit(loss=ticks) anchor to the fill?
+strategy("probe qty", overlay = true, initial_capital = 10000, margin_long = 1, margin_short = 1,
+     default_qty_type = strategy.fixed, default_qty_value = 1, pyramiding = 0)
+
+if bar_index == 2
+    float q = math.floor(strategy.equity * 0.5 / 100 / 4.0)
+    strategy.entry("L", strategy.long, qty = q)
+    strategy.exit("XL", "L", loss = 40)   // 40 ticks; mintick?
+plot(strategy.position_size, "pos")

@@ -1,0 +1,149 @@
+Answer:
+### 1. Donchian Channel and N-Bar Breakout Systems
+
+**No source in this notebook describes an N-bar breakout system (such as a 
+20-day high/low channel breakout) or defines the formula and trading rules of a 
+Donchian channel.**
+
+Two books mention **Donchian** or **Donchian Channel** by name, but neither 
+presents a Donchian channel breakout system:
+
+* ***Trade Like a Stock Market Wizard* (Mark Minervini)** — *Section: "The 
+Melting Pot"* *(source's own text; page number not shown in the retrieved 
+excerpt)*: Credits **Richard Donchian** as the creator of the managed futures 
+industry and a pioneer of rule-based **trend following**, but describes his 
+**moving-average crossover** rule (*"buying and selling of stocks when the 
+5-period moving average crossed above and below the 20-period moving average"*) 
+rather than Donchian channels or N-bar breakouts [1, 2].
+* ***Quantitative Trading* (Ernest P. Chan)** — *(source's own text; chapter and
+page not shown in the retrieved excerpt)*: Lists **Donchian Channel** solely as 
+one of seven technical indicators from the Technical Analysis Python library 
+used as input features for a machine-learning model on GLD and GDX, without 
+defining it or testing a Donchian breakout strategy [3].
+
+---
+
+### 2. Trend-Following and Breakout Entries in the Books
+
+While N-bar Donchian breakouts are absent, several books cover **trend-following
+and breakout entries** from patterns, consolidations, or moving-average filters:
+
+#### *Trade Like a Stock Market Wizard* (Mark Minervini) — *source's own text* 
+(plus *MINERVINI-RULESET.md*, a summary/specification document we wrote 
+ourselves)
+* **Method type**: Combines a mechanical **Trend Template** qualifier with a 
+**discretionary** chart-pattern entry (Volatility Contraction Pattern, or VCP) 
+[4-6].
+* **Chapters & Pages**:
+  * **Trend Template (Stage 2 Qualifier)**: *MINERVINI-RULESET.md* (Section 1) 
+traces the eight-criterion Trend Template to **p. 79 (PDF p. 94)**, requiring 
+price to be above the 50-, 150-, and 200-day moving averages, the 200-day MA 
+trending up, price at least 30% above its 52-week low and within 25% of its 
+52-week high, and relative strength ≥ 70 [4, 7].
+  * **VCP & Pivot Breakout Entry**: *Chapter 10* (*"The Volatility Contraction 
+Pattern," "The Contraction Count," "Making the Turn"*)—cited in 
+*MINERVINI-RULESET.md* (Section 2) as **pp. 198–203 (PDF pp. 213–218)**—defines 
+the **pivot buy point** as the high of the final, tightest volatility 
+contraction, entered when price breaks above that pivot on expanding volume [6, 
+8, 9].
+* **Evidence**: Minervini supports his approach with **case-study chart 
+examples** (such as FSI International rising 130% in 7 months, Affymax 61% in 42
+days, Magna Intl. 140% in 3 months, Amazon 1,700% in 16 months, Foster Wheeler 
+180% in 9 months, and Google 600% in 38 weeks) [6, 10-13]. 
+*MINERVINI-RULESET.md* also notes Minervini's claim from **p. 79 (PDF p. 94)** 
+that 99% of superperformance stocks traded above their 200-day MA and 96% above 
+their 50-day MA before advancing, while cautioning that this is his claim about 
+his sample rather than a law of markets [8]. No formal statistical backtest or 
+out-of-sample hit rate is reported.
+
+#### *A Complete Guide To Volume Price Analysis* (Anna Coulling) — *source's own
+text*
+* **Method type**: Explicitly **discretionary**—Coulling writes that for judging
+a valid breakout (*"clear water"* above resistance), *"there is no hard and fast
+rule. It all comes down to judgement, experience"* [14].
+* **Chapters & Sections** *(page numbers not included in retrieved excerpts)*:
+  * **Chapter 7 ("Support And Resistance Explained," Fig. 7.16)**: Enters 
+breakouts from sideways congestion when a candle closes clearly above resistance
+(or below support) on strong, rising, above-average volume, with subsequent 
+pullbacks to test the broken level occurring on low or falling volume [14-17].
+  * **Chapter 8 ("Dynamic Trends And Trend Lines," Fig. 8.11–8.14)**: Advocates 
+entering on volume-validated breakouts from congestion rather than waiting for 
+traditional three-point trendlines, which Coulling argues signal entry too late 
+[18-21].
+  * **Chapter 9 ("Volume At Price (VAP)") & Chapter 11 ("Putting It All 
+Together")**: Applies breakout validation to VAP density zones and patterns such
+as rising/falling triangles, pennants, and triple tops/bottoms [18, 22-25].
+* **Evidence**: Illustrated with schematics and worked chart examples (e.g., 
+Duke Energy, EUR/USD, EUR/CHF, Microsoft) rather than statistical backtests [23,
+24, 26-28].
+
+#### *How To Read Price Action Chart* (Profit King) — *source's own text*
+* **Method type**: **Discretionary** price-action reading—the text notes that 
+market structure can be hard to read and requires *"patience and practice"* 
+[29].
+* **Sections** *(chapter and page numbers not included in retrieved excerpts)*: 
+*"The Top Seven Price Action Trading Strategies," "Breakout Entry Into a Trend,"
+"Entry Into The Trend After a Retracement,"* and *"The Pattern Of Highs And 
+Lows"* describe trend-following breakout entries (buying when an uptrending 
+market crosses above a defined resistance line or shorting below support) 
+alongside retracement entries [30-32].
+* **Evidence**: Uses illustrative chart examples (e.g., USDJPY 8-hour, CHFJPY 
+4-hour) with no quantitative backtest or hit-rate data [33].
+
+#### *Stan Weinstein's Secrets For Profiting In Bull And Bear Markets* — 
+*third-party Bookey book summary PDF*
+* **Method type**: **Discretionary** stage-analysis framework [34, 35].
+* **Chapters & Pages**: *Chapter 2 ("ONE GLANCE IS WORTH A THOUSAND EARNINGS 
+FORECASTS")*, *Chapter 3 ("THE IDEAL TIME TO BUY," citing quotes up to p. 134)*,
+and *Chapter 4 (citing quotes up to p. 187)* describe buying when a stock breaks
+out of a Stage 1 base above overhead resistance and its 30-week moving average 
+on rising/impressive volume, or on a pullback toward the breakout point [34-39].
+* **Evidence**: The summary provides qualitative rules and chart-reading 
+principles rather than statistical backtests, and its *Critical Thinking* 
+section explicitly cautions that *"no single strategy is foolproof"* [40].
+
+#### *Quantitative Trading* (Ernest P. Chan) & *Advances in Financial Machine 
+Learning* (Marcos López de Prado) — *sources' own text*
+* ***Quantitative Trading* (Chapter 7 Summary)**: Discusses systematic 
+momentum/trending regimes (triggered by new information diffusion, large 
+institutional orders, or herding) and notes that **stop losses** are appropriate
+for momentum strategies [41]. However, Chan concludes that *"Mean-reverting 
+regimes are more prevalent than trending regimes"* and that estimating a 
+momentum strategy's optimal holding period is *"error prone due to the small 
+number of signals"* [41].
+* ***Advances in Financial Machine Learning* (Chapter 3, Exercise 3.4)**: Uses a
+**crossing moving average** trend-following model to generate trade direction 
+`{-1, 1}` as a primary signal for **meta-labeling**, without presenting 
+empirical backtest results for breakout entries [42].
+
+---
+
+### 3. Empirical Evidence in the Academic Papers
+
+While the academic papers do not test Donchian N-bar breakouts, they provide 
+empirical evidence on **near-high momentum and trend following**:
+
+* ***The 52-Week High and Momentum Investing* (George & Hwang, 2004)** — 
+*Introduction, Section III, Table II, Table V, Table VIII*: Using CRSP stocks 
+from July 1963 to December 2001, shows that ranking stocks by nearness to their 
+**52-week high** outperforms traditional Jegadeesh–Titman and 
+Moskowitz–Grinblatt momentum strategies—generating **0.65% per month** across 
+all months (**1.06% per month** outside January) for a (6, 6) self-financing 
+portfolio—with **no long-term reversals** [43-46].
+* ***Time Series Momentum* (Moskowitz, Ooi & Pedersen, 2012)** — *Section 6.2, 
+Table 5*: Documents positive trend-following (time-series momentum) profits 
+across futures over 1- to 12-month horizons, with partial reversals of 
+price-change shocks beyond 12 months [47, 48].
+* ***Returns to Buying Winners and Selling Losers* (Jegadeesh & Titman, 1993)** 
+— *Section II, Table I*: Documents statistically significant positive returns 
+across 32 relative-strength strategies over 1965–1989 (and 1927–1964 in Section 
+VII), attributed to market underreaction to firm-specific information [49-51].
+
+---
+
+🔍 If you'd like, I can search the web for empirical studies or backtests 
+specifically on **Donchian channel / 20-day N-bar breakout systems** (such as 
+the Turtle Trading rules) and let you choose which sources to import into your 
+notebook.
+
+Conversation: b3afcdcc-ccb3-41ac-a2bd-2634a1de70f5 (turn 9)

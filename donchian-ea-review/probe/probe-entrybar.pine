@@ -1,0 +1,9 @@
+//@version=6
+// Probe: is a strategy.exit placed on the entry bar checked during that bar?
+strategy("probe entrybar", overlay = true, initial_capital = 10000, margin_long = 1, margin_short = 1)
+
+if bar_index == 2
+    strategy.entry("L", strategy.long, qty = 1)
+    strategy.exit("XL", "L", stop = 95)
+
+plot(strategy.position_size, "pos")
