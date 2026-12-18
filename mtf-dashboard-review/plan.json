@@ -1,0 +1,12 @@
+{
+  "datasets": [
+    {"file": "data/spy_5m.json", "symbol": "SPY", "timeframe": "5m"},
+    {"file": "data/gc_5m.json",  "symbol": "GC=F", "timeframe": "5m"},
+    {"file": "data/btc_5m.json", "symbol": "BTC-USD", "timeframe": "5m"}
+  ],
+  "variants": [
+    {"name": "closed", "inputs": {"mode": "Closed bar (as claimed)"}},
+    {"name": "live",   "inputs": {"mode": "Live bar (as written)"}}
+  ],
+  "guards": {"storedPlot": "score", "controlVariant": "closed"}
+}

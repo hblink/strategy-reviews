@@ -1,0 +1,581 @@
+{
+  "study": "mtf-dashboard",
+  "source": {
+    "tool": "MTF_Trend_Dashboard.mq5 by Deian Ivanov",
+    "page": "https://www.mql5.com/en/code/80666",
+    "download": "https://www.mql5.com/en/code/download/80666/MTF_Trend_Dashboard.mq5",
+    "bytes": 7098,
+    "published": "2026-12-07",
+    "tweet": "https://x.com/mql5com/status/2133940770855964878"
+  },
+  "port": {
+    "file": "pine/mtf-panel.pine",
+    "engine": "MarketView Terminal Pine v6",
+    "readings": {
+      "live": "index 0 on every timeframe, as the source does: the HTF EMA and Wilder averages are stepped one increment with the current price",
+      "closed": "the last completed HTF bar, as the page claims and as request.security returns"
+    },
+    "fidelity": {
+      "carried": [
+        "six timeframes",
+        "three signals per row",
+        "row score and |2| thresholds",
+        "overall |2| and |4| thresholds",
+        "M5 row read from the chart itself"
+      ],
+      "emulated": [
+        "MT5's finite EMA seed (period*5+50) and RSI seed (period*10+50) are the engine's recursive ta.ema/ta.rma: same recursion, different warm-up",
+        "the panel updates on a timer in MT5; here it updates at bar close"
+      ],
+      "lost": [
+        "intra-bar reads: a Pine script is evaluated per bar, so the live reading uses the bar close as its current price",
+        "broker server time for H4/D1 bucketing: the engine folds on the UTC clock"
+      ]
+    }
+  },
+  "claims": {
+    "closedBars": {
+      "quoted": "Signals are calculated on closed bars; alerts fire once per bar.",
+      "code": "EmaTf() loops to shift=0, RsiTf() loops to s=0, and c0=iClose(_Symbol,g_tf[r],0): all three read the forming bar",
+      "verdict": "the closed-bar claim is not what the code does"
+    },
+    "alerts": {
+      "quoted": "alerts fire once per bar",
+      "code": "no Alert(), SendNotification() or PlaySound() call exists in the source",
+      "verdict": "the described alert feature is absent from the file"
+    }
+  },
+  "data": {
+    "source": "MarketView Terminal market-data path (terminal_bars.mjs, Yahoo 5m, 60 days)",
+    "files": [
+      "data/spy_5m.json",
+      "data/gc_5m.json",
+      "data/btc_5m.json"
+    ],
+    "note": "a 60-day 5m chart carries only ~60 daily bars, so the D1 row is warm-up limited: EMA50 has ~10 daily bars to work with"
+  },
+  "rows": [
+    {
+      "dataset": "SPY",
+      "timeframe": "5m",
+      "bars": 10561,
+      "firstBar": "2026-09-25",
+      "lastBar": "2026-12-18",
+      "barsChecked": 10561,
+      "disagreeOverall": 2057,
+      "disagreeRows": 4375,
+      "disagreeRating": 1044,
+      "disagreeVerdicts": 2093,
+      "disagreeOverallPct": 19.48,
+      "disagreeRowsPct": 41.43,
+      "disagreeRatingPct": 9.89,
+      "disagreeVerdictsPct": 19.82,
+      "rows": {
+        "M5": {
+          "bothDefined": 10512,
+          "scoreDiffers": 0,
+          "scoreDiffersPct": 0.0,
+          "verdictDiffers": 0,
+          "verdictDiffersPct": 0.0
+        },
+        "M15": {
+          "bothDefined": 10412,
+          "scoreDiffers": 1289,
+          "scoreDiffersPct": 12.38,
+          "verdictDiffers": 559,
+          "verdictDiffersPct": 5.37
+        },
+        "M30": {
+          "bothDefined": 10269,
+          "scoreDiffers": 1648,
+          "scoreDiffersPct": 16.05,
+          "verdictDiffers": 731,
+          "verdictDiffersPct": 7.12
+        },
+        "H1": {
+          "bothDefined": 9972,
+          "scoreDiffers": 1476,
+          "scoreDiffersPct": 14.8,
+          "verdictDiffers": 613,
+          "verdictDiffersPct": 6.15
+        },
+        "H4": {
+          "bothDefined": 8404,
+          "scoreDiffers": 1768,
+          "scoreDiffersPct": 21.04,
+          "verdictDiffers": 701,
+          "verdictDiffersPct": 8.34
+        },
+        "D1": {
+          "bothDefined": 1688,
+          "scoreDiffers": 312,
+          "scoreDiffersPct": 18.48,
+          "verdictDiffers": 0,
+          "verdictDiffersPct": 0.0
+        }
+      },
+      "score_closed": {
+        "values": 10561,
+        "distinct": 12,
+        "min": -6,
+        "max": 5
+      },
+      "score_live": {
+        "values": 10561,
+        "distinct": 12,
+        "min": -6,
+        "max": 5
+      }
+    },
+    {
+      "dataset": "GC=F",
+      "timeframe": "5m",
+      "bars": 13464,
+      "firstBar": "2026-10-09",
+      "lastBar": "2026-12-18",
+      "barsChecked": 13464,
+      "disagreeOverall": 2869,
+      "disagreeRows": 6379,
+      "disagreeRating": 1430,
+      "disagreeVerdicts": 2921,
+      "disagreeOverallPct": 21.31,
+      "disagreeRowsPct": 47.38,
+      "disagreeRatingPct": 10.62,
+      "disagreeVerdictsPct": 21.69,
+      "rows": {
+        "M5": {
+          "bothDefined": 13415,
+          "scoreDiffers": 0,
+          "scoreDiffersPct": 0.0,
+          "verdictDiffers": 0,
+          "verdictDiffersPct": 0.0
+        },
+        "M15": {
+          "bothDefined": 13315,
+          "scoreDiffers": 1830,
+          "scoreDiffersPct": 13.74,
+          "verdictDiffers": 761,
+          "verdictDiffersPct": 5.72
+        },
+        "M30": {
+          "bothDefined": 13167,
+          "scoreDiffers": 2301,
+          "scoreDiffersPct": 17.48,
+          "verdictDiffers": 928,
+          "verdictDiffersPct": 7.05
+        },
+        "H1": {
+          "bothDefined": 12867,
+          "scoreDiffers": 2325,
+          "scoreDiffersPct": 18.07,
+          "verdictDiffers": 988,
+          "verdictDiffersPct": 7.68
+        },
+        "H4": {
+          "bothDefined": 11263,
+          "scoreDiffers": 1933,
+          "scoreDiffersPct": 17.16,
+          "verdictDiffers": 808,
+          "verdictDiffersPct": 7.17
+        },
+        "D1": {
+          "bothDefined": 2686,
+          "scoreDiffers": 1072,
+          "scoreDiffersPct": 39.91,
+          "verdictDiffers": 16,
+          "verdictDiffersPct": 0.6
+        }
+      },
+      "score_closed": {
+        "values": 13464,
+        "distinct": 12,
+        "min": -6,
+        "max": 5
+      },
+      "score_live": {
+        "values": 13464,
+        "distinct": 12,
+        "min": -6,
+        "max": 5
+      }
+    },
+    {
+      "dataset": "BTC-USD",
+      "timeframe": "5m",
+      "bars": 17197,
+      "firstBar": "2026-10-20",
+      "lastBar": "2026-12-18",
+      "barsChecked": 17197,
+      "disagreeOverall": 3025,
+      "disagreeRows": 7085,
+      "disagreeRating": 1355,
+      "disagreeVerdicts": 3067,
+      "disagreeOverallPct": 17.59,
+      "disagreeRowsPct": 41.2,
+      "disagreeRatingPct": 7.88,
+      "disagreeVerdictsPct": 17.83,
+      "rows": {
+        "M5": {
+          "bothDefined": 17148,
+          "scoreDiffers": 0,
+          "scoreDiffersPct": 0.0,
+          "verdictDiffers": 0,
+          "verdictDiffersPct": 0.0
+        },
+        "M15": {
+          "bothDefined": 17048,
+          "scoreDiffers": 2413,
+          "scoreDiffersPct": 14.15,
+          "verdictDiffers": 1001,
+          "verdictDiffersPct": 5.87
+        },
+        "M30": {
+          "bothDefined": 16898,
+          "scoreDiffers": 2565,
+          "scoreDiffersPct": 15.18,
+          "verdictDiffers": 985,
+          "verdictDiffersPct": 5.83
+        },
+        "H1": {
+          "bothDefined": 16598,
+          "scoreDiffers": 2664,
+          "scoreDiffersPct": 16.05,
+          "verdictDiffers": 984,
+          "verdictDiffersPct": 5.93
+        },
+        "H4": {
+          "bothDefined": 14798,
+          "scoreDiffers": 2067,
+          "scoreDiffersPct": 13.97,
+          "verdictDiffers": 592,
+          "verdictDiffersPct": 4.0
+        },
+        "D1": {
+          "bothDefined": 2798,
+          "scoreDiffers": 0,
+          "scoreDiffersPct": 0.0,
+          "verdictDiffers": 0,
+          "verdictDiffersPct": 0.0
+        }
+      },
+      "score_closed": {
+        "values": 17197,
+        "distinct": 11,
+        "min": -6,
+        "max": 4
+      },
+      "score_live": {
+        "values": 17197,
+        "distinct": 12,
+        "min": -6,
+        "max": 5
+      }
+    }
+  ],
+  "crossCheck": {
+    "SPY": {
+      "rowsCompared": 126732,
+      "mismatch": 1,
+      "perRow": [
+        {
+          "variant": "closed",
+          "tf": "5",
+          "match": 10512,
+          "bothNa": 49,
+          "mismatch": 0
+        },
+        {
+          "variant": "closed",
+          "tf": "15",
+          "match": 10412,
+          "bothNa": 149,
+          "mismatch": 0
+        },
+        {
+          "variant": "closed",
+          "tf": "30",
+          "match": 10269,
+          "bothNa": 292,
+          "mismatch": 0
+        },
+        {
+          "variant": "closed",
+          "tf": "60",
+          "match": 9972,
+          "bothNa": 589,
+          "mismatch": 0
+        },
+        {
+          "variant": "closed",
+          "tf": "240",
+          "match": 8404,
+          "bothNa": 2157,
+          "mismatch": 0
+        },
+        {
+          "variant": "closed",
+          "tf": "D",
+          "match": 1688,
+          "bothNa": 8873,
+          "mismatch": 0
+        },
+        {
+          "variant": "live",
+          "tf": "5",
+          "match": 10512,
+          "bothNa": 49,
+          "mismatch": 0
+        },
+        {
+          "variant": "live",
+          "tf": "15",
+          "match": 10412,
+          "bothNa": 149,
+          "mismatch": 0
+        },
+        {
+          "variant": "live",
+          "tf": "30",
+          "match": 10269,
+          "bothNa": 292,
+          "mismatch": 0
+        },
+        {
+          "variant": "live",
+          "tf": "60",
+          "match": 9971,
+          "bothNa": 589,
+          "mismatch": 1
+        },
+        {
+          "variant": "live",
+          "tf": "240",
+          "match": 8404,
+          "bothNa": 2157,
+          "mismatch": 0
+        },
+        {
+          "variant": "live",
+          "tf": "D",
+          "match": 1688,
+          "bothNa": 8873,
+          "mismatch": 0
+        }
+      ]
+    },
+    "GC=F": {
+      "rowsCompared": 161568,
+      "mismatch": 14,
+      "perRow": [
+        {
+          "variant": "closed",
+          "tf": "5",
+          "match": 13414,
+          "bothNa": 49,
+          "mismatch": 1
+        },
+        {
+          "variant": "closed",
+          "tf": "15",
+          "match": 13315,
+          "bothNa": 149,
+          "mismatch": 0
+        },
+        {
+          "variant": "closed",
+          "tf": "30",
+          "match": 13167,
+          "bothNa": 297,
+          "mismatch": 0
+        },
+        {
+          "variant": "closed",
+          "tf": "60",
+          "match": 12867,
+          "bothNa": 597,
+          "mismatch": 0
+        },
+        {
+          "variant": "closed",
+          "tf": "240",
+          "match": 11263,
+          "bothNa": 2201,
+          "mismatch": 0
+        },
+        {
+          "variant": "closed",
+          "tf": "D",
+          "match": 2686,
+          "bothNa": 10778,
+          "mismatch": 0
+        },
+        {
+          "variant": "live",
+          "tf": "5",
+          "match": 13414,
+          "bothNa": 49,
+          "mismatch": 1
+        },
+        {
+          "variant": "live",
+          "tf": "15",
+          "match": 13315,
+          "bothNa": 149,
+          "mismatch": 0
+        },
+        {
+          "variant": "live",
+          "tf": "30",
+          "match": 13167,
+          "bothNa": 297,
+          "mismatch": 0
+        },
+        {
+          "variant": "live",
+          "tf": "60",
+          "match": 12866,
+          "bothNa": 597,
+          "mismatch": 1
+        },
+        {
+          "variant": "live",
+          "tf": "240",
+          "match": 11263,
+          "bothNa": 2201,
+          "mismatch": 0
+        },
+        {
+          "variant": "live",
+          "tf": "D",
+          "match": 2675,
+          "bothNa": 10778,
+          "mismatch": 11
+        }
+      ]
+    },
+    "BTC-USD": {
+      "rowsCompared": 206364,
+      "mismatch": 1,
+      "perRow": [
+        {
+          "variant": "closed",
+          "tf": "5",
+          "match": 17148,
+          "bothNa": 49,
+          "mismatch": 0
+        },
+        {
+          "variant": "closed",
+          "tf": "15",
+          "match": 17048,
+          "bothNa": 149,
+          "mismatch": 0
+        },
+        {
+          "variant": "closed",
+          "tf": "30",
+          "match": 16898,
+          "bothNa": 299,
+          "mismatch": 0
+        },
+        {
+          "variant": "closed",
+          "tf": "60",
+          "match": 16598,
+          "bothNa": 599,
+          "mismatch": 0
+        },
+        {
+          "variant": "closed",
+          "tf": "240",
+          "match": 14798,
+          "bothNa": 2399,
+          "mismatch": 0
+        },
+        {
+          "variant": "closed",
+          "tf": "D",
+          "match": 2798,
+          "bothNa": 14399,
+          "mismatch": 0
+        },
+        {
+          "variant": "live",
+          "tf": "5",
+          "match": 17148,
+          "bothNa": 49,
+          "mismatch": 0
+        },
+        {
+          "variant": "live",
+          "tf": "15",
+          "match": 17048,
+          "bothNa": 149,
+          "mismatch": 0
+        },
+        {
+          "variant": "live",
+          "tf": "30",
+          "match": 16897,
+          "bothNa": 299,
+          "mismatch": 1
+        },
+        {
+          "variant": "live",
+          "tf": "60",
+          "match": 16598,
+          "bothNa": 599,
+          "mismatch": 0
+        },
+        {
+          "variant": "live",
+          "tf": "240",
+          "match": 14798,
+          "bothNa": 2399,
+          "mismatch": 0
+        },
+        {
+          "variant": "live",
+          "tf": "D",
+          "match": 2798,
+          "bothNa": 14399,
+          "mismatch": 0
+        }
+      ]
+    }
+  },
+  "denominators": {
+    "M5": "identical in both readings by construction, so it is excluded from every disagreement count; the row counters are over M15..D1",
+    "rowsScore": "any of the five higher-timeframe rows whose score differs, including +1 moves that leave the verdict unchanged",
+    "rowsVerdict": "any of the five higher-timeframe rows whose BUY/SELL/FLAT verdict differs"
+  },
+  "guards": {
+    "storedPlot": "score",
+    "controlVariant": "closed",
+    "fired": 0,
+    "exit": 0
+  },
+  "engineChecks": [
+    {
+      "check": "request.security on a higher timeframe returns the last completed bucket",
+      "evidence": "probe/probe-tf.pine on SPY 5m: at the first two 5m bars of each 15m bucket the value equals the previous bucket close (6,903 bars); at the bucket's last bar it equals that bucket's close (3,583), which is knowable at that instant",
+      "status": "measured"
+    },
+    {
+      "check": "request.security on the chart's own timeframe returns the current bar",
+      "evidence": "probe/probe-same.pine: security(\"5\") equals the current 5m close on 10,561 of 10,561 bars",
+      "status": "measured"
+    },
+    {
+      "check": "one tuple call per timeframe carries close, both EMAs and both Wilder averages",
+      "evidence": "probe/probe-tuple.pine: six timeframes, 10 plots, 1.9 s on 10,561 bars",
+      "status": "measured"
+    },
+    {
+      "check": "a bucket-boundary discrepancy remains",
+      "evidence": "the independent implementation disagrees with the port on 1 of 10,561 bars (SPY H1, the first bar of a bucket); see crossCheck.perRow",
+      "status": "open, negligible, causal"
+    }
+  ],
+  "generatedAt": "2026-12-18T17:17:35+00:00"
+}

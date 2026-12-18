@@ -1,0 +1,269 @@
+//@version=6
+// MTF Trend Dashboard, ported from MQL5 to the MarketView Terminal Pine dialect.
+//
+// Source: MTF_Trend_Dashboard.mq5 by Deian Ivanov (mql5.com/en/code/80666).
+// Six rows (M5, M15, M30, H1, H4, D1); each row reports the fast/slow EMA
+// direction, whether price is above the slow EMA, the RSI, and a BUY/SELL/FLAT
+// verdict; the bottom line aggregates the verdicts into STRONG BUY..STRONG SELL.
+//
+// The page says "signals are calculated on closed bars". The source does not do
+// that: every timeframe is read at index 0, the forming bar, in all three
+// places that matter — EmaTf() loops down to `shift` (0), RsiTf() loops to s=0,
+// and `c0 = iClose(_Symbol, g_tf[r], 0)`. So this port carries both readings:
+//
+//   live   (as written)  the forming bar is included: the HTF EMA is stepped one
+//                        Wilder/EMA increment with the current price, the RSI is
+//                        stepped with the current price, and price is compared
+//                        with the live slow EMA.
+//   closed (as claimed)  the last completed HTF bar is read, which is what
+//                        request.security returns and what the page describes.
+//
+// Both readings are computed on every bar; `mode` only decides which one the
+// table shows and which one the hidden `score` plot carries. The counters
+// measure the disagreement, which is the study.
+//
+// Fidelity ledger:
+//   carried   the six timeframes, the three signals, the row score, the row
+//             verdict thresholds (|2|), the overall thresholds (|2| and |4|)
+//   emulated  MT5's finite EMA seed (period*5+50 bars) and RSI seed
+//             (period*10+50 bars) are replaced by the engine's own recursive
+//             versions: same recursion, different warm-up, converging
+//   only-on-  the script requests 15/30/60/240/D, so it is valid on charts at or
+//   small-tf  below M5. On an H1 chart those requests are *lower* timeframes and
+//             the fold hands back the chart's own bars. Nothing enforces this;
+//             the table prints the chart's timeframe so a reader can see it.
+//   lost      the panel redraws every 2-5 seconds off a timer; a Pine script is
+//             evaluated per bar, so the panel here updates at bar close, not on
+//             a clock. An intra-bar read is therefore the bar's close, not the
+//             last tick — the live reading uses that close as its current price.
+indicator("MTF Trend Dashboard (Pine port)", overlay = true)
+
+mode    = input.string("Live bar (as written)", "Which bar the panel reads",
+     options = ["Live bar (as written)", "Closed bar (as claimed)"],
+     tooltip = "Live reproduces the source, which reads index 0 on every timeframe. Closed is what the page describes.")
+fast    = input.int(20, "Fast EMA", minval = 2)
+slow    = input.int(50, "Slow EMA", minval = 3)
+rsiLen  = input.int(14, "RSI period", minval = 2)
+drawIt  = input.bool(true, "Draw the panel")
+
+isLive = mode == "Live bar (as written)"
+
+// EMA and Wilder constants, applied once per forming bar.
+kf = 2.0 / (fast + 1.0)
+ks = 2.0 / (slow + 1.0)
+
+rsiOf(float g, float l) =>
+    l == 0 ? (g == 0 ? 50.0 : 100.0) : 100.0 - 100.0 / (1.0 + g / l)
+
+rowScore(bool emaUp, bool pxUp, float rsi) =>
+    (emaUp ? 1 : -1) + (pxUp ? 1 : -1) + (rsi >= 55 ? 1 : (rsi <= 45 ? -1 : 0))
+
+verdictOf(int s) =>
+    s >= 2 ? "BUY" : (s <= -2 ? "SELL" : "FLAT")
+
+// --- the chart timeframe (M5 on a 5m chart) --------------------------------
+// Read directly: at the close of this bar it *is* the completed bar, which is
+// what iClose(M5, 0) returns at that instant. No security call, no folding.
+upC = math.max(close - close[1], 0.0)
+dnC = math.max(close[1] - close, 0.0)
+efC = ta.ema(close, fast)
+esC = ta.ema(close, slow)
+gC  = ta.rma(upC, rsiLen)
+lC  = ta.rma(dnC, rsiLen)
+rsiC = rsiOf(gC, lC)
+
+// --- the five higher timeframes --------------------------------------------
+// One tuple call per timeframe: the completed bar's close, its fast and slow
+// EMA, and the two Wilder averages the RSI is built from. The Wilder averages
+// travel as a pair so the forming-bar RSI can be stepped exactly, rather than
+// approximated from a ratio.
+upD(float a, float b) => math.max(a - b, 0.0)
+dnD(float a, float b) => math.max(b - a, 0.0)
+
+[c15, ef15, es15, g15, l15] = request.security(syminfo.tickerid, "15", [close, ta.ema(close, fast), ta.ema(close, slow), ta.rma(upD(close, close[1]), rsiLen), ta.rma(dnD(close, close[1]), rsiLen)])
+[c30, ef30, es30, g30, l30] = request.security(syminfo.tickerid, "30", [close, ta.ema(close, fast), ta.ema(close, slow), ta.rma(upD(close, close[1]), rsiLen), ta.rma(dnD(close, close[1]), rsiLen)])
+[c60, ef60, es60, g60, l60] = request.security(syminfo.tickerid, "60", [close, ta.ema(close, fast), ta.ema(close, slow), ta.rma(upD(close, close[1]), rsiLen), ta.rma(dnD(close, close[1]), rsiLen)])
+[c240, ef240, es240, g240, l240] = request.security(syminfo.tickerid, "240", [close, ta.ema(close, fast), ta.ema(close, slow), ta.rma(upD(close, close[1]), rsiLen), ta.rma(dnD(close, close[1]), rsiLen)])
+[cD, efD, esD, gD, lD] = request.security(syminfo.tickerid, "D", [close, ta.ema(close, fast), ta.ema(close, slow), ta.rma(upD(close, close[1]), rsiLen), ta.rma(dnD(close, close[1]), rsiLen)])
+
+// Stepping the completed HTF values one increment with the current price is the
+// arithmetic MT5 performs at index 0, written out.
+stepEma(float e, float k) => na(e) ? na : e * (1.0 - k) + close * k
+stepG(float g, float c) => na(g) or na(c) ? na : (g * (rsiLen - 1) + math.max(close - c, 0.0)) / rsiLen
+stepL(float l, float c) => na(l) or na(c) ? na : (l * (rsiLen - 1) + math.max(c - close, 0.0)) / rsiLen
+
+// Live reading per row: [emaUp, pxUp, rsi]
+liveRow(float c, float ef, float es, float g, float l) =>
+    float esL = stepEma(es, ks)
+    float efL = stepEma(ef, kf)
+    float rL = rsiOf(stepG(g, c), stepL(l, c))
+    [na(c) ? na : efL > esL, na(c) ? na : close > esL, rL]
+
+// Closed reading per row: [emaUp, pxUp, rsi]
+closedRow(float c, float ef, float es, float g, float l) =>
+    [na(c) ? na : ef > es, na(c) ? na : c > es, rsiOf(g, l)]
+
+// A row whose HTF history is not warm yet contributes nothing, as in MT5, where
+// EmaTf() returns false and the row prints "...".
+rowOf(bool emaUp, bool pxUp, float rsi) =>
+    na(rsi) or na(emaUp) or na(pxUp) ? int(na) : rowScore(emaUp, pxUp, rsi)
+
+[lE15, lP15, lR15] = liveRow(c15, ef15, es15, g15, l15)
+[lE30, lP30, lR30] = liveRow(c30, ef30, es30, g30, l30)
+[lE60, lP60, lR60] = liveRow(c60, ef60, es60, g60, l60)
+[lE240, lP240, lR240] = liveRow(c240, ef240, es240, g240, l240)
+[lED, lPD, lRD] = liveRow(cD, efD, esD, gD, lD)
+
+[cE15, cP15, cR15] = closedRow(c15, ef15, es15, g15, l15)
+[cE30, cP30, cR30] = closedRow(c30, ef30, es30, g30, l30)
+[cE60, cP60, cR60] = closedRow(c60, ef60, es60, g60, l60)
+[cE240, cP240, cR240] = closedRow(c240, ef240, es240, g240, l240)
+[cED, cPD, cRD] = closedRow(cD, efD, esD, gD, lD)
+
+sL5 = rowOf(efC > esC, close > esC, rsiC)
+sL15 = rowOf(lE15, lP15, lR15)
+sL30 = rowOf(lE30, lP30, lR30)
+sL60 = rowOf(lE60, lP60, lR60)
+sL240 = rowOf(lE240, lP240, lR240)
+sLD = rowOf(lED, lPD, lRD)
+
+sC5 = rowOf(efC > esC, close > esC, rsiC)
+sC15 = rowOf(cE15, cP15, cR15)
+sC30 = rowOf(cE30, cP30, cR30)
+sC60 = rowOf(cE60, cP60, cR60)
+sC240 = rowOf(cE240, cP240, cR240)
+sCD = rowOf(cED, cPD, cRD)
+
+// The overall line: one point per BUY row, minus one per SELL row, exactly as
+// the source's `score++` / `score--`.
+overall(array<int> rows) =>
+    int s = 0
+    for i = 0 to array.size(rows) - 1
+        int r = array.get(rows, i)
+        if not na(r)
+            if r >= 2
+                s += 1
+            else if r <= -2
+                s -= 1
+    s
+
+rowsLive = array.from(sL5, sL15, sL30, sL60, sL240, sLD)
+rowsClosed = array.from(sC5, sC15, sC30, sC60, sC240, sCD)
+
+scoreL = overall(rowsLive)
+scoreC = overall(rowsClosed)
+
+ratingOf(int s) =>
+    s >= 4 ? "STRONG BUY" : s >= 2 ? "BUY" : s <= -4 ? "STRONG SELL" : s <= -2 ? "SELL" : "MIXED"
+
+ratingL = ratingOf(scoreL)
+ratingC = ratingOf(scoreC)
+
+// --- the measurement -------------------------------------------------------
+// What the panel showed while the bar was open (live) against what it shows once
+// the bar has closed (closed). A row that disagrees is a row whose verdict a
+// trader acted on and the closed-bar rule would not have produced.
+var int barsSeen = 0
+var int disagreeOverall = 0
+var int disagreeRows = 0
+var int disagreeRating = 0
+var int disagreeVerdicts = 0
+
+// M5 is identical in both readings by construction: at the close of the chart's
+// own bar the "forming" and "closed" values are the same number. It is therefore
+// excluded from every disagreement count, and the row counter below is over the
+// five higher timeframes.
+rowsDiffer = (sL15 != sC15) or (sL30 != sC30) or (sL60 != sC60) or (sL240 != sC240) or (sLD != sCD)
+verdictsDiffer = verdictOf(sL15) != verdictOf(sC15) or verdictOf(sL30) != verdictOf(sC30) or verdictOf(sL60) != verdictOf(sC60) or verdictOf(sL240) != verdictOf(sC240) or verdictOf(sLD) != verdictOf(sCD)
+
+if barstate.isconfirmed
+    barsSeen += 1
+    if scoreL != scoreC
+        disagreeOverall += 1
+    if rowsDiffer
+        disagreeRows += 1
+    if ratingL != ratingC
+        disagreeRating += 1
+    if verdictsDiffer
+        disagreeVerdicts += 1
+
+// --- the panel -------------------------------------------------------------
+if drawIt and barstate.islast
+    var table box = table.new(position.top_right, 5, 9, bgcolor = color.new(color.black, 15), border_width = 1)
+    table.cell(box, 0, 0, "TF", text_color = color.white, text_size = size.small)
+    table.cell(box, 1, 0, "EMA", text_color = color.white, text_size = size.small)
+    table.cell(box, 2, 0, "Price", text_color = color.white, text_size = size.small)
+    table.cell(box, 3, 0, "RSI", text_color = color.white, text_size = size.small)
+    table.cell(box, 4, 0, "Trend", text_color = color.white, text_size = size.small)
+
+    label5 = "M5"
+    label15 = "M15"
+    label30 = "M30"
+    label60 = "H1"
+    label240 = "H4"
+    labelD = "D1"
+
+    // One row per timeframe, drawn from the selected reading.
+    drawRow(int row, string name, bool emaUp, bool pxUp, float rsi) =>
+        string s1 = na(rsi) ? "..." : (emaUp ? "UP" : "DOWN")
+        string s2 = na(rsi) ? "..." : (pxUp ? "ABOVE" : "BELOW")
+        string s3 = na(rsi) ? "..." : str.tostring(rsi, "#")
+        color k1 = na(rsi) ? color.gray : (emaUp ? color.lime : color.red)
+        color k2 = na(rsi) ? color.gray : (pxUp ? color.lime : color.red)
+        color k3 = na(rsi) ? color.gray : (rsi >= 55 ? color.lime : (rsi <= 45 ? color.red : color.gray))
+        int sc = na(rsi) ? int(na) : rowScore(emaUp, pxUp, rsi)
+        string s4 = na(sc) ? "..." : verdictOf(sc)
+        color k4 = na(sc) ? color.gray : (sc >= 2 ? color.lime : (sc <= -2 ? color.red : color.gray))
+        table.cell(box, 0, row, name, text_color = color.white, text_size = size.small)
+        table.cell(box, 1, row, s1, text_color = k1, text_size = size.small)
+        table.cell(box, 2, row, s2, text_color = k2, text_size = size.small)
+        table.cell(box, 3, row, s3, text_color = k3, text_size = size.small)
+        table.cell(box, 4, row, s4, text_color = k4, text_size = size.small)
+
+    drawRow(1, label5, efC > esC, close > esC, rsiC)
+    drawRow(2, label15, isLive ? lE15 : cE15, isLive ? lP15 : cP15, isLive ? lR15 : cR15)
+    drawRow(3, label30, isLive ? lE30 : cE30, isLive ? lP30 : cP30, isLive ? lR30 : cR30)
+    drawRow(4, label60, isLive ? lE60 : cE60, isLive ? lP60 : cP60, isLive ? lR60 : cR60)
+    drawRow(5, label240, isLive ? lE240 : cE240, isLive ? lP240 : cP240, isLive ? lR240 : cR240)
+    drawRow(6, labelD, isLive ? lED : cED, isLive ? lPD : cPD, isLive ? lRD : cRD)
+
+    string sumText = "OVERALL: " + (isLive ? ratingL : ratingC)
+    int sumScore = isLive ? scoreL : scoreC
+    color sumColor = sumScore >= 2 ? color.lime : (sumScore <= -2 ? color.red : color.gray)
+    table.cell(box, 0, 7, mode, text_color = color.gray, text_size = size.tiny)
+    table.cell(box, 1, 7, "", text_color = color.gray, text_size = size.tiny)
+    table.cell(box, 2, 7, "", text_color = color.gray, text_size = size.tiny)
+    table.cell(box, 3, 7, "", text_color = color.gray, text_size = size.tiny)
+    table.cell(box, 4, 7, sumText, text_color = sumColor, text_size = size.small)
+    table.cell(box, 0, 8, timeframe.period, text_color = color.gray, text_size = size.tiny)
+    table.cell(box, 1, 8, str.tostring(barsSeen), text_color = color.white, text_size = size.tiny)
+    table.cell(box, 2, 8, "rows differ", text_color = color.gray, text_size = size.tiny)
+    table.cell(box, 3, 8, str.tostring(disagreeRows), text_color = color.white, text_size = size.tiny)
+    table.cell(box, 4, 8, "score differs " + str.tostring(disagreeOverall), text_color = color.white, text_size = size.tiny)
+
+// --- plots a runner reads --------------------------------------------------
+// `score` is the value the selected reading would have shown; `score_closed` is
+// the control's, so a guard can refuse a run whose control never varies.
+plot(isLive ? scoreL : scoreC, "score", display = display.none)
+plot(scoreC, "score_closed", display = display.none)
+plot(scoreL, "score_live", display = display.none)
+plot(barsSeen, "bars_seen", display = display.none)
+plot(disagreeOverall, "disagree_overall", display = display.none)
+plot(disagreeRows, "disagree_rows", display = display.none)
+plot(disagreeRating, "disagree_rating", display = display.none)
+plot(disagreeVerdicts, "disagree_verdicts", display = display.none)
+
+// Per-row scores, both readings, so an independent implementation can check
+// every row rather than trusting the aggregate.
+plot(sC5, "row_closed_5", display = display.none)
+plot(sC15, "row_closed_15", display = display.none)
+plot(sC30, "row_closed_30", display = display.none)
+plot(sC60, "row_closed_60", display = display.none)
+plot(sC240, "row_closed_240", display = display.none)
+plot(sCD, "row_closed_D", display = display.none)
+plot(sL5, "row_live_5", display = display.none)
+plot(sL15, "row_live_15", display = display.none)
+plot(sL30, "row_live_30", display = display.none)
+plot(sL60, "row_live_60", display = display.none)
+plot(sL240, "row_live_240", display = display.none)
+plot(sLD, "row_live_D", display = display.none)

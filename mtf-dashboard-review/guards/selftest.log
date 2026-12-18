@@ -1,0 +1,9 @@
+PASS  correct port passes with no guard
+PASS  mistyped variant trips input-override
+PASS  hard-coded control trips constant-control
+PASS  ignored mode trips identical-variants
+PASS  missing stored plot trips constant-control
+PASS  HTML body is refused by fetch_tool
+
+6/6 guardrail cases passed — safe to measure
+(work dir /tmp/indicator-port-selftest-ytHFEi)

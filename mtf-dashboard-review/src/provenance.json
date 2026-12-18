@@ -1,0 +1,14 @@
+{
+  "title": "MTF Trend Dashboard",
+  "author": "Deian Ivanov",
+  "page": "https://www.mql5.com/en/code/80666",
+  "download": "https://www.mql5.com/en/code/download/80666/MTF_Trend_Dashboard.mq5",
+  "published_on_page": "7 December 2026",
+  "size_on_page": "6.93 KB",
+  "downloaded": "2026-12-18",
+  "bytes": 7098,
+  "lines": 168,
+  "sha256": "7329f2c3f76a9cfa3ce33419130e10fdce627f033e84c012a3eb498e05006b50",
+  "via": "tweet by @mql5com, https://x.com/mql5com/status/2133940770855964878",
+  "note": "unmodified download; the page's closed-bar and alert sentences are quoted in ../README.md and ../audits/audit1.md"
+}

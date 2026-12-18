@@ -1,0 +1,13 @@
+//@version=6
+// Engine probe: what does request.security hand back on a higher timeframe?
+// Run on 1H bars and compare the plotted values with daily aggregation computed
+// independently from the same bars.
+indicator("probe security", overlay = false)
+
+dClose  = request.security(syminfo.tickerid, "D", close)
+dPrev   = request.security(syminfo.tickerid, "D", close[1])
+h4Close = request.security(syminfo.tickerid, "4h", close)
+
+plot(dClose, "d_close")
+plot(dPrev, "d_prev_close")
+plot(h4Close, "h4_close")

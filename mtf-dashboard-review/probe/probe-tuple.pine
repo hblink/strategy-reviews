@@ -1,0 +1,24 @@
+//@version=6
+// Engine probe: six higher timeframes in one script, tuple form, on 5m bars.
+indicator("probe tuple", overlay = false)
+
+fast = 20
+slow = 50
+rsiLen = 14
+
+[c15, c15p, ef15, es15, r15] = request.security(syminfo.tickerid, "15", [close, close[1], ta.ema(close, fast), ta.ema(close, slow), ta.rsi(close, rsiLen)])
+[c30, c30p, ef30, es30, r30] = request.security(syminfo.tickerid, "30", [close, close[1], ta.ema(close, fast), ta.ema(close, slow), ta.rsi(close, rsiLen)])
+[c60, c60p, ef60, es60, r60] = request.security(syminfo.tickerid, "60", [close, close[1], ta.ema(close, fast), ta.ema(close, slow), ta.rsi(close, rsiLen)])
+[c240, c240p, ef240, es240, r240] = request.security(syminfo.tickerid, "240", [close, close[1], ta.ema(close, fast), ta.ema(close, slow), ta.rsi(close, rsiLen)])
+[cD, cDp, efD, esD, rD] = request.security(syminfo.tickerid, "D", [close, close[1], ta.ema(close, fast), ta.ema(close, slow), ta.rsi(close, rsiLen)])
+
+plot(c15, "c15")
+plot(c30, "c30")
+plot(c60, "c60")
+plot(c240, "c240")
+plot(cD, "cD")
+plot(ef15, "ef15")
+plot(es15, "es15")
+plot(r15, "r15")
+plot(rD, "rD")
+plot(c15p, "c15p")

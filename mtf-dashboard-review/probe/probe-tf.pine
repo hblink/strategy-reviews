@@ -1,0 +1,14 @@
+//@version=6
+// Engine probe: which 15-minute close does request.security return on 5-minute bars?
+// closed  = the last completed 15m bar's close
+// forming = the running close inside the current 15m bucket
+// final   = the bucket's last close (that would be look-ahead)
+indicator("probe tf", overlay = false)
+
+m15 = request.security(syminfo.tickerid, "15", close)
+m15p = request.security(syminfo.tickerid, "15", close[1])
+m60 = request.security(syminfo.tickerid, "60", close)
+
+plot(m15, "m15_close")
+plot(m15p, "m15_prev")
+plot(m60, "m60_close")

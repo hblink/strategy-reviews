@@ -1,0 +1,7 @@
+//@version=6
+indicator("probe same tf", overlay = false)
+s5 = request.security(syminfo.tickerid, "5", close)
+s5p = request.security(syminfo.tickerid, "5", close[1])
+plot(s5, "s5")
+plot(s5p, "s5p")
+plot(close, "close")

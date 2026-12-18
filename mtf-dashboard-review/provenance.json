@@ -1,0 +1,87 @@
+{
+  "study": "MTF Trend Dashboard, ported from MetaTrader 5 to Pine and measured against its own description",
+  "written": "2026-12-18",
+  "author": "Manus AI",
+  "source_tool": {
+    "title": "MTF Trend Dashboard",
+    "author": "Deian Ivanov",
+    "page": "https://www.mql5.com/en/code/80666",
+    "download": "https://www.mql5.com/en/code/download/80666/MTF_Trend_Dashboard.mq5",
+    "published_on_page": "7 December 2026",
+    "size_on_page": "6.93 KB",
+    "downloaded": "2026-12-18",
+    "bytes": 7098,
+    "lines": 168,
+    "sha256": "7329f2c3f76a9cfa3ce33419130e10fdce627f033e84c012a3eb498e05006b50",
+    "type": "MetaTrader 5 indicator, panel only, never trades",
+    "quoted_from_page": {
+      "rows": "M5, M15, M30, H1, H4, D1",
+      "per_row": "fast/slow EMA direction, price against the slow EMA, RSI, BUY / SELL / FLAT",
+      "summary_row": "STRONG BUY, BUY, FLAT, SELL, STRONG SELL",
+      "refresh": "refreshes every few seconds",
+      "inputs": "fast and slow EMA, RSI period, panel corner, offsets, font size, colours",
+      "closed_bars_claim": "Signals are calculated on closed bars; alerts fire once per bar."
+    }
+  },
+  "found_by_reading_the_source": [
+    "EmaTf() reads shift 0: the loop runs from shift+depth-2 down to shift, so the newest higher-timeframe bar is included.",
+    "RsiTf() reads shift 0: the loop runs from depth down to 0, same inclusion.",
+    "The price cell uses iClose(_Symbol, timeframe, 0), the forming bar.",
+    "No Alert, SendNotification or PlaySound call exists in the file, so the alert sentence describes nothing that is in the download.",
+    "EventSetTimer(5) with a 2000 ms throttle redraws the panel inside the bar, so the numbers change while the bar is open."
+  ],
+  "port": {
+    "file": "pine/mtf-panel.pine",
+    "figure_variant": "pine/mtf-panel-figure.pine",
+    "dialect": "Pine v6, MarketView Terminal engine",
+    "modes": [
+      "Closed bar (as claimed): the last completed higher-timeframe bar",
+      "Live bar (as written): the higher-timeframe bar in progress, index 0"
+    ],
+    "note": "The port builds the higher-timeframe series itself from the chart's own bars, one EMA and one Wilder RSI step per bar, because a Pine port cannot read MT5 handles. Both readings share that machinery; only the index differs."
+  },
+  "data": {
+    "source": "MarketView Terminal market data, 5-minute bars, 60 days",
+    "datasets": [
+      {"symbol": "SPY", "bars": 10561, "from": "2026-09-25", "to": "2026-12-18"},
+      {"symbol": "GC=F", "bars": 13464, "from": "2026-10-09", "to": "2026-12-18"},
+      {"symbol": "BTC-USD", "bars": 17197, "from": "2026-10-20", "to": "2026-12-18"}
+    ],
+    "not_committed": "the bar files are the terminal's data and are regenerated, not stored here"
+  },
+  "runner": {
+    "script": "skills/indicator-port-review/scripts/pine_batch.mjs",
+    "guards": {"storedPlot": "score", "controlVariant": "closed", "fired": 0, "exit": 0},
+    "selftest": "guards/selftest.log, 6/6 guardrail cases passed before the real run"
+  },
+  "engine_facts_measured": [
+    "request.security on a higher timeframe returns the last completed bucket: 6,903 closed-bucket matches, 3,583 final-value matches, 73 forming-bar matches out of 10,561 (probe/probe-tf.pine).",
+    "request.security on the chart's own timeframe returns the current bar: 10,561 of 10,561 (probe/probe-same.pine).",
+    "A tuple security call carries five values across five timeframes: 1.9 s for 10,561 bars (probe/probe-tuple.pine)."
+  ],
+  "cross_check": {
+    "script": "scripts/crosscheck.py",
+    "what": "an independent Python reimplementation of both readings, compared value by value against the engine's plots",
+    "mismatches": {"SPY": 1, "GC=F": 14, "BTC-USD": 1},
+    "values_compared": {"SPY": 126732, "GC=F": 161568, "BTC-USD": 206364},
+    "limit": "this validates the port's construction, not its fidelity to the MQL5 file; the two cannot be compared bar for bar because MT5's indicator handles are not reproducible here"
+  },
+  "doctrine": {
+    "notebook": "Secrets of the Trading Pros (NotebookLM, 131 sources)",
+    "files": ["doctrine/q1_forming.json", "doctrine/q2_mtf.json", "doctrine/q3_evidence.json"],
+    "refs": {"forming_bar_and_look_ahead": 12, "multi_timeframe": 15, "evidence_and_dashboards": 53},
+    "citations_used": [
+      "Chan, Quantitative Trading, ch.3 pp.58-59 (an unclosed-bar signal; the day's-low example)",
+      "Chan, ch.5 p.103 (paper trading as the test that exposes it)",
+      "Coulling, A Complete Guide to Volume Price Analysis, ch.5 and ch.11 (three-timeframe telescope, ripples in a pond)",
+      "Lopez de Prado, Advances in Financial Machine Learning, ch.11 p.151 (a backtest is not an experiment)",
+      "Lopez de Prado, ch.14 pp.205-206 (PSR/DSR above 0.95, all trials disclosed)"
+    ]
+  },
+  "audit": {
+    "model": "glm-5.4 via the OpenAI-compatible proxy",
+    "prompt": "audits/prompt-audit1.txt",
+    "findings": "audits/audit1.md",
+    "applied": "the port, the record and the draft were changed to honour every refused claim"
+  }
+}
