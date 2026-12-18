@@ -34,6 +34,7 @@ against 15.5%, and the rival KRUZ fund trailed the market by 4.25 points a year.
 | `fetch_prices.py` | Daily bar fetcher, with the FB to META and SQ to XYZ aliases |
 | `analyze.py` | Study runner, writes `record.json` and `events.csv` |
 | `make_figures.py` | Draws the figures |
+| `make_lag_chart.mjs`, `pelosi-decay.png` | The lag and the decay in one picture, drawn with MarketView Terminal's raster renderer |
 | `extract_repo.py`, `repo_extract.json` | The `@preset/free-fast` reading of `LuxAlgo/market-trackers` |
 | `doctrine_congress.json` | The NotebookLM answer, including that none of the 20 sources covers Congress |
 | `provenance.json` | Source commits, models, token counts, seeds |

@@ -114,6 +114,10 @@ The side split settles the question of timing. Over 126 sessions, purchases retu
 
 ![Copyable excess return by horizon against two benchmarks](pelosi-excess.png)
 
+![The filing lag and the decay, in one picture](pelosi-decay.png)
+
+The same record in one picture: the lag distribution above, and every horizon below with its 95% interval. Drawn by `make_lag_chart.mjs` with MarketView Terminal's own raster renderer, so the figure is a replay of `record.json` rather than a redrawing of it.
+
 ### The retail product delivered the market at 1.4 times the risk
 
 NANC is the fund built to hold what Democratic members of Congress disclose. KRUZ does the same for Republicans. Both have traded since February 2023, which gives 3.9 years of daily data.
