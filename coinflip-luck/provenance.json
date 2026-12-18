@@ -1,6 +1,6 @@
 {
   "study": "coinflip-luck",
-  "written": "2026-12-18T10:15:33+00:00",
+  "written": "2026-12-18T10:15:58+00:00",
   "source_code": {
     "url": "https://www.mql5.com/en/code/81034",
     "author": "Robit Napit",
@@ -22,8 +22,8 @@
       "sha256": "7c01864a301211d13381a2f2806fa1bee4746be853cccc35de00693491375434"
     },
     "README.md": {
-      "bytes": 7976,
-      "sha256": "77061930a53570d3ca8db10a942234bd424c411074572f08ddee969403685a68"
+      "bytes": 8105,
+      "sha256": "fce2eaf498d24e84f1508ad2902764b6dd9469e969239db20b00efa95fb015a2"
     },
     "bars-gold-1h.json.gz": {
       "bytes": 177673,
@@ -124,6 +124,10 @@
     "review-glm-5.4.md": {
       "bytes": 4808,
       "sha256": "f5a7cd57ceef0cc739681f6bee4bbd898275dfc17297668948ec9b0095cea878"
+    },
+    "review-mt5-engine.md": {
+      "bytes": 4467,
+      "sha256": "6eac5703a1f2b5c31571333067179a15b070ef9464a8c78c4b3970184f16f3db"
     },
     "run_coinflip.mjs": {
       "bytes": 1276,

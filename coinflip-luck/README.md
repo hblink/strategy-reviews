@@ -74,6 +74,7 @@ Read [paper.md](paper.md). This page is the index and the receipts.
 | [make_cost_figure.py](make_cost_figure.py) | builds the figure |
 | [mt5-engine.md](mt5-engine.md) | the MetaTrader 5 build behind the advisor: what the evidence set shows, and what it does not |
 | [review-glm-5.4.md](review-glm-5.4.md) | the independent consistency review that removed two claims |
+| [review-mt5-engine.md](review-mt5-engine.md) | the model read of the engine comparison, verbatim, with its two errors marked |
 | [bars-gold-1h.json.gz](bars-gold-1h.json.gz) | 11,465 hourly GC=F bars, 2024-12-17 to 2026-10-28 |
 | [provenance.json](provenance.json) | SHA-256 of every file, engine commit, PineTS version, sources |
 
