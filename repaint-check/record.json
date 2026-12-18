@@ -1,0 +1,173 @@
+{
+  "study": "repaintcheck",
+  "source": {
+    "tool": "RepaintCheck.mq5 by Allan Ninal",
+    "page": "https://www.mql5.com/en/code/80718",
+    "download": "https://www.mql5.com/en/code/download/80718/RepaintCheck.mq5",
+    "bytes": 11861
+  },
+  "port": {
+    "file": "pine/repaint-check.pine",
+    "engine": "MarketView Terminal Pine v6",
+    "semantics": {
+      "storedValue": "the value a live read returns at the bar close",
+      "reReadWindow": "last 300 stored closed bars, every later bar",
+      "tolerance": "1e-10 relative",
+      "pivotDelay": "confirmation delay emulated explicitly: the engine marks a pivot at once, TradingView confirms it `length` bars later"
+    }
+  },
+  "quotedFromSource": {
+    "page": "https://www.mql5.com/en/code/80718",
+    "instrument": "EURUSD H1, July to October 2026, every tick",
+    "ticks": 2933976,
+    "closedBarsChecked": 1584,
+    "changedZigZag": 345,
+    "changedMovingAverage": 0,
+    "examplesKept": 20,
+    "defaultWindow": 300
+  },
+  "data": {
+    "source": "MarketView Terminal market-data path (fetchTerminalSeries)",
+    "files": [
+      "data/eurusd_1h.json",
+      "data/spy_1d.json",
+      "data/btcusd_1h.json"
+    ]
+  },
+  "rows": [
+    {
+      "dataset": "EURUSD 1H (Yahoo via terminal)",
+      "file": "data/eurusd_1h.json",
+      "symbol": "EURUSD",
+      "timeframe": "1H",
+      "bars": 518,
+      "firstBar": "2024-12-18",
+      "lastBar": "2026-12-18",
+      "spanDays": 730,
+      "mode": "Moving average (control)",
+      "closedBarsChecked": 517,
+      "changedAfterClose": 0,
+      "changedPct": 0,
+      "pivotDepth": 12,
+      "window": 300,
+      "verdict": "no value changed after its bar closed"
+    },
+    {
+      "dataset": "EURUSD 1H (Yahoo via terminal)",
+      "file": "data/eurusd_1h.json",
+      "symbol": "EURUSD",
+      "timeframe": "1H",
+      "bars": 518,
+      "firstBar": "2024-12-18",
+      "lastBar": "2026-12-18",
+      "spanDays": 730,
+      "mode": "ZigZag-style write-back",
+      "closedBarsChecked": 517,
+      "changedAfterClose": 23,
+      "changedPct": 4.45,
+      "pivotDepth": 12,
+      "window": 300,
+      "verdict": "the series repaints"
+    },
+    {
+      "dataset": "SPY 1D, ten years",
+      "file": "data/spy_1d.json",
+      "symbol": "SPY",
+      "timeframe": "1D",
+      "bars": 2514,
+      "firstBar": "2016-12-19",
+      "lastBar": "2026-12-18",
+      "spanDays": 3651,
+      "mode": "Moving average (control)",
+      "closedBarsChecked": 2513,
+      "changedAfterClose": 0,
+      "changedPct": 0,
+      "pivotDepth": 12,
+      "window": 300,
+      "verdict": "no value changed after its bar closed"
+    },
+    {
+      "dataset": "SPY 1D, ten years",
+      "file": "data/spy_1d.json",
+      "symbol": "SPY",
+      "timeframe": "1D",
+      "bars": 2514,
+      "firstBar": "2016-12-19",
+      "lastBar": "2026-12-18",
+      "spanDays": 3651,
+      "mode": "ZigZag-style write-back",
+      "closedBarsChecked": 2513,
+      "changedAfterClose": 107,
+      "changedPct": 4.26,
+      "pivotDepth": 12,
+      "window": 300,
+      "verdict": "the series repaints"
+    },
+    {
+      "dataset": "BTCUSD 1H",
+      "file": "data/btcusd_1h.json",
+      "symbol": "BTCUSD",
+      "timeframe": "1H",
+      "bars": 731,
+      "firstBar": "2024-12-18",
+      "lastBar": "2026-12-18",
+      "spanDays": 730,
+      "mode": "Moving average (control)",
+      "closedBarsChecked": 730,
+      "changedAfterClose": 0,
+      "changedPct": 0,
+      "pivotDepth": 12,
+      "window": 300,
+      "verdict": "no value changed after its bar closed"
+    },
+    {
+      "dataset": "BTCUSD 1H",
+      "file": "data/btcusd_1h.json",
+      "symbol": "BTCUSD",
+      "timeframe": "1H",
+      "bars": 731,
+      "firstBar": "2024-12-18",
+      "lastBar": "2026-12-18",
+      "spanDays": 730,
+      "mode": "ZigZag-style write-back",
+      "closedBarsChecked": 730,
+      "changedAfterClose": 37,
+      "changedPct": 5.07,
+      "pivotDepth": 12,
+      "window": 300,
+      "verdict": "the series repaints"
+    }
+  ],
+  "generatedAt": "2026-12-18T15:44:36.692Z",
+  "datasets": {},
+  "engineChecks": {
+    "note": "Measured on EURUSD 1H with the scripts named below; these are the facts the article relies on.",
+    "historyOffset": {
+      "check": "close[1] equals the previous bar close",
+      "matched": 517,
+      "mismatched": 0
+    },
+    "pivotSemantics": {
+      "check": "ta.pivothigh(high, 12, 12) marks the pivot bar at once, so piv[12] is non-empty 12 bars later",
+      "pivotBars": 11,
+      "lagsObserved": [
+        12
+      ]
+    },
+    "plotshapeOffset": {
+      "check": "the recorded marker lands on the bar where the condition is true, not on the offset bar",
+      "markerBars": 11,
+      "conditionBars": 11,
+      "markerEqualsCondition": true
+    },
+    "truncationBlindSpot": {
+      "check": "the plotted marker for pivot bar 367 is present in a 370-bar prefix, so the drawn script is causal under truncation; the port's buffer write for the same bar happens at bar 379, outside the prefix, and the truncation measure never reads that buffer",
+      "pivotBar": 367,
+      "cut": 370,
+      "confirmationBar": 379,
+      "markerSurvivesTruncation": true,
+      "portWritesBufferAt": 379,
+      "truncationMeasureReads": "plotted values only, not the script's internal buffer"
+    }
+  }
+}

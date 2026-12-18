@@ -1,0 +1,25 @@
+## causal control (SMA 12), EURUSD 1H
+1 plots over 518 bars
+cut 25% (129 bars): 118/118 shared values identical · labels 0 lines 0
+cut 50% (259 bars): 248/248 shared values identical · labels 0 lines 0
+cut 75% (388 bars): 377/377 shared values identical · labels 0 lines 0
+causal: every one of 743 shared values is identical when the future is removed
+## write-back script, EURUSD 1H
+3 plots over 518 bars
+cut 25% (129 bars): 376/376 shared values identical · labels 0 lines 0
+cut 50% (259 bars): 766/766 shared values identical · labels 0 lines 0
+cut 75% (388 bars): 1153/1153 shared values identical · labels 0 lines 0
+causal: every one of 2295 shared values is identical when the future is removed
+## write-back script, cut inside a confirmation gap
+3 plots over 518 bars
+cut 71% (370 bars): 1099/1099 shared values identical · labels 0 lines 0
+causal: every one of 1099 shared values is identical when the future is removed
+## SPY 1D both
+1 plots over 2514 bars
+cut 50% (1257 bars): 1246/1246 shared values identical · labels 0 lines 0
+cut 90% (2262 bars): 2251/2251 shared values identical · labels 0 lines 0
+causal: every one of 3497 shared values is identical when the future is removed
+3 plots over 2514 bars
+cut 50% (1257 bars): 3760/3760 shared values identical · labels 0 lines 0
+cut 90% (2262 bars): 6775/6775 shared values identical · labels 0 lines 0
+causal: every one of 10535 shared values is identical when the future is removed

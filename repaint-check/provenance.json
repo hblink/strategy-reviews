@@ -1,0 +1,78 @@
+{
+  "study": "RepaintCheck, ported from MetaTrader 5 to Pine",
+  "written": "2026-12-18",
+  "author": "Manus AI",
+  "source_tool": {
+    "title": "RepaintCheck: does an indicator change its values after the bar closes?",
+    "author": "Allan Aparece Ninal",
+    "page": "https://www.mql5.com/en/code/80718",
+    "download": "https://www.mql5.com/en/code/download/80718/RepaintCheck.mq5",
+    "downloaded": "2026-12-18",
+    "bytes": 11861,
+    "lines": 259,
+    "type": "MetaTrader 5 expert advisor, Strategy Tester only, never trades",
+    "quoted_from_page": {
+      "run": "EURUSD H1, July to October 2026, every tick",
+      "ticks": 2933976,
+      "closed_bars_checked": 1584,
+      "changed_zigzag": 345,
+      "changed_moving_average": 0,
+      "examples_kept": 20,
+      "default_window": 300
+    }
+  },
+  "port": {
+    "file": "pine/repaint-check.pine",
+    "dialect": "Pine v6, MarketView Terminal engine",
+    "modes": ["Moving average (control)", "ZigZag-style write-back"],
+    "inputs": { "length": 12, "window": 300, "tolerance": 1e-10, "examples": 20 },
+    "fidelity": {
+      "kept": ["store the value at the bar close", "re-read the last window closed bars on every later bar", "count each bar once, keep examples, print a verdict"],
+      "lost": [
+        "cannot read another script's buffer, so the buffer under test is built in the script",
+        "no tick stream, so an intra-bar flip is invisible",
+        "no file output, so the report is a table plus hidden plots"
+      ],
+      "not_modelled": [
+        "provisional last leg revision",
+        "erasure to EMPTY_VALUE",
+        "more than one buffer",
+        "non-default inputs"
+      ],
+      "engine_semantics_note": "ta.pivothigh(high,12,12) marks the pivot bar at once in this engine; the confirmation delay is written out explicitly so the retroactive write is modelled"
+    }
+  },
+  "data": {
+    "source": "MarketView Terminal market-data path (fetchTerminalSeries)",
+    "datasets": [
+      { "file": "eurusd_1h.json", "symbol": "EURUSD=X", "timeframe": "1H", "range": "2y", "bars": 518, "first": "2024-12-18", "last": "2026-12-18", "note": "Yahoo's hourly FX feed is sparse; 518 bars is what it holds for two years" },
+      { "file": "spy_1d.json", "symbol": "SPY", "timeframe": "1D", "range": "10y", "bars": 2514, "first": "2016-12-19", "last": "2026-12-18" },
+      { "file": "btcusd_1h.json", "symbol": "BTC-USD", "timeframe": "1H", "range": "2y", "bars": 731, "first": "2024-12-18", "last": "2026-12-18" }
+    ],
+    "not_committed": "bars are the terminal's data, not this repository's; rerun scripts/run-record.mjs after dumping them"
+  },
+  "cross_check": {
+    "tool": "marketview-terminal measure/causality.mjs (Chan's truncation test)",
+    "result": "every shared value identical on both scripts at every cut tried, including a cut inside a twelve-bar confirmation gap",
+    "numbers": { "control_eurusd": "743/743", "writeback_eurusd": "2295/2295", "writeback_gap_cut": "1099/1099", "control_spy": "3497/3497", "writeback_spy": "10535/10535" },
+    "explanation": "the truncation measure compares final values, and the retroactive write is present in both runs; the plotted marker is causal because this engine records plotshape points at the condition bar and does not move them for an offset"
+  },
+  "doctrine": {
+    "notebook": "Secrets of the Trading Pros",
+    "notebook_id": "a37e3fda-4f93-41f3-a357-b8c2fb794299",
+    "questions": 3,
+    "references": [31, 14, 37],
+    "cited": [
+      "Chan, Quantitative Trading, ch. 3 look-ahead bias p. 58",
+      "Chan, Quantitative Trading, ch. 3 truncation test pp. 58-59, example cutoff 60 p. 67",
+      "Lopez de Prado, Advances in Financial Machine Learning, ch. 11 seven sins p. 152",
+      "Lopez de Prado, Advances in Financial Machine Learning, ch. 14 PSR/DSR pp. 203-205"
+    ]
+  },
+  "audits": {
+    "model": "glm-5.4 via openai-proxy, reasoning_effort medium",
+    "passes": 2,
+    "defect_found": "first version stored a hard-coded zero as the value at the close, making the repaint verdict true by construction; fixed to read the buffer",
+    "findings_rejected_after_testing": "expected counts near the cut were the moving average's warm-up, not a hole in the comparison"
+  }
+}

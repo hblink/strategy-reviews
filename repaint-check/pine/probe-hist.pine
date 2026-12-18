@@ -1,0 +1,7 @@
+//@version=6
+indicator("probe history", overlay = true)
+piv = ta.pivothigh(high, 12, 12)
+plot(close[1], "close1", color = color.blue, display = display.none)
+plot(piv, "piv0", color = color.red, display = display.none)
+plot(piv[12], "piv12", color = color.green, display = display.none)
+plot(close, "close0", color = color.gray, display = display.none)

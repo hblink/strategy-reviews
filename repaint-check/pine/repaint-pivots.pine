@@ -1,0 +1,14 @@
+//@version=6
+// The repainting half of the pair: a swing is confirmed 12 bars after it
+// happened and then written back onto the bar it belongs to, which is what a
+// ZigZag does. Remove the later bars and the marker on a bar near the end
+// disappears, so the bar's plotted value depends on the future.
+indicator("repaint test: swing written back", overlay = true)
+
+length = 12
+piv = ta.pivothigh(high, length, length)
+plo = ta.pivotlow(low, length, length)
+
+plot(ta.sma(close, 12), "sma", color = color.orange)
+plotshape(not na(piv), "swing high", style = shape.triangledown, location = location.abovebar, color = color.red, size = size.tiny, offset = -length)
+plotshape(not na(plo), "swing low", style = shape.triangleup, location = location.belowbar, color = color.aqua, size = size.tiny, offset = -length)

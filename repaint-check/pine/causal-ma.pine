@@ -1,0 +1,5 @@
+//@version=6
+// Control for the engine's causality measure: a moving average of closed
+// prices cannot change when later bars are removed.
+indicator("causal control: SMA 12", overlay = true)
+plot(ta.sma(close, 12), "sma", color = color.orange)

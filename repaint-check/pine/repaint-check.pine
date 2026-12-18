@@ -1,0 +1,160 @@
+//@version=6
+// RepaintCheck, ported from MQL5 to the MarketView Terminal Pine dialect.
+//
+// Source: RepaintCheck.mq5 by Allan Ninal (mql5.com/en/code/80718), an MT5
+// Strategy Tester harness that answers one question: does an indicator change a
+// value on a bar after that bar has closed?
+//
+// The MT5 original reads an indicator buffer on the bar that has just closed,
+// stores the value with the bar's open time, then on every later tick re-reads
+// the last N closed bars and counts any bar whose value differs. It never
+// trades; it only measures.
+//
+// What this port keeps:
+//   1. on every closed bar it stores the buffer value a live read returns at
+//      that bar's close, keyed by the bar's index;
+//   2. on every later bar it re-reads the last `window` stored bars and
+//      compares them with what the buffer holds now;
+//   3. it counts each bar once, keeps the first `examples`, and prints a
+//      verdict.
+//
+// What it cannot keep, stated plainly so the numbers are not read as more than
+// they are:
+//   - MT5 reads another indicator's buffer. Pine cannot read another script's
+//     buffer, so the buffer under test is built in this script: a control
+//     (moving average) and a ZigZag-style buffer that writes a confirmed swing
+//     back onto the bar it belongs to.
+//   - MT5 runs on a tick stream. This engine runs on bars and re-runs the whole
+//     script per call, so "every later tick" becomes "every later bar". A value
+//     that changes and changes back inside one bar is invisible *here*; the MT5
+//     original re-reads every tick and would catch it.
+//   - MT5 writes a CSV to the common folder. Pine cannot write files, so the
+//     report is a table on the chart plus two hidden plots a runner can read.
+//   - Only the retroactive write-back is modelled. MT5's ZigZag also revises
+//     its provisional last leg as the leg extends, and erases values to
+//     EMPTY_VALUE; neither is reproduced here. The count below is therefore a
+//     lower bound on what a real ZigZag does, not a full description of it.
+//
+// Run it twice, once per mode. The control is the MT5 original's own smoke
+// test: a moving average of closed prices cannot change after the close, so a
+// non-zero count there means the bookkeeping is wrong, not the series.
+indicator("RepaintCheck demo (Pine port)", overlay = true)
+
+mode    = input.string("ZigZag-style write-back", "Buffer under test",
+     options = ["Moving average (control)", "ZigZag-style write-back"],
+     tooltip = "The control is the moving average the MT5 original uses as its smoke test. The write-back mode stores a confirmed swing onto the bar it belongs to, the way ZigZag fills its buffer.")
+length  = input.int(12, "MA length / pivot depth", minval = 2,
+     tooltip = "Moving average period in control mode; fractal depth in write-back mode. MT5's ZigZag ships with Depth 12.")
+window  = input.int(300, "Closed bars re-read each bar", minval = 10, maxval = 5000,
+     tooltip = "How far back each bar re-reads. More catches buffers that rewrite old bars; the run gets slower.")
+examples = input.int(20, "Changes kept as examples", minval = 0)
+tol      = input.float(1e-10, "Relative tolerance", minval = 0,
+     tooltip = "Rounding noise in the last digits is not a change. The MT5 original uses 1e-10 relative.")
+showMarks = input.bool(true, "Mark the bars where a change was caught")
+
+isWriteBack = mode == "ZigZag-style write-back"
+
+// --- the buffer under test -------------------------------------------------
+// One slot per bar, addressed by bar index. `na` means "no value here", which
+// stands in for MT5's EMPTY_VALUE; a swing price means the buffer holds it.
+var array<float> buffer = array.new<float>()
+array.push(buffer, na)
+
+ma  = ta.sma(close, length)
+piv = ta.pivothigh(high, length, length)
+plo = ta.pivotlow(low, length, length)
+
+// The confirmation delay is written out rather than inherited. In this engine
+// `ta.pivothigh(high, length, length)` marks the pivot bar at once (it tests a
+// trailing window), while TradingView confirms the same swing `length` bars
+// later. Emulating the delay explicitly is what makes the retroactive write
+// visible, and it is the delay the MT5 ZigZag has before it fills its buffer.
+delayedHigh = not na(piv[length])
+delayedLow  = not na(plo[length])
+if bar_index - length >= 0
+    if isWriteBack and delayedHigh
+        array.set(buffer, bar_index - length, piv[length])
+    if isWriteBack and delayedLow
+        array.set(buffer, bar_index - length, plo[length])
+
+// The value a live read returns at this bar's close: the moving average in
+// control mode, and in write-back mode the buffer as it stands, which is `na`
+// because a swing is only written `length` bars after the bar it belongs to.
+liveVal = isWriteBack ? array.get(buffer, bar_index) : ma
+
+// --- state ----------------------------------------------------------------
+var array<int>    barIdx   = array.new<int>()
+var array<float>  closeVal = array.new<float>()
+var array<bool>   counted  = array.new<bool>()
+var array<string> ex       = array.new<string>()
+var int barsSeen = 0
+var int changedBars = 0
+var bool caughtNow = false
+
+// --- step 1: store the value of the bar that has just closed ---------------
+if barstate.isconfirmed
+    barsSeen += 1
+    array.push(barIdx, bar_index)
+    array.push(closeVal, liveVal)
+    array.push(counted, false)
+
+// Value this bar holds now, when the whole series is known. The moving average
+// is read back through the engine's own history, not from the stored state, so
+// a bookkeeping bug shows up as a change rather than cancelling out.
+laterValue(int b) =>
+    isWriteBack ? (b < array.size(buffer) ? array.get(buffer, b) : na) : ma[bar_index - b]
+
+sameValue(float a, float b) =>
+    bool same = false
+    if na(a) and na(b)
+        same := true
+    else if not na(a) and not na(b)
+        diff = math.abs(a - b)
+        same := diff <= tol * math.max(1.0, math.max(math.abs(a), math.abs(b)))
+    same
+
+// --- step 2: re-read the closed bars and compare ---------------------------
+if array.size(barIdx) > 0
+    total = array.size(barIdx)
+    start = math.max(0, total - window)
+    for i = start to total - 1
+        if not array.get(counted, i)
+            b = array.get(barIdx, i)
+            off = bar_index - b
+            if off >= 0
+                later = laterValue(b)
+                stored = array.get(closeVal, i)
+                if not sameValue(stored, later)
+                    array.set(counted, i, true)
+                    changedBars += 1
+                    caughtNow := true
+                    if array.size(ex) < examples
+                        array.push(ex, str.format("{0}: stored {1}, now {2}, seen {3}", b, stored, later, bar_index))
+
+// --- step 3: the report ----------------------------------------------------
+verdict = array.size(barIdx) == 0 ? "no closed bar checked" : changedBars == 0 ? "no value changed after its bar closed" : "the buffer REPAINTS"
+
+var table box = table.new(position.top_right, 2, 4, bgcolor = color.new(color.black, 10), border_width = 1)
+if barstate.islast
+    table.cell(box, 0, 0, "RepaintCheck · " + mode, text_color = color.white, text_size = size.small)
+    table.cell(box, 1, 0, "", text_color = color.white, text_size = size.small)
+    table.cell(box, 0, 1, "closed bars checked", text_color = color.gray, text_size = size.small)
+    table.cell(box, 1, 1, str.tostring(array.size(barIdx)), text_color = color.white, text_size = size.small)
+    table.cell(box, 0, 2, "changed after the close", text_color = color.gray, text_size = size.small)
+    table.cell(box, 1, 2, str.tostring(changedBars), text_color = changedBars == 0 ? color.new(color.green, 0) : color.new(color.orange, 0), text_size = size.small)
+    table.cell(box, 0, 3, "verdict", text_color = color.gray, text_size = size.small)
+    table.cell(box, 1, 3, verdict, text_color = changedBars == 0 ? color.new(color.green, 0) : color.new(color.orange, 0), text_size = size.small)
+
+// --- picture ---------------------------------------------------------------
+// The tint sits on the bar at which a stored value stopped matching, which in
+// write-back mode is the confirmation bar, `length` bars after the swing.
+bgcolor(showMarks and caughtNow ? color.new(color.orange, 70) : na, title = "Change caught here")
+caughtNow := false
+
+plot(ma, "moving average", color = color.new(color.orange, 0), display = display.none)
+plotshape(isWriteBack and delayedHigh, "swing high", style = shape.triangledown, location = location.abovebar, color = color.new(color.red, 0), size = size.tiny, offset = -length)
+plotshape(isWriteBack and delayedLow, "swing low", style = shape.triangleup, location = location.belowbar, color = color.new(color.aqua, 0), size = size.tiny, offset = -length)
+
+// Counts a runner can read without parsing the table.
+plot(changedBars, "changed_bars", display = display.none)
+plot(barsSeen, "bars_checked", display = display.none)
