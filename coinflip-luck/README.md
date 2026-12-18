@@ -31,6 +31,18 @@ Read [paper.md](paper.md). This page is the index and the receipts.
    measured across each search's trials and the winner's own skew and kurtosis, no search of
    either coin survives deflation: 0 of 200 above 0.95, the highest 0.912. The winner's Sharpe
    (0.1425) sits below the deflated hurdle (0.1452) on average. See [comparison.md](comparison.md).
+6. **A spread makes the verdict more conservative, not less.** The rerun charges the commission
+   and no spread. Adding a spread and rerunning the same 200 searches of 500 passes at five
+   costs: the textbook bar stays at 200 of 200 everywhere, the luck bar falls 6.5% to 3.0% and
+   the Bonferroni bar 4.0% to 1.5% as the cost goes from 0.08 to 1.08 USD per round trip, and
+   the highest Deflated Sharpe Ratio falls 0.912 to 0.839 against a 0.95 bar. The caveat is
+   measured and retired. See [paper.md](paper.md) section 6.
+7. **The native engine cannot be read for its fills.** The MetaTrader 5 build the advisor ran
+   on (5.0.0.6390) is three binaries - terminal, compiler, tester agent - with the compiler
+   emitting EX5 only and the standard library shipped as source. Nothing in the static evidence
+   set decodes the tester's strings, so the article's reported tester settings are unverified in
+   both directions, and the port's fidelity claim stays the narrow one: same direction, same
+   bar. See [mt5-engine.md](mt5-engine.md).
 
 ## Files
 
@@ -56,6 +68,11 @@ Read [paper.md](paper.md). This page is the index and the receipts.
 | [coinflip-diagnostics.json](coinflip-diagnostics.json) | per-pass tail counts, skew, kurtosis, seed-order autocorrelation |
 | [fig2-compare.png](fig2-compare.png) | pass rates against the bars, with the rate each coin's own tail implies |
 | [doctrine-notebooklm.json](doctrine-notebooklm.json) | the question put to the notebook and its cited answer |
+| [coinflip_costs.py](coinflip_costs.py) | the same experiment at five costs, 0.08 to 1.08 USD per round trip, with the Deflated Sharpe per search |
+| [coinflip-costs.json](coinflip-costs.json) | the cost sweep: pass rates, per-pass t, winner's Sharpe, DSR at each cost |
+| [fig3-costs.png](fig3-costs.png) | pass rates and the highest DSR against the cost |
+| [make_cost_figure.py](make_cost_figure.py) | builds the figure |
+| [mt5-engine.md](mt5-engine.md) | the MetaTrader 5 build behind the advisor: what the evidence set shows, and what it does not |
 | [review-glm-5.4.md](review-glm-5.4.md) | the independent consistency review that removed two claims |
 | [bars-gold-1h.json.gz](bars-gold-1h.json.gz) | 11,465 hourly GC=F bars, 2024-12-17 to 2026-10-28 |
 | [provenance.json](provenance.json) | SHA-256 of every file, engine commit, PineTS version, sources |
@@ -72,6 +89,8 @@ python3 make_coinflip_figures.py
 python3 coinflip_engine_grid.py --seeds 1-60
 python3 coinflip_compare.py
 python3 make_compare_figure.py
+python3 coinflip_costs.py --costs 0.08,0.28,0.38,0.58,1.08
+python3 make_cost_figure.py
 ```
 
 `run_coinflip.mjs` imports `evaluatePine` from a marketview-terminal checkout at commit

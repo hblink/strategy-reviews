@@ -111,9 +111,9 @@ passes, entries at bars 0, 24, 48, ... at the bar open, one dollar per dollar of
 
 The headline reproduces: every search of 500 luck-only passes clears 1.96, the luck bar lets
 a few percent through, and the Bonferroni correction fewer still. The residual difference is
-what a different instrument, a shorter window, no spread term and a different cost model
-should produce; the intervals for the luck bar do not overlap, the intervals for Bonferroni
-do.
+what a different instrument, a shorter window and a different cost model should produce; the
+intervals for the luck bar do not overlap, the intervals for Bonferroni do. Section 6 puts a
+number on the spread term that this section leaves out.
 
 The same experiment with the plain Lehmer coin gives a different and less comfortable answer:
 
@@ -140,7 +140,52 @@ faithful one, and it is the one whose pass rates reproduce the article. The reru
 grid with the exact port, the side-by-side table, and the Deflated Sharpe check are in
 [comparison.md](comparison.md).
 
-## 6. What the conversion cost
+## 6. Cost, and what a spread does
+
+The rerun charges 0.08 USD per round trip, which is the article's commission and nothing else.
+The article's tester also carried the symbol's spread, so "no spread term" has been a live
+caveat on this study since it was written. `coinflip_costs.py` measures the caveat instead of
+repeating it: the same bars, the same coin, the same 200 searches of 500 passes, one number
+changed. 0.01 lot of gold is one troy ounce, so a dollar of cost per round trip is a dollar
+per ounce crossed - 0.20 to 0.35 is an ordinary spot XAUUSD spread, 1.00 is a news print.
+
+![Pass rates and the deflated Sharpe against the cost](fig3-costs.png)
+
+| cost, USD per round trip | what it is | t = 1.96 | luck bar 3.53 | Bonferroni 3.72 | per-pass t mean | best t, median | winner's Sharpe, median | highest DSR |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.08 | commission only, this study's model | 200 of 200, 100.0% | 13, 6.5% | 8, 4.0% | -0.02 | 2.95 | 0.1402 | 0.912 |
+| 0.28 | commission + 0.20 spread | 200, 100.0% | 12, 6.0% | 7, 3.5% | -0.08 | 2.89 | 0.1373 | 0.900 |
+| 0.38 | commission + 0.30 spread | 200, 100.0% | 9, 4.5% | 6, 3.0% | -0.11 | 2.86 | 0.1359 | 0.893 |
+| 0.58 | commission + 0.50 spread | 200, 100.0% | 8, 4.0% | 6, 3.0% | -0.17 | 2.80 | 0.1330 | 0.879 |
+| 1.08 | commission + 1.00 spread, a news print | 200, 100.0% | 6, 3.0% | 3, 1.5% | -0.32 | 2.65 | 0.1258 | 0.839 |
+
+Every rule moves the same way, and the mechanism is arithmetic rather than market behaviour: a
+constant cost subtracts the same amount from every pass, so the dispersion of the per-pass P&L
+does not move at all (its standard deviation is 1.002 in t units in every row) and only the
+mean shifts, by cost times sqrt(443) over the P&L's own standard deviation. One ounce of gold
+moves about 70 USD over the 24-hour hold, so a dollar of cost per round trip costs 0.30 of t,
+which is exactly the column above: -0.02 at the commission, -0.32 at a news print.
+
+What that settles. The headline survives a spread four times ordinary - the textbook bar is
+still cleared by all 200 searches at every cost, because the best of 500 luck-only passes sits
+around t = 2.6 to 3.0 and the bar is 1.96. The two honest bars get harder, not easier, so the
+study's verdict was already the conservative one, and the caveat can be retired: cost cannot
+manufacture the pass rates, only suppress them. Profitability moves the other way and is now
+quantified: the best winner's Sharpe falls from 0.206 to 0.192 while the deflated hurdle stays
+at 0.145, so cost widens a gap the doctrine had already closed against the advisor.
+
+One coincidence worth naming without claiming it. The rerun's 6.5% and 4.0% against the
+article's 4.5% and 1.5% is the size of the cost term: at a 0.5 to 1.0 USD spread the rerun
+prints the article's own rates. That does not establish what the article's tester charged - the
+instrument and window differ too, and [mt5-engine.md](mt5-engine.md) shows why the tester's
+settings cannot be read out of the shipped binary - but it means the residual difference is the
+size of a cost, not a mystery.
+
+Not modelled, in either row: slippage beyond the quoted spread, and the swap or financing on a
+position held overnight. For a 24-hour hold the swap is the next term, and it is a broker
+schedule, not a number this study can pick.
+
+## 7. What the conversion cost
 
 | Advisor | Port | Cost |
 | --- | --- | --- |
@@ -154,7 +199,7 @@ inside the trading logic, no terminal globals, no timers, no DLLs. That is why t
 exact where the ZoneRecovery and Tokyo-fix conversions in the [MQL5 study](../mql5-to-pine/)
 were not: this program is a state machine over bars, and Pine is a state machine over bars.
 
-## 7. Reproducing
+## 8. Reproducing
 
 ```bash
 python3 coinflip_reference.py 1 11465 24 --json out/ref.json     # the advisor's sequence
@@ -162,7 +207,9 @@ node run_coinflip.mjs CoinFlip.splitmix64.pine data/gold-1h.json 1 24 out/pine.j
 python3 coinflip_parity.py --seeds 1,2,7                          # the table in section 4
 python3 coinflip_luck.py --seeds 500 --searches 200               # the table in section 5
 python3 coinflip_luck.py --seeds 500 --searches 200 --rng lcg     # the plain coin
+python3 coinflip_costs.py                                        # the cost sweep in section 6
 python3 make_coinflip_figures.py
+python3 make_cost_figure.py
 ```
 
 The bars are `bars-gold-1h.json.gz`, 11,465 hourly GC=F bars from Yahoo Finance, trimmed to

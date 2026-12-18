@@ -1,6 +1,6 @@
 {
   "study": "coinflip-luck",
-  "written": "2026-12-17T15:18:38+00:00",
+  "written": "2026-12-18T10:15:33+00:00",
   "source_code": {
     "url": "https://www.mql5.com/en/code/81034",
     "author": "Robit Napit",
@@ -22,8 +22,8 @@
       "sha256": "7c01864a301211d13381a2f2806fa1bee4746be853cccc35de00693491375434"
     },
     "README.md": {
-      "bytes": 6287,
-      "sha256": "43d5832edbb75f64ac3a148d79431336ba7ab990dbd22f1f5d771c3f14d017c0"
+      "bytes": 7976,
+      "sha256": "77061930a53570d3ca8db10a942234bd424c411074572f08ddee969403685a68"
     },
     "bars-gold-1h.json.gz": {
       "bytes": 177673,
@@ -32,6 +32,10 @@
     "coinflip-compare.json": {
       "bytes": 6558,
       "sha256": "fc1bbc906cd9641e9c160fbaa42560f0733f5473dad3819db6393c3d3317583d"
+    },
+    "coinflip-costs.json": {
+      "bytes": 21256,
+      "sha256": "b897fc8b03ea5af970928ec54cf8a2581cca72c38a16b89865f618d4e207a645"
     },
     "coinflip-diagnostics.json": {
       "bytes": 1007,
@@ -52,6 +56,10 @@
     "coinflip_compare.py": {
       "bytes": 10433,
       "sha256": "d03edbdfa885cbe0383ee95a8a5d3af11c7317d900684191b333384fa950276e"
+    },
+    "coinflip_costs.py": {
+      "bytes": 8225,
+      "sha256": "7f4db084ef2943e9a4194b452da20902c5f46ca52dc683da0a3eff98435487e8"
     },
     "coinflip_engine_grid.py": {
       "bytes": 3928,
@@ -89,6 +97,10 @@
       "bytes": 116674,
       "sha256": "ff3d4ee09013f6e55252881de04d45177d0860580282db0cb2cfa00e90714758"
     },
+    "fig3-costs.png": {
+      "bytes": 153094,
+      "sha256": "79c9fa9b31c7c1698b39a8d6881f29d3ab5d44e76f0aa4724d103ee65aa47ba6"
+    },
     "make_coinflip_figures.py": {
       "bytes": 3132,
       "sha256": "c0e04435041eb5065711302e38e663c40de0ba49ee01df258cdbc38cf494c3e8"
@@ -97,9 +109,17 @@
       "bytes": 2582,
       "sha256": "5458897e28450926516d4faefbb42c9ba5ea40368cb35124eaa166a4f3992ee4"
     },
+    "make_cost_figure.py": {
+      "bytes": 3047,
+      "sha256": "5fd0c823fe5c5ea3e2b6d900f8c79b770c86fa6eae6ef55feb63ac5f7e630abc"
+    },
+    "mt5-engine.md": {
+      "bytes": 4102,
+      "sha256": "4a8de284df0e6cd46ac22ef1fc1cace5441d8d36a42b75a096f31b36280bc0e2"
+    },
     "paper.md": {
-      "bytes": 9951,
-      "sha256": "77852a773351f08f5098f096e8c1b803def23975c9502438c7de3bff14e6dc81"
+      "bytes": 13483,
+      "sha256": "6ed04cfa8ee595285f36779f454df5c54c6810c662199908bf982dc97aec7949"
     },
     "review-glm-5.4.md": {
       "bytes": 4808,
@@ -121,8 +141,8 @@
   "pine_engine": {
     "repository": "marketview-terminal",
     "path": "/home/ubuntu/marketview-terminal",
-    "commit": "434ae82b4f7a558eba5b9d95caa2e41e17fe887f",
-    "committed": "2026-12-15T20:34:33+01:00",
+    "commit": "891da793aa028783463ac6cb92f59052bc6b1ad2",
+    "committed": "2026-12-18T09:58:10+00:00",
     "pinets_version": "0.13.1",
     "entry_point": "server/pine.mjs, evaluatePine",
     "harness": "run_coinflip.mjs, allowStrategy=true, inputs {seedIn, holdIn}"
