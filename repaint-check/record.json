@@ -169,5 +169,76 @@
       "portWritesBufferAt": 379,
       "truncationMeasureReads": "plotted values only, not the script's internal buffer"
     }
+  },
+  "guardedRerun": {
+    "when": "2026-12-18",
+    "why": "the skill's new guardrail rule: plot the stored value so a runner can refuse a hard-coded control",
+    "plan": "guards/plan.json",
+    "runs": "guards/runs.json",
+    "runner": "indicator-port-review/scripts/pine_batch.mjs (skill, self-tested)",
+    "guards": {
+      "storedPlot": "buffer_stored",
+      "controlVariant": "control"
+    },
+    "outcome": {
+      "exit": 0,
+      "guardsFired": 0,
+      "numbersIdenticalToUnguardedRun": true
+    },
+    "storedValueEvidence": [
+      {
+        "dataset": "EURUSD 1H",
+        "variant": "control",
+        "storedValues": 507,
+        "distinctStoredValues": 507,
+        "note": "a constant here is the defect the guard exists to catch"
+      },
+      {
+        "dataset": "EURUSD 1H",
+        "variant": "writeback",
+        "storedValues": 0,
+        "distinctStoredValues": 0,
+        "note": "empty at the close, so the engine records no points: the swing arrives length bars later, which is the finding"
+      },
+      {
+        "dataset": "SPY 1D",
+        "variant": "control",
+        "storedValues": 2503,
+        "distinctStoredValues": 2497,
+        "note": "a constant here is the defect the guard exists to catch"
+      },
+      {
+        "dataset": "SPY 1D",
+        "variant": "writeback",
+        "storedValues": 0,
+        "distinctStoredValues": 0,
+        "note": "empty at the close, so the engine records no points: the swing arrives length bars later, which is the finding"
+      },
+      {
+        "dataset": "BTCUSD 1H",
+        "variant": "control",
+        "storedValues": 720,
+        "distinctStoredValues": 720,
+        "note": "a constant here is the defect the guard exists to catch"
+      },
+      {
+        "dataset": "BTCUSD 1H",
+        "variant": "writeback",
+        "storedValues": 0,
+        "distinctStoredValues": 0,
+        "note": "empty at the close, so the engine records no points: the swing arrives length bars later, which is the finding"
+      }
+    ],
+    "defectCheck": {
+      "file": "the same port with liveVal hard-coded to 0.0 in control mode",
+      "log": "guards/defect-run.log",
+      "exit": 3,
+      "guardsFired": 3,
+      "meaning": "the guard that the first version of this port could have defeated now refuses the run on every dataset"
+    },
+    "plotVisibility": {
+      "buffer_stored": "the value written at each close; varies in control mode, empty in write-back mode",
+      "buffer_now": "not plotted: a per-bar read of the current slot is empty by construction, because a write lands on an older bar and the engine records a plot where it is evaluated"
+    }
   }
 }

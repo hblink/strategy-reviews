@@ -1,0 +1,11 @@
+EURUSD 1H control: ok 518 bars, 7 plots
+EURUSD 1H writeback: ok 518 bars, 6 plots
+SPY 1D control: ok 2514 bars, 7 plots
+SPY 1D writeback: ok 2514 bars, 6 plots
+BTCUSD 1H control: ok 731 bars, 7 plots
+BTCUSD 1H writeback: ok 731 bars, 6 plots
+GUARD: [constant-control] control 'buffer_stored' is constant at 0 across 518 bars on EURUSD 1H: a hard-coded value, not a buffer read (if this plot is a counter rather than the stored value, nominate the buffer plot instead)
+GUARD: [constant-control] control 'buffer_stored' is constant at 0 across 2514 bars on SPY 1D: a hard-coded value, not a buffer read (if this plot is a counter rather than the stored value, nominate the buffer plot instead)
+GUARD: [constant-control] control 'buffer_stored' is constant at 0 across 731 bars on BTCUSD 1H: a hard-coded value, not a buffer read (if this plot is a counter rather than the stored value, nominate the buffer plot instead)
+wrote /tmp/runs-defect.json: 6 runs, 0 failed, 3 guard(s) fired
+REFUSING the comparison: fix the guardrail failures above before measuring.

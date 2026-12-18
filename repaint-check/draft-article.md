@@ -24,7 +24,7 @@ The three steps survive intact: store the value at the close, re-read the stored
 
 **There is no tick stream.** The MT5 original re-reads on every tick, so a value that changes and changes back inside one bar is still caught, because the first differing tick sets the flag permanently. The port re-reads on every later bar, so an intra-bar flip is invisible to it. That is a loss of resolution, not a cosmetic one.
 
-**There is no file to write.** The report is a table on the chart plus two hidden series a runner can read, instead of a CSV in the terminal's common folder.
+**There is no file to write.** The report is a table on the chart plus three hidden series a runner can read, instead of a CSV in the terminal's common folder.
 
 One more difference changes what the test means. In the engine I used, `ta.pivothigh(high, 12, 12)` marks the pivot bar at once, because it tests a trailing window; TradingView confirms the same swing twelve bars later. The port writes that confirmation delay out explicitly, which is also the delay MT5's ZigZag has before it fills its buffer. The result is a faithful test of the mechanism, not a bit-identical copy of the original.
 
@@ -78,6 +78,8 @@ That is the practical difference. Truncation tests whether a program can reach t
 ## The audit I ran on my own port
 
 Before publishing any of this I had a second model read the MQL5 source and the Pine port side by side and list every place they diverge. It found one that mattered. In my first version the write-back mode stored a hard-coded zero as the value at the close, so the verdict "the buffer repaints" was true by construction: the test could not have said anything else. The fix was to store a real read of the buffer at that moment, which is empty then and holds the swing later.
+
+That fix is now enforced rather than remembered. The port plots the value it stored at each close under a fixed name, and the runner that produced the table above refuses to report a comparison when that plot is constant across bars: a hard-coded value announces itself as one number repeated five hundred times. The same runner rejects a variant whose input silently failed to apply, and two variants that produce the same stored series. I tested it against the defect it exists for. The correct port passes with no guard fired and every number in the table unchanged. The same file with `0.0` put back trips the guard on all three datasets and exits without reporting anything. What the control stores is 507 distinct prices on EURUSD, not one number written 517 times, and in write-back mode that plot is empty at every close, because that is when the swing is not yet in the buffer.
 
 The same audit made me drop a sentence about the engine's `pivothigh` that I had written from memory and could not verify, and reword three claims that were stronger than the evidence. Two of its findings I rejected after testing them: the counts it expected near the cut were an artefact of the moving average's warm-up, not a hole in the comparison.
 

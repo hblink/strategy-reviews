@@ -24,10 +24,22 @@
   "port": {
     "file": "pine/repaint-check.pine",
     "dialect": "Pine v6, MarketView Terminal engine",
-    "modes": ["Moving average (control)", "ZigZag-style write-back"],
-    "inputs": { "length": 12, "window": 300, "tolerance": 1e-10, "examples": 20 },
+    "modes": [
+      "Moving average (control)",
+      "ZigZag-style write-back"
+    ],
+    "inputs": {
+      "length": 12,
+      "window": 300,
+      "tolerance": 1e-10,
+      "examples": 20
+    },
     "fidelity": {
-      "kept": ["store the value at the bar close", "re-read the last window closed bars on every later bar", "count each bar once, keep examples, print a verdict"],
+      "kept": [
+        "store the value at the bar close",
+        "re-read the last window closed bars on every later bar",
+        "count each bar once, keep examples, print a verdict"
+      ],
       "lost": [
         "cannot read another script's buffer, so the buffer under test is built in the script",
         "no tick stream, so an intra-bar flip is invisible",
@@ -45,23 +57,58 @@
   "data": {
     "source": "MarketView Terminal market-data path (fetchTerminalSeries)",
     "datasets": [
-      { "file": "eurusd_1h.json", "symbol": "EURUSD=X", "timeframe": "1H", "range": "2y", "bars": 518, "first": "2024-12-18", "last": "2026-12-18", "note": "Yahoo's hourly FX feed is sparse; 518 bars is what it holds for two years" },
-      { "file": "spy_1d.json", "symbol": "SPY", "timeframe": "1D", "range": "10y", "bars": 2514, "first": "2016-12-19", "last": "2026-12-18" },
-      { "file": "btcusd_1h.json", "symbol": "BTC-USD", "timeframe": "1H", "range": "2y", "bars": 731, "first": "2024-12-18", "last": "2026-12-18" }
+      {
+        "file": "eurusd_1h.json",
+        "symbol": "EURUSD=X",
+        "timeframe": "1H",
+        "range": "2y",
+        "bars": 518,
+        "first": "2024-12-18",
+        "last": "2026-12-18",
+        "note": "Yahoo's hourly FX feed is sparse; 518 bars is what it holds for two years"
+      },
+      {
+        "file": "spy_1d.json",
+        "symbol": "SPY",
+        "timeframe": "1D",
+        "range": "10y",
+        "bars": 2514,
+        "first": "2016-12-19",
+        "last": "2026-12-18"
+      },
+      {
+        "file": "btcusd_1h.json",
+        "symbol": "BTC-USD",
+        "timeframe": "1H",
+        "range": "2y",
+        "bars": 731,
+        "first": "2024-12-18",
+        "last": "2026-12-18"
+      }
     ],
     "not_committed": "bars are the terminal's data, not this repository's; rerun scripts/run-record.mjs after dumping them"
   },
   "cross_check": {
     "tool": "marketview-terminal measure/causality.mjs (Chan's truncation test)",
     "result": "every shared value identical on both scripts at every cut tried, including a cut inside a twelve-bar confirmation gap",
-    "numbers": { "control_eurusd": "743/743", "writeback_eurusd": "2295/2295", "writeback_gap_cut": "1099/1099", "control_spy": "3497/3497", "writeback_spy": "10535/10535" },
+    "numbers": {
+      "control_eurusd": "743/743",
+      "writeback_eurusd": "2295/2295",
+      "writeback_gap_cut": "1099/1099",
+      "control_spy": "3497/3497",
+      "writeback_spy": "10535/10535"
+    },
     "explanation": "the truncation measure compares final values, and the retroactive write is present in both runs; the plotted marker is causal because this engine records plotshape points at the condition bar and does not move them for an offset"
   },
   "doctrine": {
     "notebook": "Secrets of the Trading Pros",
     "notebook_id": "a37e3fda-4f93-41f3-a357-b8c2fb794299",
     "questions": 3,
-    "references": [31, 14, 37],
+    "references": [
+      31,
+      14,
+      37
+    ],
     "cited": [
       "Chan, Quantitative Trading, ch. 3 look-ahead bias p. 58",
       "Chan, Quantitative Trading, ch. 3 truncation test pp. 58-59, example cutoff 60 p. 67",
@@ -74,5 +121,16 @@
     "passes": 2,
     "defect_found": "first version stored a hard-coded zero as the value at the close, making the repaint verdict true by construction; fixed to read the buffer",
     "findings_rejected_after_testing": "expected counts near the cut were the moving average's warm-up, not a hole in the comparison"
+  },
+  "guards": {
+    "added": "2026-12-18",
+    "rule": "the control must plot the value it stored, and a runner must refuse a constant one",
+    "port_change": "pine/repaint-check.pine plots `buffer_stored` (the stored value) under display.none",
+    "guard_result": "0 guards fired on the correct port; 3 on the hard-coded variant, exit 3",
+    "files": [
+      "guards/plan.json",
+      "guards/runs.json",
+      "guards/defect-run.log"
+    ]
   }
 }

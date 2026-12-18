@@ -1,0 +1,12 @@
+{
+  "datasets": [
+    {"file": "data/eurusd_1h.json", "symbol": "EURUSD", "timeframe": "1H"},
+    {"file": "data/spy_1d.json",   "symbol": "SPY",    "timeframe": "1D"},
+    {"file": "data/btcusd_1h.json","symbol": "BTCUSD", "timeframe": "1H"}
+  ],
+  "variants": [
+    {"name": "control",   "inputs": {"mode": "Moving average (control)"}},
+    {"name": "writeback", "inputs": {"mode": "ZigZag-style write-back"}}
+  ],
+  "guards": {"storedPlot": "buffer_stored", "controlVariant": "control"}
+}

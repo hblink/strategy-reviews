@@ -34,13 +34,42 @@ would add changes. It also tests one buffer, with default inputs, on bars rather
 than ticks, and it cannot read another script's buffer, so the buffer under test
 is built in the script.
 
+## The guarded re-run
+
+The first version of this port could have reported a perfect zero without
+reading anything: its control returned a hard-coded `0.0`, and only a code audit
+caught it. The port now plots the value it stored at each close under the fixed
+title `buffer_stored` (hidden from the chart, recorded by the engine), and the
+runner refuses a comparison it cannot justify:
+
+| guard | what it refuses |
+|---|---|
+| `input-override` | a variant whose input value matched no option, so the engine kept the default and the "control" re-ran the treatment |
+| `constant-control` | a control whose stored plot never varies — a hard-coded value, not a buffer read |
+| `identical-variants` | two variants with the same stored series, which is what an ignored mode input looks like |
+
+Re-run on 2026-12-18 with `guards/plan.json`: **exit 0, no guard fired, and every
+number in the table above reproduced exactly** (0/517, 23/517, 0/2,513, 107/2,513,
+0/730, 37/730). The control's stored plot holds 507 values on EURUSD 1H and 507 of
+them are distinct (2,503 and 2,497 on SPY, 720 and 720 on BTCUSD), so the zero is a
+property of a moving average's buffer rather than a constant the script chose.
+In write-back mode that plot holds nothing at all: at each bar's close the swing is
+not yet in the buffer, which is the mechanism stated as a series.
+
+The guard is then tested against the defect it exists for. Putting `0.0` back into
+control mode makes it fire on all three datasets and exit 3, refusing to report a
+comparison (`guards/defect-run.log`). The runner's own guardrails are self-tested
+before use: `node scripts/selftest.mjs` in the `indicator-port-review` skill runs a
+correct port, a mistyped variant, a hard-coded control, an ignored mode, a missing
+stored plot and an HTML download, and fails if any of them passes silently.
+
 ## What the port cannot carry
 
 | MT5 original | port | consequence |
 |---|---|---|
 | `iCustom` handle to any indicator | buffer built in the script | the port demonstrates the mechanism, it does not audit an arbitrary indicator |
 | re-read on every tick | re-read on every later bar | an intra-bar flip is invisible here, though the original catches it |
-| CSV in the terminal's common folder | table on the chart plus two hidden plots | nothing is written to disk |
+| CSV in the terminal's common folder | table on the chart plus three hidden plots | nothing is written to disk |
 
 ## The two methods disagree, and both are right
 
@@ -92,6 +121,8 @@ a hole in the comparison.
 | `pine/repaint-check.pine` | the port: control mode and ZigZag-style write-back mode |
 | `pine/repaint-pivots.pine`, `pine/causal-ma.pine` | the pair the truncation measure runs on |
 | `pine/probe-hist.pine` | the probe behind `engineChecks` (history offsets, pivot semantics) |
+| `guards/plan.json`, `guards/runs.json` | the guarded re-run: plan with its `guards` block, and the plots it read |
+| `guards/defect-run.log` | the same port with a hard-coded control, refused by the guard on all three datasets |
 | `record.json` | every number in the write-up, plus the engine checks and the quoted source figures |
 | `record-table.md` | the same table as above, generated |
 | `causality-runs.txt` | the truncation measure's output, verbatim |
@@ -108,6 +139,9 @@ export MV_TERMINAL=/path/to/marketview-terminal
 node scripts/run-record.mjs      # both modes over the three datasets -> record.json
 node scripts/engine-checks.mjs   # the four engine facts -> record.json
 node scripts/make_summary_chart.mjs
+# the guarded re-run, from the skill's runner:
+node ~/skills/indicator-port-review/scripts/pine_batch.mjs \
+  --plan guards/plan.json --pine pine/repaint-check.pine --out guards/runs.json
 cd "$MV_TERMINAL" && node measure/causality.mjs \
   ../repaint-check/pine/repaint-pivots.pine ../repaint-check/data/eurusd_1h.json 1H 0.7143
 ```

@@ -158,3 +158,21 @@ plotshape(isWriteBack and delayedLow, "swing low", style = shape.triangleup, loc
 // Counts a runner can read without parsing the table.
 plot(changedBars, "changed_bars", display = display.none)
 plot(barsSeen, "bars_checked", display = display.none)
+
+// The stored value itself, so the control can be guarded rather than trusted.
+//
+// `buffer_stored` is what the harness wrote at each bar's close — the value a
+// repaint test compares against later reads. In control mode that is the moving
+// average, one value per bar; a hard-coded constant here is exactly the defect
+// that made the first version of this port's zero true by construction, and a
+// runner can now refuse the run instead of reading the code to find it. In
+// write-back mode it is `na` on most bars, because a swing is not in the buffer
+// at its own close: it arrives `length` bars later, which is the finding.
+//
+// A per-bar "buffer as it stands now" plot cannot show the write-back: the
+// engine records a plot value on the bar where it is evaluated, and a write
+// lands on an older slot, so `array.get(buffer, bar_index)` is empty at every
+// bar by construction. That is the same blindness the truncation test has, and
+// it is why the retroactive write is visible here as the swing markers and the
+// changed count rather than as a picture of the buffer.
+plot(liveVal, "buffer_stored", display = display.none)
