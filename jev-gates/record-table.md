@@ -50,3 +50,15 @@ Decision **hold**: the read's buy is overridden, and the datum that would settle
 | admission | 7,709 | 80 |
 | conformance | 12,554 | 890 |
 | verdict | 9,586 | 86 |
+
+## Escalation band
+
+| Figure | Asserted | Derivable | Decision |
+|---|---|---|---|
+| $9,321.2m trailing revenue | 0.96 | 0.78 | passes |
+| $550m bull-case trigger | 0.03 | 0.67 | threshold, not a claim |
+| $2,940m free cash flow, invented | 0.89 | 0.11 | retry |
+| $11,480m revenue, invented | 0.89 | 0.39 | flagged for a human |
+
+An asserted figure below 0.50 derivability is never silently passed; between 0.30 and 0.50 it is
+flagged with its index, and at or below 0.30 the read is retried.

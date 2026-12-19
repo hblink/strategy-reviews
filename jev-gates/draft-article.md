@@ -52,6 +52,32 @@ The fix was not a better prompt. It was moving the checkable part into Python: e
 
 Three smaller failures were mine, and worth naming because they are the kind you only find by testing the test: the number parser read `9M26` as nine million and a heading `1. B` as a billion, because it matched units case-insensitively; the residue list was capped at exactly the clean count, which hid the injected figures behind the cap; and a percentage-only match let an invented revenue collide with a meaningless quotient until I removed ratio pairs from the matcher.
 
+## One figure, three outcomes
+
+Take the trailing revenue in the read: $9,321.2m. Python fails it. The pack stores no
+twelve-month field at all — only fiscal-year rows and an interleaved quarterly series — so the
+number is not in the facts. It is a derivation: fiscal 2025 of $8,086.4m, plus nine months of
+2026 at $7,198.1m, minus nine months of 2025 at $5,963.3m. A matcher comparing strings cannot
+know that, so the figure drops into the residue and Jev is asked two things about it: is it
+asserted as a fact, and can it be derived from the supplied figures.
+
+| Figure | Asserted as fact | Derivable from the facts | Outcome |
+|---|---|---|---|
+| $9,321.2m, trailing revenue | 0.96 | 0.78 | passes |
+| $550m, the read's own bull-case trigger | 0.03 | 0.67 | not a claim: a threshold it set for itself |
+| $2,940m free cash flow, invented in the self-test | 0.89 | 0.11 | retry, reported as figure #20 |
+| $11,480m revenue, invented in the same test | 0.89 | 0.39 | flagged, not vetoed: a middle value goes to a human |
+
+The last row is the rule working rather than the model being clever. 0.39 is neither a pass nor a
+veto, so the gate escalates it and names the figure to check, instead of a paragraph asserting
+that the whole analysis is suspect. Two invented numbers, one refused outright and one sent for
+review, and the real number the matcher could not see passed because it was derivable.
+
+Compare that with the prose version, which is what this pipeline used to run. Asked whether the
+same read stated anything unsupported, the model answered 0.78 for fabrication — a verdict on
+the document, with nothing to check and no way to appeal. The gate gives the veto an index, two
+numbers, and a rule in the file.
+
 ## What stays human
 
 Period anchoring is flagged, never vetoed. A deliberately fiscal-year-anchored read scored 0.21 on that question. A small model cannot reliably separate "the fiscal year used as if current" from "the fiscal year correctly labelled", and a veto that fires at random is worse than a flag. That failure mode still needs a person reading the first stage.

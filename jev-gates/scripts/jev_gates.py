@@ -225,17 +225,22 @@ def decide_conformance(a):
     period = a["wrong_period"]["noul"]
     over = a["stance_overreach"]["noul"]
     limits = a.get("names_limits", {}).get("noul", 1.0)
-    invented = []
+    invented, ambiguous = [], []
     for k, v in a.items():
         if not k.startswith("asserted_") or v["noul"] < YES:
             continue
         i = k.split("_")[1]
         deriv = a.get(f"derivable_{i}", {}).get("noul", 1.0)
         if deriv <= NO:
-            invented.append((i, deriv))
+            invented.append(i)
+        elif deriv < 0.50:
+            ambiguous.append(i)
     if invented:
         return "retry", f"{len(invented)} asserted figure(s) are not derivable from the pack " \
-                        f"(figure #{', #'.join(i for i, _ in invented[:4])})"
+                        f"(figure #{', #'.join(invented[:4])})"
+    if ambiguous:
+        return "proceed_flagged", f"figure(s) #{', #'.join(ambiguous[:4])} are asserted but " \
+                                   "only ambiguously derivable: a human should check the arithmetic"
     if period >= YES:
         return "retry", f"anchored on the wrong period ({period:.2f})"
     if over >= YES and limits < NO:

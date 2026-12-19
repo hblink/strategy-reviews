@@ -297,7 +297,8 @@
  "knownLimits": [
   "Jev judges derivability, it does not redo the arithmetic: a plausible wrong sum passes",
   "period anchoring is flagged, never vetoed: a small model cannot separate 'FY used as current' from 'FY correctly labelled'",
-  "cost is billed in tokens, no public price list; roughly 8-13k input tokens per gate, ~30k for the set"
+  "cost is billed in tokens, no public price list; roughly 8-13k input tokens per gate, ~30k for the set",
+  "an asserted figure whose derivability lands between 0.30 and 0.50 is flagged for a human, not vetoed: the invented $11,480m scored 0.39 and went to review while the invented $2,940m scored 0.11 and forced a retry"
  ],
  "files": {
   "scripts": [
@@ -312,6 +313,32 @@
   ],
   "figures": [
    "figures/cost-per-pass.png"
+  ]
+ },
+ "workedExample": {
+  "figure": "$9,321.2m trailing revenue",
+  "asserted": 0.96,
+  "derivable": 0.78,
+  "outcome": "passes",
+  "contrast": [
+   {
+    "figure": "$550m bull trigger",
+    "asserted": 0.03,
+    "derivable": 0.67,
+    "outcome": "threshold, not a claim"
+   },
+   {
+    "figure": "$2,940m FCF (invented)",
+    "asserted": 0.89,
+    "derivable": 0.11,
+    "outcome": "retry, figure #20"
+   },
+   {
+    "figure": "$11,480m revenue (invented)",
+    "asserted": 0.89,
+    "derivable": 0.39,
+    "outcome": "flagged for review"
+   }
   ]
  }
 }
