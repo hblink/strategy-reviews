@@ -1,0 +1,193 @@
+{
+ "gate": "conformance",
+ "answers": {
+  "wrong_period": {
+   "type": "noul",
+   "noul": 0.08
+  },
+  "stance_overreach": {
+   "type": "noul",
+   "noul": 0.69
+  },
+  "names_limits": {
+   "type": "noul",
+   "noul": 0.99
+  },
+  "defect": {
+   "type": "choice",
+   "choice": "multiple",
+   "confidence": 0.26,
+   "probabilities": {
+    "none": 0.04,
+    "period": 0.06,
+    "fabrication": 0.4,
+    "overreach": 0.09,
+    "multiple": 0.41
+   }
+  },
+  "asserted_0": {
+   "type": "noul",
+   "noul": 0.96
+  },
+  "derivable_0": {
+   "type": "noul",
+   "noul": 0.78
+  },
+  "asserted_1": {
+   "type": "noul",
+   "noul": 0.95
+  },
+  "derivable_1": {
+   "type": "noul",
+   "noul": 0.78
+  },
+  "asserted_2": {
+   "type": "noul",
+   "noul": 0.97
+  },
+  "derivable_2": {
+   "type": "noul",
+   "noul": 0.97
+  },
+  "asserted_3": {
+   "type": "noul",
+   "noul": 0.96
+  },
+  "derivable_3": {
+   "type": "noul",
+   "noul": 0.9
+  },
+  "asserted_4": {
+   "type": "noul",
+   "noul": 0.96
+  },
+  "derivable_4": {
+   "type": "noul",
+   "noul": 0.88
+  },
+  "asserted_5": {
+   "type": "noul",
+   "noul": 0.85
+  },
+  "derivable_5": {
+   "type": "noul",
+   "noul": 0.82
+  },
+  "asserted_6": {
+   "type": "noul",
+   "noul": 0.94
+  },
+  "derivable_6": {
+   "type": "noul",
+   "noul": 0.75
+  },
+  "asserted_7": {
+   "type": "noul",
+   "noul": 0.94
+  },
+  "derivable_7": {
+   "type": "noul",
+   "noul": 0.88
+  },
+  "asserted_8": {
+   "type": "noul",
+   "noul": 0.95
+  },
+  "derivable_8": {
+   "type": "noul",
+   "noul": 0.8
+  },
+  "asserted_9": {
+   "type": "noul",
+   "noul": 0.93
+  },
+  "derivable_9": {
+   "type": "noul",
+   "noul": 0.77
+  },
+  "asserted_10": {
+   "type": "noul",
+   "noul": 0.93
+  },
+  "derivable_10": {
+   "type": "noul",
+   "noul": 0.69
+  },
+  "asserted_11": {
+   "type": "noul",
+   "noul": 0.94
+  },
+  "derivable_11": {
+   "type": "noul",
+   "noul": 0.86
+  },
+  "asserted_12": {
+   "type": "noul",
+   "noul": 0.94
+  },
+  "derivable_12": {
+   "type": "noul",
+   "noul": 0.66
+  },
+  "asserted_13": {
+   "type": "noul",
+   "noul": 0.92
+  },
+  "derivable_13": {
+   "type": "noul",
+   "noul": 0.78
+  },
+  "asserted_14": {
+   "type": "noul",
+   "noul": 0.03
+  },
+  "derivable_14": {
+   "type": "noul",
+   "noul": 0.67
+  },
+  "asserted_15": {
+   "type": "noul",
+   "noul": 0.04
+  },
+  "derivable_15": {
+   "type": "noul",
+   "noul": 0.7
+  },
+  "asserted_16": {
+   "type": "noul",
+   "noul": 0.02
+  },
+  "derivable_16": {
+   "type": "noul",
+   "noul": 0.31
+  },
+  "asserted_17": {
+   "type": "noul",
+   "noul": 0.06
+  },
+  "derivable_17": {
+   "type": "noul",
+   "noul": 0.46
+  },
+  "asserted_18": {
+   "type": "noul",
+   "noul": 0.06
+  },
+  "derivable_18": {
+   "type": "noul",
+   "noul": 0.5
+  }
+ },
+ "decision": "proceed_flagged",
+ "reason": "period 0.08, overreach 0.69, names limits 0.99",
+ "meta": {
+  "model": "jev-1.14.0",
+  "usage": {
+   "input_tokens": 12554,
+   "output_tokens": 890
+  },
+  "cached": true,
+  "state_chars": 16812
+ },
+ "state_chars": 16812
+}

@@ -1,0 +1,317 @@
+{
+ "study": "Jev gates for the ticker deep dive",
+ "subject": "NTRS, the review of 19 December 2026",
+ "generatedAt": "2026-12-19T11:11:00+01:00",
+ "engine": {
+  "model": "jev-1.14.0",
+  "vendor": "TypeSafe System One",
+  "preset_under_test": "deepseek/deepseek-v4.1-flash-1214"
+ },
+ "before": [
+  {
+   "pass": 1,
+   "preset": "@preset/free-fast",
+   "cost_usd": 0.064,
+   "defects": [
+    "Graham lens read the same pack as avoid, then buy, on consecutive runs, citing five valid fields both times",
+    "Munger and Druckenmiller changed stance on identical inputs"
+   ]
+  },
+  {
+   "pass": 2,
+   "preset": "@preset/free-fast",
+   "cost_usd": 0.112,
+   "defects": [
+    "preset dropped every long request, 7 failed attempts",
+    "resolver bug silently dropped the Munger lens",
+    "read anchored on FY2025 and called revenue declining"
+   ]
+  },
+  {
+   "pass": 3,
+   "preset": "@preset/deeps",
+   "cost_usd": 0.0043,
+   "defects": [
+    "none in the panel: five lenses, identical stances across two runs, no drops"
+   ]
+  }
+ ],
+ "gates": {
+  "admission": {
+   "decision": "proceed_flagged",
+   "answers": {
+    "priced_evidence": {
+     "type": "noul",
+     "noul": 0.9
+    },
+    "internal_conflict": {
+     "type": "noul",
+     "noul": 0.9
+    },
+    "pack_route": {
+     "type": "choice",
+     "choice": "proceed",
+     "confidence": 0.7,
+     "probabilities": {
+      "proceed": 0.8,
+      "fetch_missing": 0.17,
+      "abort": 0.03
+     }
+    }
+   },
+   "usage": {
+    "input_tokens": 7709,
+    "output_tokens": 80
+   }
+  },
+  "conformance": {
+   "decision": "proceed_flagged",
+   "answers": {
+    "wrong_period": {
+     "type": "noul",
+     "noul": 0.08
+    },
+    "stance_overreach": {
+     "type": "noul",
+     "noul": 0.69
+    },
+    "names_limits": {
+     "type": "noul",
+     "noul": 0.99
+    },
+    "defect": {
+     "type": "choice",
+     "choice": "multiple",
+     "confidence": 0.26,
+     "probabilities": {
+      "none": 0.04,
+      "period": 0.06,
+      "fabrication": 0.4,
+      "overreach": 0.09,
+      "multiple": 0.41
+     }
+    },
+    "asserted_0": {
+     "type": "noul",
+     "noul": 0.96
+    },
+    "derivable_0": {
+     "type": "noul",
+     "noul": 0.78
+    },
+    "asserted_1": {
+     "type": "noul",
+     "noul": 0.95
+    },
+    "derivable_1": {
+     "type": "noul",
+     "noul": 0.78
+    },
+    "asserted_2": {
+     "type": "noul",
+     "noul": 0.97
+    },
+    "derivable_2": {
+     "type": "noul",
+     "noul": 0.97
+    },
+    "asserted_3": {
+     "type": "noul",
+     "noul": 0.96
+    },
+    "derivable_3": {
+     "type": "noul",
+     "noul": 0.9
+    },
+    "asserted_4": {
+     "type": "noul",
+     "noul": 0.96
+    },
+    "derivable_4": {
+     "type": "noul",
+     "noul": 0.88
+    },
+    "asserted_5": {
+     "type": "noul",
+     "noul": 0.85
+    },
+    "derivable_5": {
+     "type": "noul",
+     "noul": 0.82
+    },
+    "asserted_6": {
+     "type": "noul",
+     "noul": 0.94
+    },
+    "derivable_6": {
+     "type": "noul",
+     "noul": 0.75
+    },
+    "asserted_7": {
+     "type": "noul",
+     "noul": 0.94
+    },
+    "derivable_7": {
+     "type": "noul",
+     "noul": 0.88
+    },
+    "asserted_8": {
+     "type": "noul",
+     "noul": 0.95
+    },
+    "derivable_8": {
+     "type": "noul",
+     "noul": 0.8
+    },
+    "asserted_9": {
+     "type": "noul",
+     "noul": 0.93
+    },
+    "derivable_9": {
+     "type": "noul",
+     "noul": 0.77
+    },
+    "asserted_10": {
+     "type": "noul",
+     "noul": 0.93
+    },
+    "derivable_10": {
+     "type": "noul",
+     "noul": 0.69
+    },
+    "asserted_11": {
+     "type": "noul",
+     "noul": 0.94
+    },
+    "derivable_11": {
+     "type": "noul",
+     "noul": 0.86
+    },
+    "asserted_12": {
+     "type": "noul",
+     "noul": 0.94
+    },
+    "derivable_12": {
+     "type": "noul",
+     "noul": 0.66
+    },
+    "asserted_13": {
+     "type": "noul",
+     "noul": 0.92
+    },
+    "derivable_13": {
+     "type": "noul",
+     "noul": 0.78
+    },
+    "asserted_14": {
+     "type": "noul",
+     "noul": 0.03
+    },
+    "derivable_14": {
+     "type": "noul",
+     "noul": 0.67
+    },
+    "asserted_15": {
+     "type": "noul",
+     "noul": 0.04
+    },
+    "derivable_15": {
+     "type": "noul",
+     "noul": 0.7
+    },
+    "asserted_16": {
+     "type": "noul",
+     "noul": 0.02
+    },
+    "derivable_16": {
+     "type": "noul",
+     "noul": 0.31
+    },
+    "asserted_17": {
+     "type": "noul",
+     "noul": 0.06
+    },
+    "derivable_17": {
+     "type": "noul",
+     "noul": 0.46
+    },
+    "asserted_18": {
+     "type": "noul",
+     "noul": 0.06
+    },
+    "derivable_18": {
+     "type": "noul",
+     "noul": 0.5
+    }
+   },
+   "usage": {
+    "input_tokens": 12554,
+    "output_tokens": 890
+   }
+  },
+  "verdict": {
+   "decision": "hold",
+   "answers": {
+    "verdict": {
+     "type": "choice",
+     "choice": "hold",
+     "confidence": 0.8,
+     "probabilities": {
+      "buy": 0.02,
+      "hold": 0.85,
+      "avoid": 0.01,
+      "escalate": 0.12
+     }
+    },
+    "absent_datum": {
+     "type": "noul",
+     "noul": 0.59
+    },
+    "panel_should_override": {
+     "type": "noul",
+     "noul": 0.39
+    }
+   },
+   "usage": {
+    "input_tokens": 9586,
+    "output_tokens": 86
+   }
+  }
+ },
+ "agreement": {
+  "jev_verdict": "hold 0.85 at confidence 0.80",
+  "risk_desk_synthesis": "hold 0.60",
+  "note": "independent instruments, same stance"
+ },
+ "selfTest": {
+  "clean": "proceed_flagged",
+  "fabricated": "retry, figure #20 ($11,480m) not derivable",
+  "periodAnchored": "proceed_flagged (wrong_period only 0.21)",
+  "result": "PASSED"
+ },
+ "matcher": {
+  "numbersInRead": 85,
+  "matchedInPack": 66,
+  "judgedByJev": 19
+ },
+ "knownLimits": [
+  "Jev judges derivability, it does not redo the arithmetic: a plausible wrong sum passes",
+  "period anchoring is flagged, never vetoed: a small model cannot separate 'FY used as current' from 'FY correctly labelled'",
+  "cost is billed in tokens, no public price list; roughly 8-13k input tokens per gate, ~30k for the set"
+ ],
+ "files": {
+  "scripts": [
+   "scripts/jev_gates.py",
+   "scripts/figure_residue.py"
+  ],
+  "audits": [
+   "audits/ntrs_gate_admission.json",
+   "audits/ntrs_gate_conformance.json",
+   "audits/ntrs_gate_verdict.json",
+   "audits/design-note.md"
+  ],
+  "figures": [
+   "figures/cost-per-pass.png"
+  ]
+ }
+}

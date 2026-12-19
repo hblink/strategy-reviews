@@ -1,0 +1,35 @@
+{
+ "gate": "admission",
+ "answers": {
+  "priced_evidence": {
+   "type": "noul",
+   "noul": 0.9
+  },
+  "internal_conflict": {
+   "type": "noul",
+   "noul": 0.9
+  },
+  "pack_route": {
+   "type": "choice",
+   "choice": "proceed",
+   "confidence": 0.7,
+   "probabilities": {
+    "proceed": 0.8,
+    "fetch_missing": 0.17,
+    "abort": 0.03
+   }
+  }
+ },
+ "decision": "proceed_flagged",
+ "reason": "contradiction 0.90 inside the pack: proceed, but the review must name both figures and which one wins",
+ "meta": {
+  "model": "jev-1.14.0",
+  "usage": {
+   "input_tokens": 7709,
+   "output_tokens": 80
+  },
+  "cached": true,
+  "state_chars": 13875
+ },
+ "state_chars": 13875
+}

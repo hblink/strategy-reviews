@@ -1,0 +1,36 @@
+{
+ "gate": "verdict",
+ "answers": {
+  "verdict": {
+   "type": "choice",
+   "choice": "hold",
+   "confidence": 0.8,
+   "probabilities": {
+    "buy": 0.02,
+    "hold": 0.85,
+    "avoid": 0.01,
+    "escalate": 0.12
+   }
+  },
+  "absent_datum": {
+   "type": "noul",
+   "noul": 0.59
+  },
+  "panel_should_override": {
+   "type": "noul",
+   "noul": 0.39
+  }
+ },
+ "decision": "hold",
+ "reason": "hold at 0.80, absent datum 0.59",
+ "meta": {
+  "model": "jev-1.14.0",
+  "usage": {
+   "input_tokens": 9586,
+   "output_tokens": 86
+  },
+  "cached": true,
+  "state_chars": 18755
+ },
+ "state_chars": 18755
+}

@@ -1,0 +1,19 @@
+{
+ "retrievedAt": "2026-12-19T10:11:00Z",
+ "endpoints": [
+  "POST https://api.typesafe.ai/v1/systemone",
+  "GET https://api.typesafe.ai/v1/models"
+ ],
+ "apiModel": "jev-1.14.0",
+ "cache": ".jev-cache keyed by sha256 of the request body",
+ "inputs": {
+  "pack": "ntrs_pack_v2.json sha256 6f80b4cc82798a5a",
+  "read": "ntrs_read3.txt sha256 f4beb0d012312a89",
+  "panel": "ntrs_panel_v3b.json sha256 9741fbdf66d5b960"
+ },
+ "reproduce": [
+  "python3 scripts/jev_gates.py admission --pack <pack> --out gates/admission.json",
+  "python3 scripts/jev_gates.py conformance --pack <pack> --read <read> --self-test",
+  "python3 scripts/jev_gates.py verdict --pack <pack> --read <read> --panel <panel>"
+ ]
+}
