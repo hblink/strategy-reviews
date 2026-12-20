@@ -62,8 +62,13 @@ Sells are submitted before buys within a cycle. Integer shares only.
 Daily schedule, on a host that stays awake:
 
 ```cron
-45 15 * * 1-5  cd /path/to/alpaca-arena && python3 -m arena.cli rebalance --submit && python3 -m arena.cli score
+45 15 * * 1-5  cd /path/to/alpaca-arena && python3 -m arena.cli rebalance --submit
+10 16 * * 1-5  cd /path/to/alpaca-arena && python3 -m arena.cli sync && python3 -m arena.cli score
 ```
+
+The rebalance runs before the close so the orders meet a liquid book; the 16:10
+run applies any late fills and replaces that day's snapshot with a closing
+mark, which is the row the scoreboard actually uses.
 
 This sandbox hibernates, so a cron entry here would miss days. The harness is
 built to be run by whatever persistent host or scheduled task owns the clock;
