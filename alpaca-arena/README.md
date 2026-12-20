@@ -1,0 +1,102 @@
+# Alpaca arena: four agents, one paper account
+
+A private head-to-head paper-trading harness. Four books of $25,000 each trade a
+shared universe through the existing Alpaca paper account, and every order is
+tagged `arena:<agent>:<seq>` so the broker's net positions can be decomposed
+back into per-agent books. Nothing is published and no third party sees the
+positions.
+
+The point is not a leaderboard this month. It is a forward test with capital
+committed, a benchmark and a control, so a strategy that only worked in a
+backtest has to survive contact with a live quote before it earns an article.
+
+## The books
+
+| Agent | Rule | Universe | Trades |
+|---|---|---|---|
+| `delta-pulse` | Long GLD on the latest Delta Pulse buy signal (bull divergence or thrust up), flat on a sell signal (bear divergence or thrust down). Signals come from the ported Pine script on consolidated 1h bars, not a daily approximation. | GLD | When the signal changes |
+| `buy-hold` | Buys SPY once, never rebalances. The benchmark every other book has to beat. | SPY | Once, at opening |
+| `flat` | Holds cash. The control: if an agent cannot beat zero, the strategy is the problem, not the market. | none | Never |
+| `llm-discretion` | Daily weights from the `@preset/deeps` preset, long-only, at most 35% per name, sum ≤ 1.0, remainder in cash. Strict JSON, validated, invalid replies mean no trade rather than a guessed one. | 10 names | Daily |
+
+Universe: `SPY QQQ GLD TLT AAPL NVDA AMZN JPM XOM WMT`. `JNJ`, `MSFT` and `NTRS`
+are excluded because the paper account already holds legacy positions in them;
+the arena must not inherit or disturb that exposure.
+
+## Attribution
+
+The account is shared, so the broker's positions are a net exposure across all
+four agents. Attribution lives in `state/ledger.json`:
+
+- an order is submitted with `client_order_id = arena:<agent>:<seq>` and the
+  order id is recorded against that string in `state/orders.json`;
+- every `FILL` activity is matched to an order id and applied to the owning
+  agent's cash and share count; an activity with no matching order is written to
+  `state/unmatched_fills.json` and ignored, never guessed;
+- an agent's equity is its cash plus its shares at the latest mark, so the
+  account's legacy positions cannot leak into an arena book.
+
+`state/orders.json` is the audit trail: one row per submitted order, with the
+broker status and filled quantity. `state/decisions/*.json` keeps the exact LLM
+prompt, reply, weights and token cost for every day it traded.
+
+## Running it
+
+```bash
+cd strategy-reviews/alpaca-arena
+
+python3 -m arena.cli status              # account plus the four books
+python3 -m arena.cli init                # plan the opening orders, send nothing
+python3 -m arena.cli init --submit       # send them (market-on-open if closed)
+python3 -m arena.cli rebalance           # plan the daily rebalance
+python3 -m arena.cli rebalance --submit  # send it
+python3 -m arena.cli sync                # apply unseen fills, snapshot equity
+python3 -m arena.cli score               # reports/scoreboard.md and .csv
+python3 -m unittest discover -s tests    # offline tests, no broker calls
+```
+
+Orders are `day` market orders inside the session and `opg` (market-on-open)
+outside it, so a weekend run queues for Monday's open instead of expiring.
+Sells are submitted before buys within a cycle. Integer shares only.
+
+Daily schedule, on a host that stays awake:
+
+```cron
+45 15 * * 1-5  cd /path/to/alpaca-arena && python3 -m arena.cli rebalance --submit && python3 -m arena.cli score
+```
+
+This sandbox hibernates, so a cron entry here would miss days. The harness is
+built to be run by whatever persistent host or scheduled task owns the clock;
+one missed day is visible in `reports/scoreboard.csv` rather than silently
+compounded.
+
+## Scoring
+
+`score` writes one row per day per agent: total return, annualised volatility,
+max drawdown, hit rate, Sharpe, t-statistic of mean daily return with a
+one-sided p, turnover (traded notional over mean equity) and final equity.
+
+The luck bar is `sqrt(2 ln n)` for `n` daily observations: the t a single series
+must clear before it is distinguishable from the best of `n` coin flips. With a
+month of data that bar is around 2.6, which is why an early leader is not a
+result.
+
+## Known limits
+
+- **Marks are IEX last trades.** Alpaca's free data plan gives IEX, not the
+  consolidated tape. Fills are Alpaca paper fills; the marks used for equity are
+  the last IEX print, so a thin name can mark a few cents away from the official
+  close.
+- **Delta Pulse's trade plan is not ported.** The Pine port measures signals;
+  the author's stop, thirds and time stop belong to a separate replay. The arena
+  agent is therefore a signal-following book, and its result is not the page's
+  profit factor.
+- **Session delta on hourly bars.** Delta Pulse resets cumulative delta at the
+  chart's day change. GLD's session sits entirely inside one UTC day, so the
+  reset is unambiguous here; a 24-hour instrument would need care.
+- **Long only, no leverage.** Shorts would need borrow checks and would make
+  attribution ambiguous when two agents hold opposite sides of one symbol.
+- **The LLM agent is a discretionary book, not a validated strategy.** Its
+  decisions are recorded verbatim so the record can be judged later; the preset
+  ships a shell tool, which this agent disables (`tools: []`) because it only
+  needs text.

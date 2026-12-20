@@ -1,0 +1,44 @@
+{
+ "slug": "alpaca-arena",
+ "title": "Private Alpaca arena: four agents, one paper account",
+ "started": "2026-12-20",
+ "broker": {
+  "venue": "Alpaca paper trading",
+  "account": "PA3L315T4",
+  "endpoint": "https://paper-api.alpaca.markets",
+  "credentials": "ALPACA_API_KEY / ALPACA_SECRET_API_KEY from the session environment"
+ },
+ "data": {
+  "hourly": {
+   "source": "London Strategic Edge v3 export, us_stocks, timeframe=1h, adjusted",
+   "why": "consolidated volume; Alpaca's free IEX feed carries a few hundred shares an hour for GLD and Delta Pulse's bar delta is volume-built"
+  },
+  "daily": {
+   "source": "Alpaca /v2/stocks/{symbol}/bars, timeframe=1Day, feed=iex, adjustment=all",
+   "why": "same venue as execution, so the LLM agent sees the prices its orders will meet"
+  },
+  "marks": "Alpaca /v2/stocks/{symbol}/trades/latest?feed=iex"
+ },
+ "strategy_sources": [
+  {
+   "agent": "delta-pulse",
+   "source": "strategy-reviews/delta-pulse/pine/delta-pulse.pine (port of mql5.com/en/code/80923)",
+   "note": "copied byte for byte; the arena does not modify the port"
+  },
+  {
+   "agent": "llm-discretion",
+   "source": "OpenRouter preset @preset/deeps via /api/v1/responses",
+   "note": "tools disabled; model and cost recorded per decision"
+  }
+ ],
+ "design": {
+  "notional_per_agent": 25000,
+  "attribution": "client_order_id arena:<agent>:<seq>, joined to FILL activities by order id",
+  "excluded_symbols": ["JNJ", "MSFT", "NTRS"],
+  "exclusion_reason": "legacy paper-account positions that predate the arena"
+ },
+ "related": {
+  "ai_trader_repo": "https://github.com/HKUDS/AI-Trader",
+  "ai_trader_role": "protocol reference for a later public arena; this harness keeps execution and books private"
+ }
+}

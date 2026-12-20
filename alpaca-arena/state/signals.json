@@ -1,0 +1,11 @@
+{
+ "computed_at": "2026-12-20",
+ "bars": 1473,
+ "last_bar": 1797656400,
+ "signal": {
+  "time": 1797638400,
+  "signal": "Bull divergence",
+  "weight": 1.0
+ },
+ "weight": 1.0
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "alpaca-arena",
+ "title": "Private Alpaca arena: four agents, one paper account",
+ "kind": "forward-test harness",
+ "status": "open, awaiting first fills",
+ "started": "2026-12-20",
+ "broker_account": "PA3L315T4",
+ "notional_per_agent": 25000,
+ "agents": {
+  "delta-pulse": "GLD long/flat from the ported Pine signals on consolidated 1h bars",
+  "buy-hold": "SPY, bought once",
+  "flat": "cash control",
+  "llm-discretion": "@preset/deeps daily weights, long-only, <=35% per name, sum <=1"
+ },
+ "universe": ["SPY", "QQQ", "GLD", "TLT", "AAPL", "NVDA", "AMZN", "JPM", "XOM", "WMT"],
+ "excluded_symbols": ["JNJ", "MSFT", "NTRS"],
+ "opened": {
+  "planned_on": "2026-12-20",
+  "orders": 8,
+  "time_in_force": "opg",
+  "first_fills": "2026-12-21 open"
+ },
+ "metrics": "return, annualised vol, max drawdown, hit rate, Sharpe, t with one-sided p, sqrt(2 ln n) luck bar, turnover",
+ "open_questions": [
+  "Does Delta Pulse's signal edge survive a daily-rebalanced, long-only book?",
+  "Can the LLM book beat buy-and-hold after costs?",
+  "How much of any early lead is the luck bar rather than skill?"
+ ]
+}

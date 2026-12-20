@@ -1,0 +1,20 @@
+{
+  "notional_per_agent": 25000,
+  "universe": ["SPY", "QQQ", "GLD", "TLT", "AAPL", "NVDA", "AMZN", "JPM", "XOM", "WMT"],
+  "excluded_symbols": ["JNJ", "MSFT", "NTRS"],
+  "agents": {
+    "delta-pulse": {"kind": "delta_pulse", "symbol": "GLD"},
+    "buy-hold": {"kind": "buy_hold", "symbol": "SPY"},
+    "flat": {"kind": "flat"},
+    "llm-discretion": {"kind": "llm", "preset": "@preset/deeps", "max_weight": 0.35}
+  },
+  "rebalance_et": "15:45",
+  "order_tif_rth": "day",
+  "order_tif_closed": "opg",
+  "pine_runner": "/home/ubuntu/skills/indicator-port-review/scripts/pine_batch.mjs",
+  "data": {
+    "hourly_source": "lse",
+    "hourly_days": 120,
+    "daily_days": 400
+  }
+}
