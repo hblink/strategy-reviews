@@ -1,0 +1,253 @@
+//@version=6
+indicator("Gann Time Terminal Pro", overlay=true, max_lines_count=500, max_labels_count=500, max_bars_back=5000)
+int pivL = input.int(15, "Pivot Left", 2, 200)
+int pivR = input.int(15, "Pivot Right", 2, 200)
+bool useMan = input.bool(false, "Manual Anchor Override")
+int manHB = input.int(0, "Manual High bars ago", 0, 4000)
+float manHP = input.float(0.0, "Manual High Price")
+int manLB = input.int(0, "Manual Low bars ago", 0, 4000)
+float manLP = input.float(0.0, "Manual Low Price")
+string engIn = input.string("Auto", "Engine", ["Auto", "C-Sol", "C-Geo", "T-Sol", "T-Geo"])
+int atrLen = input.int(14, "ATR Len", 2, 200)
+float fanAtr = input.float(1.0, "1x1 ATR Mult", 0.1, 10.0)
+int fanDiv = input.int(21, "Bars per 1 ATR at 1x1", 1, 500)
+int fanHor = input.int(120, "Fan Horizon Bars", 10, 1000)
+int winD = input.int(3, "Cycle Window +/-", 0, 30)
+float rvolMin = input.float(1.5, "RVOL Trigger", 0.1, 10.0)
+int rvolLen = input.int(20, "RVOL SMA Len", 2, 200)
+float slAtr = input.float(1.2, "SL ATR Mult", 0.1, 10.0)
+int maxCyc = input.int(16, "Max Cycle Lines", 4, 100)
+int maxOff = 2
+f_eng(string s) => s == "C-Sol" ? 0 : s == "C-Geo" ? 1 : s == "T-Sol" ? 2 : 3
+f_name(int e) => e == 0 ? "C-Sol" : e == 1 ? "C-Geo" : e == 2 ? "T-Sol" : "T-Geo"
+// calendar days per degree for C engines, trading bars per degree for T engines
+f_per(float deg, int e) => e < 2 ? (e == 0 ? deg * 365.2422 / 360 : deg * 1.0) : (e == 2 ? deg * 252 / 360 : deg * 1.0)
+var int[] DEG = array.from(45, 60, 90, 120, 144, 180, 216, 240, 270, 288, 315, 360)
+var float hiPx = na
+var float loPx = na
+var int hiB = -1
+var int loB = -1
+var int hiT = 0
+var int loT = 0
+var int[] engTot = array.new<int>(4, 0)
+var int[] engWin = array.new<int>(4, 0)
+var int totSig = 0
+var int totWin = 0
+var float grossW = 0.0
+var float grossL = 0.0
+var float netR = 0.0
+var bool act = false
+var int sDir = 0
+var float sEnt = na
+var float sSL = na
+var float sR = na
+var int sEng = -1
+var int sBar = -1
+var bool[] hitLv = array.new<bool>(4, false)
+var line[] lvL = array.new<line>()
+var label[] lvB = array.new<label>()
+var line[] fanL = array.new<line>()
+var line[] cycL = array.new<line>()
+var label[] cycB = array.new<label>()
+var int[] cycX = array.new<int>()
+var float[] cycTm = array.new<float>()
+var int lastEng = -1
+var line aHL = na
+var line aLL = na
+var label aHl = na
+var label aLl = na
+float atr = nz(ta.atr(atrLen), ta.tr)
+float vS = ta.sma(volume, rvolLen)
+float rvol = nz(vS, 0) > 0 ? volume / nz(vS, 1) : 0.0
+int bestEng = 0
+float bestRate = -1.0
+for e = 0 to 3
+    float rt = array.get(engTot, e) > 0 ? nz(array.get(engWin, e), 0) / nz(array.get(engTot, e), 1) : 0.0
+    if rt > bestRate
+        bestRate := rt
+        bestEng := e
+int eng = engIn == "Auto" ? bestEng : f_eng(engIn)
+bool anchUp = false
+float ph = ta.pivothigh(pivL, pivR)
+float pl = ta.pivotlow(pivL, pivR)
+if bar_index > pivR
+    if not useMan and not na(ph)
+        hiPx := ph
+        hiB := bar_index - pivR
+        hiT := time[pivR]
+        anchUp := true
+    if not useMan and not na(pl)
+        loPx := pl
+        loB := bar_index - pivR
+        loT := time[pivR]
+        anchUp := true
+    if useMan and manHB >= 0 and bar_index > manHB and manHP > 0 and manHP != hiPx
+        hiPx := manHP
+        hiB := bar_index - manHB
+        hiT := time[manHB]
+        anchUp := true
+    if useMan and manLB >= 0 and bar_index > manLB and manLP > 0 and manLP != loPx
+        loPx := manLP
+        loB := bar_index - manLB
+        loT := time[manLB]
+        anchUp := true
+if anchUp or eng != lastEng
+    if not na(aHL)
+        line.delete(aHL)
+    if not na(aHl)
+        label.delete(aHl)
+    if not na(aLL)
+        line.delete(aLL)
+    if not na(aLl)
+        label.delete(aLl)
+    if hiB >= 0 and not na(hiPx)
+        aHL := line.new(hiB, hiPx, hiB, hiPx * 1.03, xloc=xloc.bar_index, color=color.red, width=2)
+        aHl := label.new(hiB, hiPx * 1.03, "ANCHOR High", xloc=xloc.bar_index, style=label.style_label_down, color=color.red, textcolor=color.white, size=size.small)
+    if loB >= 0 and not na(loPx)
+        aLL := line.new(loB, loPx, loB, loPx * 0.97, xloc=xloc.bar_index, color=color.teal, width=2)
+        aLl := label.new(loB, loPx * 0.97, "ANCHOR Low", xloc=xloc.bar_index, style=label.style_label_up, color=color.teal, textcolor=color.white, size=size.small)
+    while array.size(fanL) > 0
+        line.delete(array.shift(fanL))
+    float[] mul = array.from(1.0, 0.5, 2.0, 0.25, 4.0)
+    float slope = nz(atr, 0) / math.max(1, fanDiv) * fanAtr
+    if hiB >= 0 and not na(hiPx) and slope > 0
+        for i = 0 to 4
+            array.push(fanL, line.new(hiB, hiPx, hiB + fanHor, hiPx - slope * array.get(mul, i) * fanHor, extend=extend.right, color=i == 0 ? color.red : color.new(color.gray, 45), style=i == 0 ? line.style_solid : line.style_dashed, width=1))
+    if loB >= 0 and not na(loPx) and slope > 0
+        for i = 0 to 4
+            array.push(fanL, line.new(loB, loPx, loB + fanHor, loPx + slope * array.get(mul, i) * fanHor, extend=extend.right, color=i == 0 ? color.teal : color.new(color.gray, 45), style=i == 0 ? line.style_solid : line.style_dashed, width=1))
+    while array.size(cycL) > 0
+        line.delete(array.shift(cycL))
+    while array.size(cycB) > 0
+        label.delete(array.shift(cycB))
+    array.clear(cycX)
+    array.clear(cycTm)
+    for i = 0 to 11
+        int d = array.get(DEG, i)
+        float per = f_per(d * 1.0, eng)
+        for k = 1 to maxOff
+            for s = 0 to 1
+                float px = s == 1 ? hiPx : loPx
+                int ab = s == 1 ? hiB : loB
+                int at = s == 1 ? hiT : loT
+                if not na(px) and ab >= 0 and at > 0
+                    int xb = eng < 2 ? -1 : ab + int(math.round(k * per))
+                    float xt = eng < 2 ? at + k * per * 86400000.0 : 0.0
+                    int cx = xb >= 0 ? xb : int(xt)
+                    color cc = s == 1 ? color.new(color.red, 15) : color.new(color.teal, 15)
+                    array.push(cycL, line.new(cx, px * (s == 1 ? 1.05 : 0.95), cx, px * (s == 1 ? 0.95 : 1.05), xloc=eng < 2 ? xloc.time : xloc.bar_index, color=cc, style=line.style_dashed, width=1))
+                    array.push(cycB, label.new(cx, px * (s == 1 ? 1.07 : 0.93), str.tostring(d) + "d " + (s == 1 ? "H" : "L") + " +" + str.tostring(k) + (eng < 2 ? "d" : "b"), xloc=eng < 2 ? xloc.time : xloc.bar_index, style=s == 1 ? label.style_label_down : label.style_label_up, color=color.new(color.black, 100), textcolor=cc, size=size.tiny))
+                    array.push(cycX, xb)
+                    array.push(cycTm, xt)
+                    if array.size(cycL) > maxCyc
+                        line.delete(array.shift(cycL))
+                        label.delete(array.shift(cycB))
+                        array.shift(cycX)
+                        array.shift(cycTm)
+    lastEng := eng
+bool hitH = false
+bool hitLo = false
+float minGap = 1e9
+int hitEng = -1
+if hiB >= 0 or loB >= 0
+    for e = 0 to 3
+        for i = 0 to 11
+            float per = f_per(array.get(DEG, i) * 1.0, e)
+            for k = 1 to maxOff
+                for s = 0 to 1
+                    float px = s == 1 ? hiPx : loPx
+                    int ab = s == 1 ? hiB : loB
+                    int at = s == 1 ? hiT : loT
+                    if not na(px) and ab >= 0 and at > 0
+                        float g = e < 2 ? math.abs((time - at) / 86400000.0 - k * per) : math.abs((bar_index - ab) * 1.0 - k * per)
+                        if g < minGap
+                            minGap := g
+                            hitEng := e
+                        if g <= winD
+                            if s == 1
+                                hitH := true
+                            else
+                                hitLo := true
+int conf = (hitH ? 1 : 0) + (hitLo ? 1 : 0)
+bool sigL = hitLo and close > open and rvol >= rvolMin
+bool sigS = hitH and close < open and rvol >= rvolMin
+bool brkU = not na(ta.highest(high, rvolLen)[1]) and close > ta.highest(high, rvolLen)[1]
+bool brkD = not na(ta.lowest(low, rvolLen)[1]) and close < ta.lowest(low, rvolLen)[1]
+if act and nz(sR, 0) > 0
+    for i = 1 to 4
+        if not array.get(hitLv, i - 1)
+            float tp = nz(sEnt, close) + sDir * i * nz(sR, 0)
+            if sDir > 0 ? high >= tp : low <= tp
+                array.set(hitLv, i - 1, true)
+                if array.size(lvL) > i + 1
+                    line.set_style(array.get(lvL, i + 1), line.style_solid)
+                    label.set_text(array.get(lvB, i + 1), "T" + str.tostring(i) + " OK")
+                if i == 1
+                    totWin += 1
+                    grossW += 1.0
+                    netR += 1.0
+                    if sEng >= 0
+                        array.set(engWin, sEng, array.get(engWin, sEng) + 1)
+    if sDir > 0 ? low <= sSL : high >= sSL
+        grossL += 1.0
+        netR -= 1.0
+        act := false
+    else if bar_index - sBar > 60
+        netR += sDir > 0 ? (close - nz(sEnt, close)) / nz(sR, 1) : (nz(sEnt, close) - close) / nz(sR, 1)
+        act := false
+if (sigL or sigS) and not act
+    while array.size(lvL) > 0
+        line.delete(array.shift(lvL))
+    while array.size(lvB) > 0
+        label.delete(array.shift(lvB))
+    for i = 0 to 3
+        array.set(hitLv, i, false)
+    sDir := sigL ? 1 : -1
+    sEnt := close
+    sR := nz(atr, 0) * slAtr
+    sSL := sEnt - sDir * sR
+    sEng := hitEng
+    sBar := bar_index
+    totSig += 1
+    if sEng >= 0
+        array.set(engTot, sEng, array.get(engTot, sEng) + 1)
+    act := true
+    if sR > 0
+        array.push(lvL, line.new(bar_index, sEnt, bar_index + fanHor, sEnt, extend=extend.right, color=color.blue, width=1))
+        array.push(lvB, label.new(bar_index, sEnt, "ENTRY", style=label.style_label_left, color=color.blue, textcolor=color.white, size=size.tiny))
+        array.push(lvL, line.new(bar_index, sSL, bar_index + fanHor, sSL, extend=extend.right, color=color.red, style=line.style_dashed))
+        array.push(lvB, label.new(bar_index, sSL, "SL", style=label.style_label_left, color=color.red, textcolor=color.white, size=size.tiny))
+        for i = 1 to 4
+            float tp = sEnt + sDir * i * sR
+            array.push(lvL, line.new(bar_index, tp, bar_index + fanHor, tp, extend=extend.right, color=color.new(color.green, 35), style=line.style_dashed))
+            array.push(lvB, label.new(bar_index, tp, "T" + str.tostring(i), style=label.style_label_left, color=color.new(color.green, 55), textcolor=color.white, size=size.tiny))
+float winRate = totSig > 0 ? nz(totWin, 0) / nz(totSig, 1) * 100.0 : 0.0
+float pf = grossL > 0 ? nz(grossW, 0) / nz(grossL, 1) : nz(grossW, 0)
+float lvlH = hiB >= 0 and not na(hiPx) ? hiPx - nz(atr, 0) * fanAtr * math.max(0, bar_index - hiB) : na
+float lvlL = loB >= 0 and not na(loPx) ? loPx + nz(atr, 0) * fanAtr * math.max(0, bar_index - loB) : na
+float fit = 100.0 * math.max(0.0, 1.0 - math.min(minGap, winD * 1.0) / math.max(winD, 1))
+float nxt = na
+if array.size(cycTm) > 0
+    for i = 0 to array.size(cycTm) - 1
+        float t = array.get(cycTm, i)
+        if t > time and (na(nxt) or t < nxt)
+            nxt := t
+var table tb = table.new(position.top_right, 6, 7, bgcolor=color.new(color.black, 12), border_color=color.new(color.gray, 55), border_width=1)
+f_row(int r, string a, string b, string c, string d, string e2, string f2, color tc) =>
+    table.cell(tb, 0, r, a, bgcolor=color.new(color.gray, 78), text_color=tc, text_size=size.tiny)
+    table.cell(tb, 1, r, b, text_color=color.white, text_size=size.tiny)
+    table.cell(tb, 2, r, c, text_color=color.white, text_size=size.tiny)
+    table.cell(tb, 3, r, d, text_color=color.white, text_size=size.tiny)
+    table.cell(tb, 4, r, e2, text_color=color.white, text_size=size.tiny)
+    table.cell(tb, 5, r, f2, text_color=color.white, text_size=size.tiny)
+f_row(0, "GANN TIME PRO", f_name(bestEng) + " *", "T1 WIN", str.tostring(winRate, "#.0") + "%", "W/T", str.tostring(totWin) + "/" + str.tostring(totSig), color.yellow)
+f_row(1, "ALL CYCLES", "SRC", "TARGET DATE", "WHEN", "DEG", "OFF", color.aqua)
+f_row(2, "FIT SCORE", str.tostring(fit, "#") + "%", "RVOL", str.tostring(rvol, "#.00") + "x", "CANDLE", close > open ? "UP" : "DN", color.lime)
+f_row(3, "STATUS", act ? "IN TRADE" : conf >= 2 ? "CONFLUENCE" : hitH or hitLo ? "WINDOW" : "IDLE", "ENGINE", f_name(eng), "GAP", str.tostring(minGap > 1e8 ? -1.0 : minGap, "#.0"), color.orange)
+f_row(4, "ANCHOR H", str.tostring(nz(hiPx, 0), "#.##"), "DATE", hiT > 0 ? str.format_time(hiT, "dd MMM yy") : "-", "ANCHOR L", str.tostring(nz(loPx, 0), "#.##"), color.red)
+f_row(5, "1x1 HI", str.tostring(nz(lvlH, 0), "#.##"), "1x1 LO", str.tostring(nz(lvlL, 0), "#.##"), "ATR", str.tostring(nz(atr, 0), "#.##"), color.teal)
+f_row(6, "SINCE BAR", str.tostring(math.max(0, bar_index - (hiB >= 0 ? hiB : 0))), "NEXT CYC", na(nxt) ? "BAR-BASED" : str.format_time(int(nxt), "dd MMM yy"), "PF/NET R", str.tostring(pf, "#.00") + " / " + str.tostring(netR, "#.0"), color.silver)
+alertcondition(hitH or hitLo, "GannTT Cycle Window")
+alertcondition(conf >= 2, "GannTT High+Low Confluence")
+alertcondition(brkU, "GannTT Long Breakout")
+alertcondition(brkD, "GannTT Short Breakdown")

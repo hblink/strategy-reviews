@@ -1,0 +1,48 @@
+{
+ "study": "gann-time-terminal",
+ "generated": "2026-12-20T19:54:26+00:00",
+ "source": {
+  "tweet": "https://x.com/learner_air/status/2134688268340097104",
+  "type": "prompt, not code",
+  "getxapi": {
+   "calls": 1,
+   "cost_usd": 0.001
+  }
+ },
+ "receipts": {
+  "preset": "@preset/code",
+  "served_model": "qwen/qwen4-35b-a3b:tee",
+  "calls": 9,
+  "cost_usd_approx": 0.03,
+  "failures": "one-shot at 16k and 32k returned finish=length with content null (reasoning only); three-stage build returned fragments; the runnable file came from a compact single pass at 32k"
+ },
+ "run": {
+  "symbol": "RELIANCE.NS",
+  "timeframe": "1D",
+  "bars": 2472,
+  "engine": "server/pine.mjs evaluatePine",
+  "result": "ok, 0 plots",
+  "last_close": 1246.0
+ },
+ "doctrine": {
+  "notebook": "a37e3fda-4f93-41f3-a357-b8c2fb794299",
+  "q1_refs": 13,
+  "q2_refs": 46,
+  "gann_present": false,
+  "confluence_supported": true,
+  "rvol_supported": true,
+  "fixed_targets_supported": false
+ },
+ "hashes_sha256": {
+  "README.md": "877f1c2182bfec841ba09afc592d68ad75acf38634023fadbe89f1d3a9c49ec3",
+  "data/reliance-ns-1d.json": "e56c41d86a9d31037d762b12f131807403b2e14a713bb0bd09d6a19e377274b8",
+  "doctrine/q1_gann.json": "27931b15c1d405c10f3f2602b2a43f382392b32416d0358e5786ddea34195996",
+  "doctrine/q2_confluence.json": "54431d39f54e1db1b72b7807e8799a1047ec029f8a0683d60514f37a85295eaf",
+  "figures/gann.png": "659031538902f39e97c3446a92ff3f19f7ad0c99864ca3b2206321f786ce3f61",
+  "pine/gann_time_terminal.pine": "bff0d1f606d93c12ca74f37b142c301c64d5edd1ecebe0b4f8f6cb372483e7ea",
+  "record.json": "14290a5fd88959149d03c9ff41e2099879294518ffef2246f8f5bbca97143a14",
+  "scripts/run_indicator.mjs": "7c394545aab3ee1014b1ea28cdbdcf370fe8dd40327d0ccdbc04acce26da7047",
+  "scripts/write_gann_chunks.py": "bc7144bf381252d65a3935e7527a9229e6f4c3656c0f4d7a98935b686daa2e20",
+  "source/tweet.json": "b6a525e807c247e5daed8db2f42c628038bf70390fafbf727f7a16f67876b5eb"
+ }
+}
