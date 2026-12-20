@@ -311,6 +311,8 @@
   ],
   "diff": "artifacts/pack-52w-fix.diff",
   "after": "artifacts/nvda_pack_fixed.json",
-  "skillDoc": "skills/ticker-deep-dive/SKILL.md, symptom table row added"
+  "skillDoc": "skills/ticker-deep-dive/SKILL.md, symptom table row added",
+  "versionedAt": "https://github.com/hblink/ticker-deep-dive, first commit 212cc02 (private)",
+  "repo": "hblink/ticker-deep-dive: SKILL.md, scripts/, README.md; the skill tree itself is still untracked on the sandbox"
  }
 }

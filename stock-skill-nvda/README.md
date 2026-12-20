@@ -87,7 +87,7 @@ The 52-week gap was a bug on our side, fixed on 2026-12-20. `pack.py` used `max(
 high" expects the high. It now scales each bar's intrabar high and low by `adjusted_close / close` and
 reports those extremes, with `drawdown_from_high_pct` following the new high. On NVDA that moves
 238.86 to 242.98, 119.22 to 118.25, and the drawdown from -40.9% to -41.9%; the table above shows the
-fixed figures. The scaling is not cosmetic: EODHD returns raw high/low beside an adjusted close, so an
+fixed figures. The corrected pack is now versioned at [hblink/ticker-deep-dive](https://github.com/hblink/ticker-deep-dive) (private), first commit `212cc02`. The scaling is not cosmetic: EODHD returns raw high/low beside an adjusted close, so an
 unscaled intrabar high would mix two bases, and the 0.16% it removes is the dividend adjustment.
 
 The volatility gap is not a defect in either tool. The pack annualises a 250-bar standard deviation;
