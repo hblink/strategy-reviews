@@ -1,0 +1,27 @@
+//@version=6
+indicator("McGinley Baseline (doctrine)", overlay = true)
+
+len = input.int(200, "McGinley Length", minval=50, maxval=400)
+src = input.source(close, "Source")
+useStack = input.bool(true, "Use 50/150/200 Stack")
+
+var float md = na
+md := (na(md[1]) or md[1] == 0) ? src : md[1] + (src - md[1]) / (0.6 * len * math.pow(src / md[1], 4))
+
+rising = nz(md) > nz(md[21])
+falling = nz(md) < nz(md[21])
+
+sma50 = ta.sma(src, 50)
+sma150 = ta.sma(src, 150)
+sma200 = ta.sma(src, 200)
+
+stackLong = close > sma50 and sma50 > sma150 and sma150 > sma200
+longBias = src > md and rising and (useStack ? stackLong : true)
+shortBias = src < md and falling
+
+bias = longBias ? 1 : shortBias ? -1 : 0
+
+plot(md, "McGinley Dynamic", color=color.blue, linewidth=2)
+plot(bias, "Bias", style=plot.style_stepline, color=bias == 1 ? color.green : bias == -1 ? color.red : color.gray, linewidth=2, display=display.data_window)
+
+bgcolor(longBias ? color.new(color.green, 90) : shortBias ? color.new(color.red, 90) : na)

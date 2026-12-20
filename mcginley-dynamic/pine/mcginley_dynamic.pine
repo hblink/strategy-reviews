@@ -1,0 +1,28 @@
+//@version=6
+indicator("McGinley Dynamic", overlay = true)
+
+src = input.source(close, "Source")
+len = input.int(14, "Length", minval = 1, maxval = 200)
+
+var float md = na
+float p = md[1]
+if na(p) or p == 0
+    md := src
+else
+    float d = 0.6 * len * math.pow(src / p, 4)
+    md := d == 0 ? src : p + (src - p) / d
+
+biasLong = src > md and md > md[1]
+biasShort = src < md and md < md[1]
+
+col = biasLong ? color.green : biasShort ? color.red : color.gray
+bg = biasLong ? color.new(color.green, 90) : biasShort ? color.new(color.red, 90) : na
+
+plot(md, "McGinley Dynamic", color = col, linewidth = 2)
+bgcolor(bg)
+
+plotshape(biasLong and not biasLong[1], "Long Bias On", shape.triangle_below, location.belowbar, color.green, size = size.small)
+plotshape(biasShort and not biasShort[1], "Short Bias On", shape.triangle_above, location.abovebar, color.red, size = size.small)
+
+alertcondition(biasLong and not biasLong[1], "McGinley Long Bias", "Long bias turned on")
+alertcondition(biasShort and not biasShort[1], "McGinley Short Bias", "Short bias turned on")

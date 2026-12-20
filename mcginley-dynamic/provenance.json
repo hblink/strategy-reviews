@@ -1,0 +1,70 @@
+{
+ "study": "mcginley-dynamic",
+ "generated": "2026-12-20T19:04:39+00:00",
+ "source": {
+  "tweet": "https://x.com/DaviddDotTech/status/2134585851741151353",
+  "card": "page 2 of 8, McGinley Dynamic, length 14",
+  "transcription": "source/transcription.md, produced by @preset/code from the eight tweet images"
+ },
+ "receipts": {
+  "pine_generation": {
+   "preset": "@preset/free-models",
+   "served_model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_tokens": 1297,
+   "completion_tokens": 3602,
+   "cost_usd": 0.0,
+   "seconds": 43.6
+  },
+  "pine_variant": {
+   "preset": "@preset/free-models",
+   "served_model": "nvidia/nemotron-3.5-super-vl:free",
+   "cost_usd": 0.0
+  },
+  "getxapi": {
+   "calls": 2,
+   "cost_usd": 0.002
+  }
+ },
+ "notebook": {
+  "id": "a37e3fda-4f93-41f3-a357-b8c2fb794299",
+  "title": "Secrets of the Trading Pros",
+  "questions": {
+   "q1_baseline": 26,
+   "q2_short_ma": 22,
+   "q3_exit": 15
+  }
+ },
+ "bars": {
+  "symbol": "BTC-USD",
+  "timeframe": "1D",
+  "n": 1827,
+  "first": "2021-12-20",
+  "last": "2026-12-20",
+  "last_close": 46838.43,
+  "feed": "MarketView Terminal scripts/terminal_bars.mjs (Yahoo)"
+ },
+ "verification": {
+  "engine": "MarketView Terminal server/pine.mjs evaluatePine, ok, 1827 bars, 4 plots",
+  "pine_vs_python_max_abs_diff": {
+   "length_14": 3.3e-10,
+   "length_200": 7.3e-09
+  },
+  "renderer_note": "one colour per plot, so the conditional line colour appears grey on the PNG; the bias is carried by the triangles"
+ },
+ "hashes_sha256": {
+  "README.md": "a44bd5d2ba8b54e06311c96efcb103813c2b8197ca14f687b1578e537d92a53e",
+  "data/btc-usd-1d.json": "aa9287fe74bc6530b3b022575190c2791a0d61ff72a310bb689557fc55421907",
+  "doctrine/q1_baseline.json": "d9bce16b8f6212ed477a50e3b4cb9770ea389bc743742947d72b0e5e8470ed87",
+  "doctrine/q2_short_ma.json": "50a07e38683469419cb83cc0b1146d1873e9530d53f37d414b8270febb6e8b2f",
+  "doctrine/q3_exit.json": "24cb28f008051bbf1c62aad3be43f48d6ad7ccca6107881578255c796de34380",
+  "figures/mcginley-btc.png": "d0b575f9c7d1d43236946191c889ab4468234c431fa45921e0f51847cbfd0831",
+  "figures/mcginley-doctrine-btc.png": "8623bf41b04512557d41107bf0eacd930ff7b46aec872000a015daf9098d4518",
+  "pine/mcginley_doctrine.pine": "0ac63f471cf1ac47b0ba6133ae27dd95ea9c264cdc4e5ecd41fc85e02ecdaf8f",
+  "pine/mcginley_dynamic.pine": "812c581d86556b8f4de4229c2ac35d214c4458efcbdd505a29b7303eaaa90318",
+  "record.json": "30ca4c4d86978b13c5fd6e1252c227445027705ccdf7b8ac947b7717c555fc7f",
+  "scripts/measure.py": "0e69f4002f0d568c3818f054ac36a1eba2d0aa671c19d87e830ffac27e6f1874",
+  "scripts/run_indicator.mjs": "7c394545aab3ee1014b1ea28cdbdcf370fe8dd40327d0ccdbc04acce26da7047",
+  "scripts/write_pine.py": "4fd55f4fa752d0b96ece0c3b120b26d39e49db7c2be83d2df6a9dfce122f8447",
+  "source/transcription.md": "c9a1bbfd3425a335a5cd9aa96f2f6811b4d5d3399e6f463f8316bd3f33f52bd1"
+ }
+}
