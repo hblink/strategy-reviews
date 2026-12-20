@@ -60,21 +60,26 @@ Orders are `day` market orders inside the session and `opg` (market-on-open)
 outside it, so a weekend run queues for Monday's open instead of expiring.
 Sells are submitted before buys within a cycle. Integer shares only.
 
-Daily schedule, on a host that stays awake:
+Daily schedule, on the Hermes gateway (profile hermes-export), both jobs
+scheduled in `America/New_York` so the 2026/2027 DST switches do not move them:
 
-```cron
-45 15 * * 1-5  cd /path/to/alpaca-arena && python3 -m arena.cli rebalance --submit
-10 16 * * 1-5  cd /path/to/alpaca-arena && python3 -m arena.cli sync && python3 -m arena.cli score
-```
+| Job (Hermes cron id) | Schedule (ET) | Script | What it does |
+|---|---|---|---|
+| `alpaca-arena-rebalance` (`a489a3d976bf`) | 15:45 Mon-Fri | `scripts/arena_rebalance.sh` | exits silently if the exchange is shut; otherwise `sync` then `rebalance --submit`, and prints only orders sent, rejected or errors |
+| `alpaca-arena-close` (`1e5da9ba2539`) | 16:10 Mon-Fri | `scripts/arena_close.sh` | `sync` then `score`, then a five-line digest of close equity, day change and positions |
 
-The rebalance runs before the close so the orders meet a liquid book; the 16:10
-run applies any late fills and replaces that day's snapshot with a closing
-mark, which is the row the scoreboard actually uses.
+Both scripts load `~/.hermes/.env` themselves (`ALPACA_KEY`/`ALPACA_SECRET`
+mapped to the `ALPACA_API_KEY`/`ALPACA_SECRET_API_KEY` names the broker reads)
+and `PATH` includes the pyenv and node shims, so they also work from a bare
+cron shell. The rebalance syncs first: the morning's fills live in the account
+but not in the ledger, and a rebalance planned off stale positions would
+re-send the opening orders on top. One missed day is visible in
+`reports/scoreboard.csv` rather than silently compounded.
 
-This sandbox hibernates, so a cron entry here would miss days. The harness is
-built to be run by whatever persistent host or scheduled task owns the clock;
-one missed day is visible in `reports/scoreboard.csv` rather than silently
-compounded.
+`delta-pulse` reads its signal through `node pine/pine_batch.mjs --plan --pine
+--out` on the MarketView Terminal Pine engine (`server/pine.mjs`); the runner
+lives in `pine/pine_batch.mjs` so the daily cycle no longer depends on the
+sandbox that originally built the arena.
 
 ## Scoring
 
