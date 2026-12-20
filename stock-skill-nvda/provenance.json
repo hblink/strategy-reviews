@@ -1,0 +1,48 @@
+{
+ "study": "stock-skill-nvda",
+ "generatedAt": "2026-12-20T11:36:00+01:00",
+ "sources": [
+  {"kind": "tweet", "url": "https://x.com/_zheergen/status/2134453216444318079", "via": "skills/getxapi/scripts/getxapi.py tweet", "cost_usd": 0.001},
+  {"kind": "repo", "url": "https://github.com/xiongcp/stock-skill", "commit": "176a67c86f18c7eef442e17360a8cce3cdb5e774", "commitDate": "2026-12-03", "license": "Apache-2.0"},
+  {"kind": "installer", "url": "https://raw.githubusercontent.com/xiongcp/stock-skill/main/install.sh", "path": "artifacts/install-stock-skill.sh", "agents": "codex"}
+ ],
+ "install": {
+  "codeDir": "/home/ubuntu/.local/share/stock-skill",
+  "link": "/home/ubuntu/.agents/skills/kline-structure-chart",
+  "venv": "/home/ubuntu/.local/share/stock-skill/kline-structure-chart/.venv (python 3.12.3, pillow 12.3.0)",
+  "doctor": "8 of 9 passed; Yahoo daily failed with a TLS handshake timeout"
+ },
+ "data": [
+  {"symbol": "NVDA", "market": "us_stocks", "timeframe": "1d", "rows": 765, "window": "2023-12-01..2026-12-18",
+   "vendor": "London Strategic Edge /v3/export, adjusted", "path": "artifacts/nvda_lse_1d.csv",
+   "note": "fed to the skill through --input as 760 bars; the skill's live Yahoo source is unreachable in this sandbox"},
+  {"symbol": "NVDA", "market": "us", "rows": 250, "as_of": "2026-12-18",
+   "vendor": "EODHD eod adjusted close + SEC XBRL", "path": "artifacts/nvda_pack.json",
+   "note": "the ticker-deep-dive pack used for the comparison"}
+ ],
+ "whyYahooFailed": {
+  "symptom": "URLError handshake timed out; curl http=000 to query1 and query2",
+  "diagnosis": "DNS returns only IPv6 records for query1.finance.yahoo.com and the sandbox has no IPv6 route (ip -6 route shows only fe80::/64)",
+  "workaround": "no proxy is exposed; a DNS-over-HTTPS lookup returns IPv4 edges (87.248.119.251) but TCP to them also times out, so the substitution is data, not transport"
+ },
+ "artifacts": [
+  "artifacts/NVDA.US_result.json (60 KB contract)",
+  "artifacts/NVDA.US_brief.md (the reply the agent would send)",
+  "artifacts/NVDA.US_report.md (full Chinese report)",
+  "artifacts/NVDA.US_preview.png (1920x1160 structure chart)",
+  "artifacts/NVDA.US_backtest.json",
+  "artifacts/nvda_lse_1d.csv",
+  "artifacts/nvda_lse_bars.json",
+  "artifacts/nvda_pack.json"
+ ],
+ "scripts": {
+  "crosscheck.py": "verifies every dated level against the bars and recomputes the cited indicators",
+  "figures.py": "the level map and the band comparison"
+ },
+ "reproduce": [
+  "bash install.sh --agents codex",
+  "uv run --frozen --directory kline-structure-chart python scripts/analyze_and_forecast.py --market US --symbol NVDA.US --input artifacts/nvda_lse_bars.json --offline --output-dir artifacts/nvda --account-equity 100000 --max-risk-pct 0.01 --backtest",
+  "python3 scripts/crosscheck.py <path to>/NVDA.US_result.json",
+  "python3 scripts/figures.py"
+ ]
+}

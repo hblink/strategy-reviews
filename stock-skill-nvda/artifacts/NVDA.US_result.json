@@ -1,0 +1,2330 @@
+{
+  "schema_version": "6.1.0",
+  "meta": {
+    "symbol": "NVDA.US",
+    "name": "英伟达 (NVDA)",
+    "market": "US",
+    "asset_type": "equity",
+    "is_st": false,
+    "is_ipo_no_limit": false,
+    "board_lot": null,
+    "currency": "USD",
+    "timeframe": "1D",
+    "as_of": "2026-12-18",
+    "adjustment": "raw",
+    "color_scheme": "us_green_up",
+    "price_decimals": 2,
+    "data_source": "LOCAL_FILE(nvda_lse_bars.json)",
+    "timezone": "America/New_York",
+    "engine_version": "6.1.0",
+    "request": {
+      "symbol": "NVDA.US",
+      "market": "US",
+      "display_bars": 120,
+      "structure_bars": 120,
+      "horizon_bars": 15,
+      "max_risk_pct": 0.01,
+      "color_scheme": "auto"
+    }
+  },
+  "quality": {
+    "data_source": "LOCAL_FILE(nvda_lse_bars.json)",
+    "status": "PARTIAL",
+    "data_source_class": "LOCAL_FILE",
+    "benchmark_source": null,
+    "benchmark_source_class": null,
+    "warnings": [
+      "缺少大盘基准行情，regime_score 与相对强弱仅基于标的自身"
+    ],
+    "notes": [],
+    "provenance_errors": [],
+    "completed_bars_total": 760,
+    "display_bars": 120,
+    "structure_bars": 120,
+    "forecast_promotion_status": "PROMOTED",
+    "placeholder_bars_removed": {
+      "target": [],
+      "benchmark": []
+    }
+  },
+  "verdict": {
+    "action": "NEUTRAL_HOLD_WAIT",
+    "action_cn": "观望等待突破信号",
+    "setup_type": "RIGHT_SIDE_BREAKOUT",
+    "setup_label_cn": "右侧顺势突破确认",
+    "risk_veto": true,
+    "veto_reasons": [
+      "缺少大盘基准行情，无法执行先大盘、后个股检查，禁止给出做多确认",
+      "上攻突破缺乏成交量配合 (RVOL=1.10 < 1.15)，警惕假突破"
+    ],
+    "veto_codes": [
+      "BENCHMARK_MISSING",
+      "BREAKOUT_LOW_VOLUME"
+    ],
+    "rule_score": 39.1,
+    "rating": "NEUTRAL_WATCH",
+    "rating_cn": "多空分歧/等待确认",
+    "headline_cn": "【观望等待突破信号】综合规则分 39.1/100，当前属于「右侧顺势突破确认」；关键突破位 148.80，关键防守/止损位 126.91，TP1 160.75（净盈亏比 1.32）。",
+    "overextended": false,
+    "rule_detail": {
+      "components": {
+        "macro_trend_25": 2.5,
+        "structure_pattern_25": 20.5,
+        "strategy_trigger_25": 9.0,
+        "volume_benchmark_25": 7.1
+      },
+      "components_total": 39.1,
+      "regime_adjustment": {
+        "applied": false
+      },
+      "timeframes_aligned": {
+        "weekly_trend": "BEARISH_OR_FLAT",
+        "daily_structure": "above",
+        "active_bull_strategies": 0,
+        "active_bear_strategies": 1,
+        "causal_momentum_ic_15d": 0.228,
+        "scoring_regime": "MOMENTUM_TREND",
+        "weekly_60w_position_pct": 19.6
+      },
+      "scoring_method": "DETERMINISTIC_MULTI_FACTOR_RULE_V5",
+      "note": "rule_score 为确定性多维度规则加权分（0~100），不代表统计胜率或预测概率。"
+    },
+    "strategy_signals": [
+      {
+        "strategy_id": "supertrend_ema_trend",
+        "name_cn": "Supertrend + EMA200 趋势追踪",
+        "family": "TREND_FOLLOWING",
+        "direction": "BEARISH",
+        "state": "SHORT_ACTIVE",
+        "as_of": "2026-12-18",
+        "formula_verified": "SupertrendDir=-1 (Line=154.80) AND Close(141.77) vs EMA200(189.91)"
+      },
+      {
+        "strategy_id": "ema_ribbon_channel",
+        "name_cn": "EMA 20/50/200 均线丝带",
+        "family": "TREND_FOLLOWING",
+        "direction": "NEUTRAL",
+        "state": "NEUTRAL",
+        "as_of": "2026-12-18",
+        "formula_verified": "Close(141.77), EMA20(140.77), EMA50(164.84), EMA200(189.91)"
+      },
+      {
+        "strategy_id": "bollinger_squeeze_breakout",
+        "name_cn": "Bollinger Squeeze 波动率突破",
+        "family": "VOLATILITY_BREAKOUT",
+        "direction": "NEUTRAL",
+        "state": "NEUTRAL",
+        "as_of": "2026-12-18",
+        "formula_verified": "PrevBBW_Pct(87.5%) <= 25% AND Close(141.77) vs BB[112.96, 165.37] AND RVOL(1.10)"
+      },
+      {
+        "strategy_id": "rsi_stoch_mean_reversion",
+        "name_cn": "RSI + Stochastic 极值回归",
+        "family": "MEAN_REVERSION",
+        "direction": "NEUTRAL",
+        "state": "NEUTRAL",
+        "as_of": "2026-12-18",
+        "formula_verified": "RSI14=46.9 (prev=42.8), StochK=38.5 (prev=20.1)"
+      },
+      {
+        "strategy_id": "macd_zero_accel",
+        "name_cn": "MACD 零轴动量加速",
+        "family": "MOMENTUM",
+        "direction": "NEUTRAL",
+        "state": "NEUTRAL",
+        "as_of": "2026-12-18",
+        "formula_verified": "DIF=-12.143, Hist=[-0.042 -> 1.037 -> 2.224]"
+      }
+    ],
+    "anti_quant_traps": {
+      "bull_trap_churn": false,
+      "ignition_bull_trap_downgraded": false,
+      "gates_active": {
+        "ignition_trap_downgrade": true,
+        "algo_bleed_gate": true,
+        "bull_trap_churn": false,
+        "momentum_crowding": false
+      },
+      "algo_grinding_bleed": false,
+      "right_turn_confirmed": true,
+      "momentum_crowding": false,
+      "liquidity_sweep_reclaim": false,
+      "vpa_pullback_dryup": false,
+      "vpa_upthrust_distribution": false,
+      "close_in_range": 0.9746,
+      "upper_wick_ratio": 0.0254,
+      "body_to_range": 0.9465,
+      "effort_vs_result": 0.5557,
+      "warnings_cn": []
+    },
+    "bull_case": [
+      "结构触发：若日线放量收盘站稳 148.80（前低 11-12），回踩不破 143.52，上方空间指向 TP1 160.75 / TP2 169.56。",
+      "相对强弱：标的相对基准指数 NVDA.US 强弱比值为 1.00。"
+    ],
+    "bear_case": [
+      "空头证伪/失效线：若日线收盘跌破 116.31（已突破的上轨(回踩支撑)）或跌穿硬止损屏障 126.91，多头结构立即失效，下方风险指向 98.05。",
+      "反向形态警示：回归下降趋势通道 (OLS_Slope_on_NW_Close(-2.133/bar)  < 0 AND R^2(0.94) >= 0.72 OVER 60 bars)。",
+      "独立风控否决项：缺少大盘基准行情，无法执行先大盘、后个股检查，禁止给出做多确认",
+      "独立风控否决项：上攻突破缺乏成交量配合 (RVOL=1.10 < 1.15)，警惕假突破"
+    ]
+  },
+  "market_context": {
+    "index_symbol": "NVDA.US",
+    "index_name": "英伟达 (NVDA)",
+    "regime": "HIGH_VOLATILITY_CHAOS",
+    "regime_label_cn": "高波失序/极端波动",
+    "regime_score": 22.9,
+    "relative_strength_vs_index": 1.0,
+    "benchmark_missing": true,
+    "benchmark_as_of": null,
+    "relative_strength_as_of": null,
+    "benchmark_lag_sessions": null,
+    "source": "LOCAL_FILE(nvda_lse_bars.json)",
+    "bench_ret1": null,
+    "bench_ret5": null,
+    "structure": null,
+    "cycle": null,
+    "alignment": null
+  },
+  "structure": {
+    "last_close": 141.77,
+    "regime": {
+      "regime": "HIGH_VOLATILITY_CHAOS",
+      "label_cn": "高波失序/极端波动",
+      "regime_score": 22.9,
+      "routed_strategy_family": "DEFENSIVE_WAIT",
+      "evidence": {
+        "adx14": 43.98,
+        "bbw_percentile_120": 86.67,
+        "hv_ratio_20_60": 1.484,
+        "vix": null,
+        "close_vs_ema60_pct": -16.72,
+        "close_vs_ema200_pct": -25.35
+      },
+      "formula_verified": "ADX14=44.0, BBW_Pct120=86.7%, HV20/60=1.48, +DI=18.4/-DI=26.9 -> HIGH_VOLATILITY_CHAOS"
+    },
+    "key_levels": {
+      "resistances": [
+        {
+          "price": 141.96,
+          "sources": [
+            "近期高点 12-18"
+          ]
+        },
+        {
+          "price": 148.8,
+          "sources": [
+            "前低 11-12"
+          ]
+        },
+        {
+          "price": 160.75,
+          "sources": [
+            "前高 12-01"
+          ]
+        },
+        {
+          "price": 163.49,
+          "sources": [
+            "前低 2026-03-30"
+          ]
+        },
+        {
+          "price": 164.0,
+          "sources": [
+            "前低 2025-09-05"
+          ]
+        },
+        {
+          "price": 165.3,
+          "sources": [
+            "0.382反弹位"
+          ]
+        },
+        {
+          "price": 168.79,
+          "sources": [
+            "前低 2025-08-20"
+          ]
+        },
+        {
+          "price": 169.54,
+          "sources": [
+            "前低 2025-11-25",
+            "前低 2026-02-05"
+          ]
+        },
+        {
+          "price": 170.14,
+          "sources": [
+            "前低 2025-12-17"
+          ]
+        },
+        {
+          "price": 171.49,
+          "sources": [
+            "前高 11-13",
+            "前高 11-23"
+          ]
+        },
+        {
+          "price": 173.09,
+          "sources": [
+            "前低 2026-03-02"
+          ]
+        },
+        {
+          "price": 176.21,
+          "sources": [
+            "前低 2025-10-17"
+          ]
+        },
+        {
+          "price": 177.31,
+          "sources": [
+            "前低 2026-01-20"
+          ]
+        },
+        {
+          "price": 178.9,
+          "sources": [
+            "前低 2025-11-07",
+            "前低 11-05"
+          ]
+        },
+        {
+          "price": 179.65,
+          "sources": [
+            "前低 2025-11-18"
+          ]
+        },
+        {
+          "price": 180.21,
+          "sources": [
+            "0.500反弹位"
+          ]
+        },
+        {
+          "price": 183.1,
+          "sources": [
+            "缺口下沿 11-09"
+          ]
+        },
+        {
+          "price": 183.7,
+          "sources": [
+            "MA60",
+            "缺口上沿 11-09"
+          ]
+        },
+        {
+          "price": 184.46,
+          "sources": [
+            "前高 2025-08-28"
+          ]
+        },
+        {
+          "price": 185.23,
+          "sources": [
+            "前高 2025-07-31"
+          ]
+        },
+        {
+          "price": 188.78,
+          "sources": [
+            "前低 07-29",
+            "前高 2026-03-16"
+          ]
+        },
+        {
+          "price": 189.8,
+          "sources": [
+            "前低 2026-06-29"
+          ]
+        },
+        {
+          "price": 191.0,
+          "sources": [
+            "前高 2025-12-08"
+          ]
+        },
+        {
+          "price": 193.64,
+          "sources": [
+            "前高 2026-01-05"
+          ]
+        },
+        {
+          "price": 194.5,
+          "sources": [
+            "前高 2026-01-30",
+            "前低 2026-05-04",
+            "前高 11-06"
+          ]
+        },
+        {
+          "price": 195.12,
+          "sources": [
+            "0.618反弹位"
+          ]
+        },
+        {
+          "price": 195.63,
+          "sources": [
+            "前高 2025-10-10"
+          ]
+        },
+        {
+          "price": 198.59,
+          "sources": [
+            "前高 2025-11-19",
+            "MA120"
+          ]
+        },
+        {
+          "price": 200.05,
+          "sources": [
+            "前高 2025-11-10"
+          ]
+        },
+        {
+          "price": 203.49,
+          "sources": [
+            "前低 08-26",
+            "前高 2026-02-25"
+          ]
+        },
+        {
+          "price": 208.78,
+          "sources": [
+            "前低 2026-05-27",
+            "前低 09-14"
+          ]
+        },
+        {
+          "price": 212.18,
+          "sources": [
+            "前高 2025-10-29"
+          ]
+        },
+        {
+          "price": 214.49,
+          "sources": [
+            "前高 07-22"
+          ]
+        },
+        {
+          "price": 218.81,
+          "sources": [
+            "前高 2026-04-27"
+          ]
+        },
+        {
+          "price": 228.0,
+          "sources": [
+            "前高 08-17"
+          ]
+        },
+        {
+          "price": 234.77,
+          "sources": [
+            "前高 09-04",
+            "前高 2026-06-02"
+          ]
+        },
+        {
+          "price": 237.97,
+          "sources": [
+            "前高 2026-05-14"
+          ]
+        },
+        {
+          "price": 243.37,
+          "sources": [
+            "前高 10-06",
+            "近120日最高 10-06"
+          ]
+        }
+      ],
+      "supports": [
+        {
+          "price": 141.17,
+          "sources": [
+            "前低 11-25"
+          ]
+        },
+        {
+          "price": 139.17,
+          "sources": [
+            "MA20"
+          ]
+        },
+        {
+          "price": 134.71,
+          "sources": [
+            "前高 12-10"
+          ]
+        },
+        {
+          "price": 128.02,
+          "sources": [
+            "缺口上沿 12-17"
+          ]
+        },
+        {
+          "price": 126.1,
+          "sources": [
+            "ABC 0.382倍位",
+            "缺口下沿 12-17"
+          ]
+        },
+        {
+          "price": 124.5,
+          "sources": [
+            "前低 11-20"
+          ]
+        },
+        {
+          "price": 122.99,
+          "sources": [
+            "前低 12-09"
+          ]
+        },
+        {
+          "price": 117.05,
+          "sources": [
+            "近120日最低 12-15",
+            "前低 12-15"
+          ]
+        },
+        {
+          "price": 116.31,
+          "sources": [
+            "已突破的上轨(回踩支撑)"
+          ]
+        },
+        {
+          "price": 115.65,
+          "sources": [
+            "形态下轨"
+          ]
+        },
+        {
+          "price": 98.05,
+          "sources": [
+            "ABC 0.618倍位"
+          ]
+        },
+        {
+          "price": 95.01,
+          "sources": [
+            "前低 2025-04-21"
+          ]
+        },
+        {
+          "price": 52.64,
+          "sources": [
+            "ABC 1.000倍位"
+          ]
+        }
+      ]
+    },
+    "support_zone": [
+      139.17,
+      141.17
+    ],
+    "resistance_zone": [
+      141.96,
+      148.8
+    ],
+    "channel": {
+      "pattern": "下降楔形",
+      "fitted": true,
+      "status": "above",
+      "status_run_bars": 3,
+      "status_text": "2026-12-16 起收盘站上上轨，已连续 3 个交易日（向上突破）",
+      "status_short": "12-16起收盘站上上轨·3日",
+      "upper": {
+        "start": {
+          "idx": 101,
+          "day": "2026-11-23",
+          "price": 171.51
+        },
+        "end": {
+          "idx": 113,
+          "day": "2026-12-10",
+          "price": 134.71
+        },
+        "touches": [
+          "2026-11-23",
+          "2026-12-01",
+          "2026-12-10"
+        ]
+      },
+      "lower": {
+        "start": {
+          "idx": 100,
+          "day": "2026-11-20",
+          "price": 124.5
+        },
+        "end": {
+          "idx": 116,
+          "day": "2026-12-15",
+          "price": 117.05
+        },
+        "touches": [
+          "2026-11-20",
+          "2026-12-09",
+          "2026-12-15"
+        ]
+      },
+      "h1": {
+        "idx": 101,
+        "day": "2026-11-23",
+        "price": 171.51
+      },
+      "h2": {
+        "idx": 113,
+        "day": "2026-12-10",
+        "price": 134.71
+      },
+      "l1": {
+        "idx": 100,
+        "day": "2026-11-20",
+        "price": 124.5
+      },
+      "l2": {
+        "idx": 116,
+        "day": "2026-12-15",
+        "price": 117.05
+      },
+      "slope_upper_per_day": -3.067,
+      "slope_lower_per_day": -0.466,
+      "upper_today": 116.31,
+      "lower_today": 115.65,
+      "height_at_start": 47.48,
+      "width_ratio": 0.01,
+      "apex_bars_ahead": 0.3,
+      "apex_day": null,
+      "expired": false,
+      "fit_check": {
+        "flat_pct_per_bar": 0.2219,
+        "upper": {
+          "rail_slope_pct_per_bar": -2.1631,
+          "theil_sen_slope_pct_per_bar": -2.1631,
+          "consistent": true
+        },
+        "lower": {
+          "rail_slope_pct_per_bar": -0.3284,
+          "theil_sen_slope_pct_per_bar": -0.688,
+          "consistent": true
+        }
+      }
+    },
+    "fib_levels": {
+      "kind": "反弹位",
+      "from_high": {
+        "day": "2026-10-06",
+        "high": 243.37
+      },
+      "to_low": {
+        "day": "2026-12-15",
+        "low": 117.05
+      },
+      "retracements": [
+        {
+          "ratio": 0.236,
+          "price": 146.86,
+          "dist_pts": 5.09,
+          "status": "上方压力"
+        },
+        {
+          "ratio": 0.382,
+          "price": 165.3,
+          "dist_pts": 23.53,
+          "status": "上方压力"
+        },
+        {
+          "ratio": 0.5,
+          "price": 180.21,
+          "dist_pts": 38.44,
+          "status": "上方压力"
+        },
+        {
+          "ratio": 0.618,
+          "price": 195.12,
+          "dist_pts": 53.35,
+          "status": "上方压力"
+        },
+        {
+          "ratio": 0.786,
+          "price": 216.34,
+          "dist_pts": 74.57,
+          "status": "上方压力"
+        }
+      ]
+    },
+    "recent_gaps": [
+      {
+        "day": "2026-11-09",
+        "type": "下跳空缺口(上方压力)",
+        "range": [
+          183.1,
+          183.8
+        ]
+      },
+      {
+        "day": "2026-12-17",
+        "type": "上跳空缺口(下方支撑)",
+        "range": [
+          125.89,
+          128.02
+        ]
+      }
+    ],
+    "abc_scenario": {
+      "direction": "down",
+      "label": "下跌ABC",
+      "reversal": 0.05,
+      "a_start": {
+        "idx": 67,
+        "day": "2026-10-06",
+        "price": 243.37
+      },
+      "a_end": {
+        "idx": 100,
+        "day": "2026-11-20",
+        "price": 124.5
+      },
+      "b_end": {
+        "idx": 101,
+        "day": "2026-11-23",
+        "price": 171.51
+      },
+      "a_range": 118.87,
+      "b_retrace": 0.395,
+      "c_progress": {
+        "idx": 116,
+        "day": "2026-12-15",
+        "extreme": 117.05,
+        "c_over_a": 0.458,
+        "phase": "C浪已越过A浪终点（创出新低）",
+        "deepest_level_reached": 0.382
+      },
+      "levels": [
+        {
+          "ratio": 0.382,
+          "price": 126.1,
+          "state": "曾收破已收回",
+          "intraday": null,
+          "drawn": true
+        },
+        {
+          "ratio": 0.618,
+          "price": 98.05,
+          "state": "未触及",
+          "intraday": null,
+          "drawn": false
+        },
+        {
+          "ratio": 1.0,
+          "price": 52.64,
+          "state": "未触及",
+          "intraday": null,
+          "drawn": false
+        }
+      ],
+      "intraday_note": null,
+      "invalidation": "日线收盘越过该线才算，盘中刺破不算",
+      "count_invalidation": {
+        "price": 171.51,
+        "text": "日线收盘站上 B 浪终点 171.51，此计数失效"
+      }
+    },
+    "wave_counts": [
+      {
+        "direction": "down",
+        "label": "下跌ABC",
+        "reversal": 0.05,
+        "a_start": {
+          "idx": 67,
+          "day": "2026-10-06",
+          "price": 243.37
+        },
+        "a_end": {
+          "idx": 100,
+          "day": "2026-11-20",
+          "price": 124.5
+        },
+        "b_end": {
+          "idx": 101,
+          "day": "2026-11-23",
+          "price": 171.51
+        },
+        "a_range": 118.87,
+        "b_retrace": 0.395,
+        "c_progress": {
+          "idx": 116,
+          "day": "2026-12-15",
+          "extreme": 117.05,
+          "c_over_a": 0.458,
+          "phase": "C浪已越过A浪终点（创出新低）",
+          "deepest_level_reached": 0.382
+        },
+        "levels": [
+          {
+            "ratio": 0.382,
+            "price": 126.1,
+            "state": "曾收破已收回",
+            "intraday": null,
+            "drawn": true
+          },
+          {
+            "ratio": 0.618,
+            "price": 98.05,
+            "state": "未触及",
+            "intraday": null,
+            "drawn": false
+          },
+          {
+            "ratio": 1.0,
+            "price": 52.64,
+            "state": "未触及",
+            "intraday": null,
+            "drawn": false
+          }
+        ],
+        "intraday_note": null,
+        "invalidation": "日线收盘越过该线才算，盘中刺破不算",
+        "count_invalidation": {
+          "price": 171.51,
+          "text": "日线收盘站上 B 浪终点 171.51，此计数失效"
+        },
+        "role": "主计数",
+        "a_range_atr": 9.4
+      },
+      {
+        "direction": "down",
+        "label": "下跌ABC",
+        "reversal": 0.05,
+        "a_start": {
+          "idx": 101,
+          "day": "2026-11-23",
+          "price": 171.51
+        },
+        "a_end": {
+          "idx": 116,
+          "day": "2026-12-15",
+          "price": 117.05
+        },
+        "b_end": {
+          "idx": 119,
+          "day": "2026-12-18",
+          "price": 141.96
+        },
+        "a_range": 54.46,
+        "b_retrace": 0.457,
+        "c_progress": {
+          "idx": 119,
+          "day": "2026-12-18",
+          "extreme": 141.96,
+          "c_over_a": 0.0,
+          "phase": "B浪可能仍在延续，C浪尚未确认",
+          "deepest_level_reached": null
+        },
+        "levels": [
+          {
+            "ratio": 0.382,
+            "price": 121.16,
+            "state": "未触及",
+            "intraday": null,
+            "drawn": true
+          },
+          {
+            "ratio": 0.618,
+            "price": 108.3,
+            "state": "未触及",
+            "intraday": null,
+            "drawn": true
+          },
+          {
+            "ratio": 1.0,
+            "price": 87.5,
+            "state": "未触及",
+            "intraday": null,
+            "drawn": false
+          }
+        ],
+        "intraday_note": null,
+        "invalidation": "日线收盘越过该线才算，盘中刺破不算",
+        "count_invalidation": {
+          "price": 141.96,
+          "text": "日线收盘站上 B 浪终点 141.96，此计数失效"
+        },
+        "role": "备选计数",
+        "a_range_atr": 4.3
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "KERNEL_SMOOTHED_DOWNTREND",
+        "name_cn": "回归下降趋势通道",
+        "category": "geometric",
+        "direction": "BEARISH",
+        "observed_at": "2026-09-25",
+        "confirmed_at": "2026-12-18",
+        "formula_verified": "OLS_Slope_on_NW_Close(-2.133/bar)  < 0 AND R^2(0.94) >= 0.72 OVER 60 bars"
+      }
+    ],
+    "extended_patterns": [
+      {
+        "pattern": "CDL_INSIDE_BAR",
+        "name_cn": "内包孕线(Inside Bar)",
+        "direction": "NEUTRAL",
+        "observed_at": "2026-12-08"
+      },
+      {
+        "pattern": "NR7_COMPRESSION",
+        "name_cn": "NR7 七日最窄波动",
+        "direction": "NEUTRAL",
+        "observed_at": "2026-12-08"
+      },
+      {
+        "pattern": "CDL_INSIDE_BAR",
+        "name_cn": "内包孕线(Inside Bar)",
+        "direction": "NEUTRAL",
+        "observed_at": "2026-12-10"
+      },
+      {
+        "pattern": "NR4_COMPRESSION",
+        "name_cn": "NR4 四日最窄波动",
+        "direction": "NEUTRAL",
+        "observed_at": "2026-12-18"
+      }
+    ],
+    "smc": {
+      "fvgs": [
+        {
+          "kind": "BEARISH_FVG",
+          "day": "2026-10-14",
+          "idx": 73,
+          "zone": [
+            219.99,
+            223.05
+          ],
+          "status": "MITIGATED",
+          "formula_verified": "Low[2026-10-13](223.05) - High[2026-10-15](219.99) > 0.2*ATR(6.57)"
+        },
+        {
+          "kind": "BEARISH_FVG",
+          "day": "2026-11-05",
+          "idx": 89,
+          "zone": [
+            194.9,
+            199.62
+          ],
+          "status": "OPEN",
+          "formula_verified": "Low[2026-11-04](199.62) - High[2026-11-06](194.90) > 0.2*ATR(8.49)"
+        }
+      ],
+      "order_blocks": [
+        {
+          "kind": "BULLISH_ORDER_BLOCK",
+          "day": "2026-12-15",
+          "idx": 116,
+          "zone": [
+            117.05,
+            124.73
+          ],
+          "status": "ACTIVE",
+          "formula_verified": "LastBearBar[2026-12-15] before BOS(134.71), Close stays >= 117.05"
+        }
+      ],
+      "structure_breaks": [
+        {
+          "type": "BULLISH_BOS",
+          "day": "2026-12-17",
+          "idx": 118,
+          "broken_level": 134.71,
+          "pivot_day": "2026-12-10",
+          "formula_verified": "Close[2026-12-17](135.04) > SwingHigh[2026-12-10](134.71)"
+        }
+      ],
+      "note": "SMC 区域由 OHLCV 代数规则确定性计算，代表算法结构区而非逐笔机构持仓。",
+      "choch": [
+        {
+          "type": "BULLISH_CHOCH",
+          "day": "2026-12-17",
+          "broken_level": 134.71,
+          "pivot_day": "2026-12-10"
+        }
+      ],
+      "liquidity_pools": [],
+      "premium_discount": {
+        "equilibrium": 138.9,
+        "position_pct": 56.6,
+        "current_zone": "PREMIUM",
+        "bull_ote_zone": [
+          126.4,
+          133.74
+        ],
+        "bear_ote_zone": [
+          144.06,
+          151.4
+        ]
+      },
+      "pivot_sequence": "EQH→HL→LH→LL→LH→LL"
+    },
+    "volume_profile": {
+      "poc_price": 219.69,
+      "vah_price": 238.11,
+      "val_price": 153.89,
+      "value_area_coverage": 0.7,
+      "lookback_bars": 120,
+      "approximation_method": "ohlcv_range_partition_v1",
+      "note": "由 OHLCV 价格区间近似计算的成交分布，不等于真实持仓筹码成本。"
+    },
+    "tested_zones": {
+      "atr_abs": 12.58,
+      "atr_basis": "STRUCTURE_ATR20",
+      "prev_bar_day": "2026-12-17",
+      "scales": [
+        {
+          "scale": "MAJOR",
+          "scale_cn": "主级别",
+          "zigzag_threshold_pct": 8.0,
+          "skipped_reason": null,
+          "zones": [
+            {
+              "zone_id": "MAJOR-SUPPORT-2026-11-20",
+              "side": "SUPPORT",
+              "side_cn": "支撑",
+              "name_cn": "三重底",
+              "touch_count": 3,
+              "confirmed_touch_count": 3,
+              "touches": [
+                {
+                  "day": "2026-11-20",
+                  "price": 124.5,
+                  "confirmed": true,
+                  "confirmed_at_day": "2026-11-23"
+                },
+                {
+                  "day": "2026-12-09",
+                  "price": 122.99,
+                  "confirmed": true,
+                  "confirmed_at_day": "2026-12-10"
+                },
+                {
+                  "day": "2026-12-15",
+                  "price": 117.05,
+                  "confirmed": true,
+                  "confirmed_at_day": "2026-12-17"
+                }
+              ],
+              "touches_truncated": false,
+              "zone_low_price": 117.05,
+              "zone_high_price": 124.5,
+              "neckline_price": 171.51,
+              "height_abs": 54.46,
+              "height_atr": 4.33,
+              "measured_move_price": 225.97,
+              "break_price": 110.76,
+              "confirm_price": null,
+              "sequence": "FALLING",
+              "sequence_cn": "低点逐次降低",
+              "first_last_atr": -0.59,
+              "state": "HOLDING",
+              "state_cn": "价区守住、未过颈线",
+              "state_since_day": null,
+              "selected_because": [
+                "NEAREST_ACTIVE",
+                "RECENT"
+              ],
+              "intraday_note": null,
+              "summary_cn": "三重底：2026-11-20 124.50、2026-12-09 122.99、2026-12-15 117.05；价区 117.05~124.50，颈线 171.51。收盘站上颈线 171.51 为突破，测量位 225.97；收盘跌破 110.76 判定破位。"
+            },
+            {
+              "zone_id": "MAJOR-RESISTANCE-2026-11-13",
+              "side": "RESISTANCE",
+              "side_cn": "压力",
+              "name_cn": "双顶",
+              "touch_count": 2,
+              "confirmed_touch_count": 2,
+              "touches": [
+                {
+                  "day": "2026-11-13",
+                  "price": 171.49,
+                  "confirmed": true,
+                  "confirmed_at_day": "2026-11-16"
+                },
+                {
+                  "day": "2026-11-23",
+                  "price": 171.51,
+                  "confirmed": true,
+                  "confirmed_at_day": "2026-11-24"
+                }
+              ],
+              "touches_truncated": false,
+              "zone_low_price": 171.49,
+              "zone_high_price": 171.51,
+              "neckline_price": 124.5,
+              "height_abs": 47.01,
+              "height_atr": 3.74,
+              "measured_move_price": 77.49,
+              "break_price": 177.8,
+              "confirm_price": null,
+              "sequence": "RISING",
+              "sequence_cn": "高点逐次抬高",
+              "first_last_atr": 0.0,
+              "state": "HOLDING",
+              "state_cn": "价区压住、未破颈线",
+              "state_since_day": null,
+              "selected_because": [
+                "NEAREST_ACTIVE",
+                "RECENT"
+              ],
+              "intraday_note": null,
+              "summary_cn": "双顶：2026-11-13 171.49、2026-11-23 171.51；价区 171.49~171.51，颈线 124.50。收盘跌破颈线 124.50 为破位，测量位 77.49；收盘站上 177.80 判定价区被突破。"
+            },
+            {
+              "zone_id": "MAJOR-RESISTANCE-2026-12-10",
+              "side": "RESISTANCE",
+              "side_cn": "压力",
+              "name_cn": "双顶（第 2 次测试进行中，未确认）",
+              "touch_count": 2,
+              "confirmed_touch_count": 1,
+              "touches": [
+                {
+                  "day": "2026-12-10",
+                  "price": 134.71,
+                  "confirmed": true,
+                  "confirmed_at_day": "2026-12-11"
+                },
+                {
+                  "day": "2026-12-18",
+                  "price": 141.96,
+                  "confirmed": false,
+                  "confirmed_at_day": null
+                }
+              ],
+              "touches_truncated": false,
+              "zone_low_price": 134.71,
+              "zone_high_price": 134.71,
+              "neckline_price": 117.05,
+              "height_abs": 17.66,
+              "height_atr": 1.4,
+              "measured_move_price": 99.39,
+              "break_price": 141.0,
+              "confirm_price": 130.6,
+              "sequence": "RISING",
+              "sequence_cn": "高点逐次抬高",
+              "first_last_atr": 0.58,
+              "state": "BROKEN",
+              "state_cn": "已突破",
+              "state_since_day": "2026-12-18",
+              "selected_because": [
+                "RECENT"
+              ],
+              "intraday_note": null,
+              "summary_cn": "双顶（第 2 次测试进行中，未确认）：2026-12-10 134.71、2026-12-18 141.96（未确认）；价区 134.71~134.71，颈线 117.05。已于 2026-12-18 收盘站上失效价 141.00，压力转为下方支撑；收盘重新跌回 134.71 及以下视为收回。"
+            }
+          ],
+          "head_shoulders": [],
+          "platform": {
+            "lower_price": 117.05,
+            "upper_price": 171.51,
+            "lower_zone_id": "MAJOR-SUPPORT-2026-11-20",
+            "upper_zone_id": "MAJOR-RESISTANCE-2026-11-13",
+            "lower_touch_count": 3,
+            "upper_touch_count": 2,
+            "gap_atr": 3.73,
+            "since_day": "2026-11-13",
+            "summary_cn": "平台：下沿 117.05（3 次测试）、上沿 171.51（2 次测试），自 2026-11-13 起，两沿间距 3.73 个 ATR。平台是两个价区的组合描述，任一侧破位或越过颈线后不再成立。"
+          }
+        },
+        {
+          "scale": "MINOR",
+          "scale_cn": "次级别",
+          "zigzag_threshold_pct": 4.0,
+          "skipped_reason": null,
+          "zones": [
+            {
+              "zone_id": "MINOR-SUPPORT-2026-11-20",
+              "side": "SUPPORT",
+              "side_cn": "支撑",
+              "name_cn": "三重底",
+              "touch_count": 3,
+              "confirmed_touch_count": 3,
+              "touches": [
+                {
+                  "day": "2026-11-20",
+                  "price": 124.5,
+                  "confirmed": true,
+                  "confirmed_at_day": "2026-11-23"
+                },
+                {
+                  "day": "2026-12-07",
+                  "price": 126.54,
+                  "confirmed": true,
+                  "confirmed_at_day": "2026-12-08"
+                },
+                {
+                  "day": "2026-12-11",
+                  "price": 122.78,
+                  "confirmed": true,
+                  "confirmed_at_day": "2026-12-14"
+                }
+              ],
+              "touches_truncated": false,
+              "zone_low_price": 122.78,
+              "zone_high_price": 126.54,
+              "neckline_price": 171.51,
+              "height_abs": 48.73,
+              "height_atr": 3.87,
+              "measured_move_price": 220.24,
+              "break_price": 116.49,
+              "confirm_price": null,
+              "sequence": "MIXED",
+              "sequence_cn": "低点不单调",
+              "first_last_atr": -0.14,
+              "state": "HOLDING",
+              "state_cn": "价区守住、未过颈线",
+              "state_since_day": null,
+              "selected_because": [
+                "NEAREST_ACTIVE",
+                "RECENT"
+              ],
+              "intraday_note": null,
+              "summary_cn": "三重底：2026-11-20 124.50、2026-12-07 126.54、2026-12-11 122.78；价区 122.78~126.54，颈线 171.51。收盘站上颈线 171.51 为突破，测量位 220.24；收盘跌破 116.49 判定破位。"
+            },
+            {
+              "zone_id": "MINOR-RESISTANCE-2026-11-13",
+              "same_as_zone_id": "MAJOR-RESISTANCE-2026-11-13"
+            }
+          ],
+          "head_shoulders": [],
+          "platform": {
+            "lower_price": 122.78,
+            "upper_price": 171.51,
+            "lower_zone_id": "MINOR-SUPPORT-2026-11-20",
+            "upper_zone_id": "MINOR-RESISTANCE-2026-11-13",
+            "lower_touch_count": 3,
+            "upper_touch_count": 2,
+            "gap_atr": 3.57,
+            "since_day": "2026-11-13",
+            "summary_cn": "平台：下沿 122.78（3 次测试）、上沿 171.51（2 次测试），自 2026-11-13 起，两沿间距 3.57 个 ATR。平台是两个价区的组合描述，任一侧破位或越过颈线后不再成立。"
+          }
+        }
+      ],
+      "changes": [
+        {
+          "scale": "MAJOR",
+          "object_type": "ZONE",
+          "object_id": "MAJOR-RESISTANCE-2026-12-10",
+          "change": "TOUCH_UPDATED",
+          "change_cn": "触点更新",
+          "from": null,
+          "to": null,
+          "reason": null,
+          "threshold_changed": false,
+          "detail_cn": "双顶（首触点 2026-12-10）的未确认高点更新为 2026-12-18 141.96"
+        },
+        {
+          "scale": "MAJOR",
+          "object_type": "ZONE",
+          "object_id": "MAJOR-RESISTANCE-2026-12-10",
+          "change": "STATE_CHANGED",
+          "change_cn": "状态变化",
+          "from": "TESTING",
+          "to": "BROKEN",
+          "reason": null,
+          "threshold_changed": false,
+          "detail_cn": "双顶（首触点 2026-12-10）：测试进行中 → 已突破"
+        },
+        {
+          "scale": "MINOR",
+          "object_type": "ZONE",
+          "object_id": "MINOR-SUPPORT-2026-11-25",
+          "change": "ZONE_DISSOLVED",
+          "change_cn": "价区不再列出",
+          "from": "BROKEN",
+          "to": null,
+          "reason": "EXPIRED",
+          "threshold_changed": false,
+          "detail_cn": "双底（首触点 2026-11-25）不再列出：破位后超过 3 根K线才收回，价区失效"
+        },
+        {
+          "scale": "MINOR",
+          "object_type": "ZONE",
+          "object_id": "MINOR-RESISTANCE-2026-12-09",
+          "change": "ZONE_DISSOLVED",
+          "change_cn": "价区不再列出",
+          "from": "TESTING",
+          "to": null,
+          "reason": "HEIGHT",
+          "threshold_changed": false,
+          "detail_cn": "双顶（首触点 2026-12-09）不再列出：颈线高度不足 1.2 个 ATR"
+        }
+      ]
+    }
+  },
+  "indicators": {
+    "trend": {
+      "sma20": 139.17,
+      "sma60": 183.7,
+      "sma120": 198.71,
+      "sma250": 196.38,
+      "ema20": 140.77,
+      "ema50": 164.84,
+      "ema60": 170.24,
+      "ema200": 189.91,
+      "vwap20": 140.13,
+      "supertrend_line": 154.8,
+      "supertrend_dir": -1,
+      "adx14": 43.98,
+      "plus_di14": 18.45,
+      "minus_di14": 26.91
+    },
+    "momentum": {
+      "rsi14": 46.89,
+      "rsi14_prev": 42.84,
+      "macd_dif": -12.143,
+      "macd_dea": -14.367,
+      "macd_hist": 2.224,
+      "stoch_k": 38.47,
+      "stoch_d": 21.94,
+      "rvol20": 1.1
+    },
+    "volatility": {
+      "atr14": 11.01,
+      "atr20_pct": 8.88,
+      "bb_upper": 165.37,
+      "bb_mid": 139.17,
+      "bb_lower": 112.96,
+      "bbw": 0.3766,
+      "bbw_percentile_120": 86.67
+    },
+    "qlib_factors": {
+      "close_in_range": 0.9746,
+      "body_to_range": 0.9465,
+      "upper_wick_ratio": 0.0254,
+      "lower_wick_ratio": 0.0281,
+      "wick_skewness": 0.0027,
+      "effort_vs_result": 0.5577,
+      "corr_close_logvol_20d": 0.1398,
+      "atr_norm_momentum_10d": 0.2341,
+      "hv20_annualized": 1.235,
+      "hv60_annualized": 0.8322,
+      "hv_ratio_20_60": 1.484,
+      "vwap20_deviation_atr": 0.1492,
+      "vpa_pullback_dryup": false,
+      "vpa_upthrust_distribution": false
+    },
+    "tv_indicators": {
+      "obv": -485377549.0,
+      "mfi14": 39.79,
+      "cmf20": 0.0073,
+      "kdj_k": 57.86,
+      "kdj_d": 34.62,
+      "kdj_j": 104.35,
+      "cci20": 1.79,
+      "willr14": -43.43,
+      "kc_upper": 157.28,
+      "kc_lower": 124.26,
+      "ttm_squeeze_on": false,
+      "ttm_squeeze_state": "OFF",
+      "ttm_squeeze_momentum": -12.9807,
+      "ichimoku_cloud_position": "BELOW_CLOUD",
+      "avwap_ytd": 188.59,
+      "avwap_swing_high": 128.73,
+      "avwap_swing_low": 129.77,
+      "pivot_weekly_p": 130.08,
+      "pivot_monthly_p": 162.49
+    },
+    "mtf_technicals": {
+      "1D": {
+        "label_cn": "多空条件均衡",
+        "bull": 6,
+        "neutral": 4,
+        "bear": 8
+      },
+      "1W": {
+        "label_cn": "偏空条件占优",
+        "bull": 0,
+        "neutral": 2,
+        "bear": 14
+      },
+      "1M": {
+        "label_cn": "偏空条件占优",
+        "bull": 1,
+        "neutral": 3,
+        "bear": 7
+      }
+    }
+  },
+  "scenarios": {
+    "horizon_bars": 15,
+    "atr_pct": 8.88,
+    "sigma_1d_pct": 5.243,
+    "min_trigger_distance_atr": 0.5,
+    "breakout_level": {
+      "price": 148.8,
+      "source": "前低 11-12"
+    },
+    "breakdown_level": {
+      "price": 116.31,
+      "source": "已突破的上轨(回踩支撑)"
+    },
+    "contested_levels": [
+      {
+        "price": 141.96,
+        "sources": [
+          "近期高点 12-18"
+        ],
+        "side": "above"
+      },
+      {
+        "price": 141.17,
+        "sources": [
+          "前低 11-25"
+        ],
+        "side": "below"
+      },
+      {
+        "price": 139.17,
+        "sources": [
+          "MA20"
+        ],
+        "side": "below"
+      }
+    ],
+    "paths": {
+      "bull": {
+        "name": "上攻突破路径",
+        "trigger": "日线放量收盘站上 148.80（前低 11-12）",
+        "retest_hold": 143.52,
+        "target_price": 160.75,
+        "target_source": "前高 12-01",
+        "invalidation": "突破后收盘跌回 143.52 下方视为假突破"
+      },
+      "neutral": {
+        "name": "区间震荡路径",
+        "range": [
+          129.04,
+          148.8
+        ],
+        "target_price": 138.92,
+        "condition": "收盘既未站上 148.80 也未跌破 116.31"
+      },
+      "bear": {
+        "name": "下探破位路径",
+        "trigger": "日线收盘跌破 116.31（已突破的上轨(回踩支撑)）",
+        "rebound_cap": 120.44,
+        "target_price": 98.05,
+        "target_source": "ABC 0.618倍位",
+        "invalidation": "跌破后收盘重新站回 120.44 上方视为假跌破"
+      }
+    },
+    "active": [
+      {
+        "id": "BREAKOUT_RETEST",
+        "name": "突破回踩",
+        "direction": "BULLISH",
+        "status": "ACTIVE",
+        "status_cn": "已在进行中",
+        "selection_role": "PRECONDITION_MET",
+        "precondition_template": "刚收盘突破轨道或颈线 ≤ 5 根",
+        "precondition_met": true,
+        "precondition_rationale": "近 5 根 K 线内已收盘站上轨道/颈线 134.71（12-16起收盘站上上轨·3日）",
+        "applicability_score": 92.0,
+        "trigger": "已在进行中（已突破 134.71，回踩守住 128.42 即确认有效）",
+        "trigger_price": null,
+        "reference_trigger_price": 134.71,
+        "trigger_distance_atr": 0.56,
+        "target_price": 172.46,
+        "target_source_template": "形态高度测量",
+        "target_source": "形态高度测量 / 前高 12-01",
+        "invalidation": "收盘跌回轨道内超过 0.5 个 ATR（跌破 128.42）",
+        "invalidation_template": "收盘跌回轨道内超过 0.5 个 ATR",
+        "invalidation_price": 128.42
+      },
+      {
+        "id": "APEX_BREAKOUT",
+        "name": "收敛末端变盘",
+        "direction": "BIDIRECTIONAL",
+        "status": "PENDING_TRIGGER",
+        "status_cn": "待触发",
+        "selection_role": "PRECONDITION_MET",
+        "precondition_template": "距收敛顶点 ≤ 10 根",
+        "precondition_met": true,
+        "precondition_rationale": "下降楔形进入末端（距收敛顶点 0.3 根 K 线），通道宽度已收窄至 0.1 个 ATR",
+        "applicability_score": 90.0,
+        "trigger": "双向变盘：放量上破 148.80 看至 179.66，或下破 116.31 看至 85.45",
+        "trigger_price": 148.8,
+        "reference_trigger_price": 148.8,
+        "trigger_distance_atr": 0.56,
+        "target_price": 179.66,
+        "target_source_template": "双向，形态起点高度",
+        "target_source": "双向，形态起点高度（上向 179.66 / 下向 85.45）",
+        "invalidation": "—",
+        "invalidation_template": "—",
+        "invalidation_price": 138.92,
+        "alt_target_price": 85.45
+      },
+      {
+        "id": "TREND_CONTINUATION",
+        "name": "趋势延续",
+        "direction": "BULLISH",
+        "status": "PENDING_TRIGGER",
+        "status_cn": "待触发",
+        "selection_role": "PRECONDITION_MET",
+        "precondition_template": "通道或推动浪 3/5 进行中，收盘在通道中轨之上",
+        "precondition_met": true,
+        "precondition_rationale": "下降楔形进行中，收盘 141.77 站稳通道中轨 115.98 与 MA20 (139.17) 之上",
+        "applicability_score": 88.0,
+        "trigger": "待日线收盘站上 148.69 确认",
+        "trigger_price": 148.69,
+        "reference_trigger_price": 148.69,
+        "trigger_distance_atr": 0.55,
+        "target_price": 160.75,
+        "target_source_template": "通道上轨外推 / 浪 3 = 1.618×浪 1",
+        "target_source": "通道上轨外推 160.75（基准目标 160.75）",
+        "invalidation": "收盘跌破通道下轨 115.65",
+        "invalidation_template": "收盘跌破通道下轨",
+        "invalidation_price": 115.65
+      },
+      {
+        "id": "FALSE_BREAKOUT_REVERSAL",
+        "name": "假突破回落",
+        "direction": "BEARISH",
+        "status": "PENDING_TRIGGER",
+        "status_cn": "待触发",
+        "selection_role": "PRECONDITION_MET",
+        "precondition_template": "突破后量能不足，或收盘重新回到轨道内",
+        "precondition_met": true,
+        "precondition_rationale": "近期冲高至 141.96 但量能不足（RVOL20=1.10x < 1.15）",
+        "applicability_score": 86.0,
+        "trigger": "冲高受阻于 146.80 且日线收盘跌回 116.31 下方",
+        "trigger_price": 116.31,
+        "reference_trigger_price": 116.31,
+        "trigger_distance_atr": 2.02,
+        "target_price": 116.31,
+        "target_source_template": "轨道另一侧",
+        "target_source": "轨道另一侧 116.31",
+        "invalidation": "再次收盘站上突破位 146.80",
+        "invalidation_template": "再次收盘站上突破位",
+        "invalidation_price": 146.8
+      }
+    ],
+    "precondition_met_count": 4,
+    "impulse_wave": null
+  },
+  "plan": {
+    "long": {
+      "entry_zone": [
+        137.92,
+        145.07
+      ],
+      "stop_loss_barrier": 126.91,
+      "take_profit_1": 160.75,
+      "take_profit_2": 169.56,
+      "time_barrier_bars": 15,
+      "risk_reward_ratio": 1.32,
+      "breakeven_ratchet": {
+        "enabled": true,
+        "trigger_r": 0.9,
+        "confirm_close_r": 0.3,
+        "lock_r": 0.08,
+        "trigger_price": 154.62,
+        "confirm_close_price": 145.87,
+        "breakeven_stop_price": 142.66,
+        "rule_cn": "盘中最高价触及 +0.90R（以入场区中值计约 154.62）且当日收盘高于 +0.30R（约 145.87）后，自次日起将保护性止损上移至 +0.08R 保本位（约 142.66）"
+      },
+      "left_side_constraints": {
+        "required_evidence": "缩量企稳 (RVOL20 <= 1.10，当前 1.10) + RSI 底背离或下轨支撑不破",
+        "invalidation_level": 126.91,
+        "exit_rule": "盘中最低价触及硬止损屏障 126.91 无条件离场（支持 T+0 当日止损）"
+      },
+      "right_side_constraints": {
+        "required_evidence": "日线收盘站稳已突破上轨 116.31 之上（上方进一步突破位 148.80）且 RVOL20 >= 1.15 (当前 1.10)",
+        "false_breakout_rule": "回踩收盘跌回上轨保护位 126.91 下方视为假突破"
+      },
+      "time_stop_rule": "持仓满 15 根K线仍未触及止损(126.91)或 TP1(160.75) 时，于到期日收盘触发时间屏障离场（若遇一字跌停封死则顺延至开板日）",
+      "market_microstructure": {
+        "market": "US",
+        "settlement": "T+1_SEC_SETTLEMENT",
+        "day_trading_rule": "FINRA 4210 修订：PDT 认定与 2.5 万美元门槛自 2026-06-04 起取消（券商最晚 2027-10-20 完成过渡），改由券商日内保证金规则约束",
+        "can_intraday_roundtrip": true,
+        "daily_price_limit_pct": null,
+        "tick_size": 0.01,
+        "lot_size": 1,
+        "min_order_shares": 1,
+        "lot_step": 1,
+        "color_scheme": "us_green_up",
+        "session_hours_local": "09:30-16:00 America/New_York",
+        "commission_bps": 1.0,
+        "stamp_duty_buy_bps": 0.0,
+        "stamp_duty_sell_bps": 0.0,
+        "min_commission_per_leg": 0.5,
+        "min_commission_note": "单笔最低佣金为券商常见收费口径假设（A股 5 元、港股 15 港元、美股 0.5 美元），非交易所规则，以实际券商为准",
+        "regulatory_levies_buy_bps": 0.0,
+        "regulatory_levies_sell_bps": 0.206,
+        "regulatory_levies_note": "美股 SEC Section 31 费仅卖方收取（2026-04-04 起每百万美元 20.60）；FINRA TAF 按股计费，未计入"
+      },
+      "position_sizing": {
+        "tradable": true,
+        "max_risk_pct": 1.0,
+        "risk_budget_amount": 1000.0,
+        "lot_size": 1,
+        "min_order_shares": 1,
+        "lot_step": 1,
+        "sizing_basis": "ENTRY_HIGH_WORST_FILL",
+        "unit_risk_per_share": 18.189,
+        "recommended_shares": null,
+        "estimated_notional": null,
+        "max_loss_at_stop": null,
+        "settlement_rule": "T+1_SEC_SETTLEMENT",
+        "gap_risk_note": "按止损价成交估算；跳空低开、跌停封板无法卖出或流动性不足时，实际亏损可能超过风险预算",
+        "reason": "风控已否决做多（原因见 veto_reasons），不给出建议股数，以下点位只用于观察"
+      }
+    },
+    "holder_defense": {
+      "available": true,
+      "applies_to": "已持仓者",
+      "reduce_level": 141.17,
+      "exit_level": 126.91,
+      "rebound_cap": 120.44,
+      "upside_recheck_level": 148.8,
+      "downside_reference": {
+        "price": 98.05,
+        "source": "ABC 0.618倍位"
+      },
+      "rules": [
+        "日线收盘跌破 141.17（前低 11-25）先减仓",
+        "盘中触及硬止损屏障 126.91 无条件离场",
+        "跌破后反抽收盘未能站回 120.44 上方，不宜回补"
+      ],
+      "note": null
+    },
+    "short": {
+      "available": true,
+      "trigger": "日线收盘跌破 116.31（已突破的上轨(回踩支撑)）后次日执行",
+      "entry_zone": [
+        113.56,
+        116.31
+      ],
+      "stop_loss_barrier": 132.83,
+      "take_profit_1": 88.09,
+      "take_profit_2": 70.2,
+      "time_barrier_bars": 15,
+      "risk_reward_ratio": 1.5,
+      "invalidation": "收盘站回 132.83 上方止损；收盘站上 148.80 则空头结构失效",
+      "constraints": "须券商确认可借券（Reg SHO locate 要求）；单日跌幅达 10% 触发 Rule 201 后，当日及次日只能以高于全国最优买价的价格卖空；融券费用另计",
+      "warnings": []
+    },
+    "next_session_limits": null
+  },
+  "volatility_range": {
+    "method": "PER_HORIZON_SPLIT_CONFORMAL_MARTINGALE_V6",
+    "promotion_status": "PROMOTED",
+    "horizon_bars": 15,
+    "horizon_dates": [
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31",
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08",
+      "2027-01-11",
+      "2027-01-12"
+    ],
+    "calendar_coverage": {
+      "covered": true,
+      "coverage_end": "2027-12-31",
+      "estimated_dates": []
+    },
+    "q10": [
+      130.65,
+      127.91,
+      122.65,
+      121.04,
+      118.7,
+      117.81,
+      115.83,
+      113.74,
+      114.66,
+      113.02,
+      110.65,
+      109.7,
+      108.45,
+      107.51,
+      103.78
+    ],
+    "q25": [
+      136.43,
+      133.96,
+      131.69,
+      130.3,
+      130.0,
+      128.26,
+      127.57,
+      127.21,
+      127.85,
+      125.91,
+      124.27,
+      124.57,
+      123.94,
+      124.11,
+      124.98
+    ],
+    "q50": [
+      141.77,
+      141.77,
+      141.77,
+      141.77,
+      141.77,
+      141.77,
+      141.77,
+      141.77,
+      141.77,
+      141.77,
+      141.77,
+      141.77,
+      141.77,
+      141.77,
+      141.77
+    ],
+    "q75": [
+      147.11,
+      149.58,
+      151.85,
+      153.24,
+      153.54,
+      155.28,
+      155.97,
+      156.33,
+      155.69,
+      157.63,
+      159.27,
+      158.97,
+      159.6,
+      159.43,
+      158.56
+    ],
+    "q90": [
+      152.89,
+      155.63,
+      160.89,
+      162.5,
+      164.84,
+      165.73,
+      167.71,
+      169.8,
+      168.88,
+      170.52,
+      172.89,
+      173.84,
+      175.09,
+      176.03,
+      179.76
+    ],
+    "q50_method": "MARTINGALE_LAST_CLOSE",
+    "q50_note": "中位数取最新收盘价（不加规则分或类比漂移）；回测显示漂移项未优于随机游走，故不使用。",
+    "band_50": [
+      [
+        136.43,
+        147.11
+      ],
+      [
+        133.96,
+        149.58
+      ],
+      [
+        131.69,
+        151.85
+      ],
+      [
+        130.3,
+        153.24
+      ],
+      [
+        130.0,
+        153.54
+      ],
+      [
+        128.26,
+        155.28
+      ],
+      [
+        127.57,
+        155.97
+      ],
+      [
+        127.21,
+        156.33
+      ],
+      [
+        127.85,
+        155.69
+      ],
+      [
+        125.91,
+        157.63
+      ],
+      [
+        124.27,
+        159.27
+      ],
+      [
+        124.57,
+        158.97
+      ],
+      [
+        123.94,
+        159.6
+      ],
+      [
+        124.11,
+        159.43
+      ],
+      [
+        124.98,
+        158.56
+      ]
+    ],
+    "band_80": [
+      [
+        130.65,
+        152.89
+      ],
+      [
+        127.91,
+        155.63
+      ],
+      [
+        122.65,
+        160.89
+      ],
+      [
+        121.04,
+        162.5
+      ],
+      [
+        118.7,
+        164.84
+      ],
+      [
+        117.81,
+        165.73
+      ],
+      [
+        115.83,
+        167.71
+      ],
+      [
+        113.74,
+        169.8
+      ],
+      [
+        114.66,
+        168.88
+      ],
+      [
+        113.02,
+        170.52
+      ],
+      [
+        110.65,
+        172.89
+      ],
+      [
+        109.7,
+        173.84
+      ],
+      [
+        108.45,
+        175.09
+      ],
+      [
+        107.51,
+        176.03
+      ],
+      [
+        103.78,
+        179.76
+      ]
+    ],
+    "daily_price_limit_pct": null,
+    "volatility_scaling": {
+      "sigma_1d": 0.05243,
+      "sigma_lookback_bars": 60,
+      "overnight_gap_ratio": 0.301,
+      "vol_scale_multiplier": 1.0,
+      "vix": null,
+      "vix_source": "NOT_FETCHED(local_file)",
+      "earnings_date": null
+    },
+    "calibration_audit": {
+      "calibrated": true,
+      "evaluation_samples": 631,
+      "effective_independent_samples": 42,
+      "min_effective_independent_samples": 20,
+      "nominal_50pct_empirical_coverage": 0.499,
+      "nominal_80pct_empirical_coverage": 0.796,
+      "q50_mae_pct": 7.78,
+      "random_walk_mae_pct": 7.78,
+      "per_horizon_coverage": [
+        {
+          "h": 1,
+          "samples": 659,
+          "coverage_50": 0.495,
+          "coverage_80": 0.788
+        },
+        {
+          "h": 2,
+          "samples": 657,
+          "coverage_50": 0.481,
+          "coverage_80": 0.784
+        },
+        {
+          "h": 3,
+          "samples": 655,
+          "coverage_50": 0.47,
+          "coverage_80": 0.795
+        },
+        {
+          "h": 4,
+          "samples": 653,
+          "coverage_50": 0.49,
+          "coverage_80": 0.786
+        },
+        {
+          "h": 5,
+          "samples": 651,
+          "coverage_50": 0.472,
+          "coverage_80": 0.773
+        },
+        {
+          "h": 6,
+          "samples": 649,
+          "coverage_50": 0.464,
+          "coverage_80": 0.763
+        },
+        {
+          "h": 7,
+          "samples": 647,
+          "coverage_50": 0.473,
+          "coverage_80": 0.773
+        },
+        {
+          "h": 8,
+          "samples": 645,
+          "coverage_50": 0.49,
+          "coverage_80": 0.784
+        },
+        {
+          "h": 9,
+          "samples": 643,
+          "coverage_50": 0.484,
+          "coverage_80": 0.795
+        },
+        {
+          "h": 10,
+          "samples": 641,
+          "coverage_50": 0.49,
+          "coverage_80": 0.799
+        },
+        {
+          "h": 11,
+          "samples": 639,
+          "coverage_50": 0.485,
+          "coverage_80": 0.792
+        },
+        {
+          "h": 12,
+          "samples": 637,
+          "coverage_50": 0.49,
+          "coverage_80": 0.793
+        },
+        {
+          "h": 13,
+          "samples": 635,
+          "coverage_50": 0.48,
+          "coverage_80": 0.8
+        },
+        {
+          "h": 14,
+          "samples": 633,
+          "coverage_50": 0.493,
+          "coverage_80": 0.804
+        },
+        {
+          "h": 15,
+          "samples": 631,
+          "coverage_50": 0.499,
+          "coverage_80": 0.796
+        }
+      ],
+      "q50_residual_multiplier": 0.583,
+      "q80_residual_multiplier": 1.32,
+      "uncalibrated_overlays": [],
+      "coverage_scope_note": "覆盖率为对实际输出区间（含涨跌停截断与最小价位取整的同一构造）的滚动样本外实测，只用当时已成熟的分数；逐期限边际覆盖，非整条路径联合概率；相邻截面结果期重叠，有效独立样本约为 evaluation_samples / H。"
+    }
+  },
+  "files": {
+    "result_json": "NVDA.US_result.json",
+    "chart_data_json": "NVDA.US_chart_data.json",
+    "preview_png": "NVDA.US_preview.png",
+    "dashboard_html": "NVDA.US_dashboard.html",
+    "report_md": "NVDA.US_report.md",
+    "brief_md": "NVDA.US_brief.md",
+    "backtest_json": "NVDA.US_backtest.json"
+  },
+  "reproducibility": {
+    "engine_version": "6.1.0",
+    "bars_hash": "bb8722319b80ba03",
+    "report_hash": "d5438faba0d14607"
+  },
+  "quotable_prices": {
+    "price_decimals": 2,
+    "tolerance": 0.01,
+    "prices": [
+      0.14,
+      52.64,
+      70.2,
+      77.49,
+      85.45,
+      88.09,
+      95.01,
+      98.05,
+      99.39,
+      103.78,
+      107.51,
+      108.45,
+      109.7,
+      110.65,
+      110.76,
+      112.96,
+      113.02,
+      113.56,
+      113.74,
+      114.66,
+      115.65,
+      115.83,
+      116.31,
+      116.49,
+      117.05,
+      117.71,
+      117.81,
+      118.25,
+      118.7,
+      120.44,
+      121.04,
+      121.51,
+      122.65,
+      122.78,
+      122.99,
+      123.19,
+      123.8,
+      123.94,
+      124.09,
+      124.11,
+      124.2,
+      124.26,
+      124.27,
+      124.3,
+      124.5,
+      124.53,
+      124.57,
+      124.73,
+      124.78,
+      124.98,
+      125.14,
+      125.43,
+      125.89,
+      125.91,
+      126.1,
+      126.54,
+      126.56,
+      126.91,
+      127.21,
+      127.57,
+      127.85,
+      127.91,
+      128.02,
+      128.26,
+      128.28,
+      128.3,
+      128.31,
+      128.42,
+      128.55,
+      128.73,
+      128.76,
+      128.93,
+      129.04,
+      129.06,
+      129.66,
+      129.77,
+      130.0,
+      130.3,
+      130.32,
+      130.38,
+      130.6,
+      130.65,
+      130.79,
+      131.69,
+      132.3,
+      132.66,
+      132.83,
+      133.15,
+      133.27,
+      133.56,
+      133.62,
+      133.96,
+      134.39,
+      134.46,
+      134.49,
+      134.7,
+      134.71,
+      135.04,
+      135.34,
+      136.09,
+      136.43,
+      136.67,
+      137.63,
+      137.92,
+      138.31,
+      138.68,
+      138.92,
+      139.15,
+      139.17,
+      139.31,
+      140.13,
+      140.16,
+      140.77,
+      141.0,
+      141.17,
+      141.77,
+      141.96,
+      142.06,
+      142.53,
+      143.5,
+      143.52,
+      143.94,
+      143.96,
+      144.7,
+      145.07,
+      145.1,
+      145.36,
+      145.41,
+      145.82,
+      146.24,
+      146.8,
+      146.86,
+      147.11,
+      147.39,
+      147.79,
+      148.48,
+      148.69,
+      148.8,
+      149.23,
+      149.48,
+      149.51,
+      149.58,
+      149.8,
+      150.0,
+      150.42,
+      150.49,
+      151.0,
+      151.09,
+      151.12,
+      151.13,
+      151.23,
+      151.26,
+      151.28,
+      151.36,
+      151.41,
+      151.76,
+      151.85,
+      151.95,
+      152.0,
+      152.01,
+      152.39,
+      152.68,
+      152.7,
+      152.81,
+      152.89,
+      153.24,
+      153.54,
+      153.61,
+      153.81,
+      153.89,
+      154.08,
+      155.28,
+      155.46,
+      155.63,
+      155.69,
+      155.77,
+      155.97,
+      156.08,
+      156.33,
+      156.72,
+      156.76,
+      156.99,
+      157.28,
+      157.63,
+      158.56,
+      158.97,
+      159.24,
+      159.27,
+      159.43,
+      159.6,
+      160.75,
+      160.89,
+      161.5,
+      161.75,
+      162.5,
+      163.49,
+      164.0,
+      164.41,
+      164.54,
+      164.84,
+      165.3,
+      165.37,
+      165.73,
+      166.78,
+      166.89,
+      167.71,
+      168.79,
+      168.88,
+      169.54,
+      169.55,
+      169.56,
+      169.8,
+      170.14,
+      170.24,
+      170.52,
+      171.49,
+      171.51,
+      172.46,
+      172.57,
+      172.89,
+      173.09,
+      173.84,
+      175.09,
+      175.7,
+      176.03,
+      176.21,
+      177.31,
+      177.8,
+      178.9,
+      179.01,
+      179.65,
+      179.66,
+      179.76,
+      180.21,
+      181.5,
+      183.1,
+      183.7,
+      183.8,
+      184.46,
+      185.07,
+      185.23,
+      186.57,
+      188.3,
+      188.59,
+      188.78,
+      189.8,
+      189.91,
+      190.12,
+      191.0,
+      191.77,
+      193.29,
+      193.64,
+      194.5,
+      194.79,
+      194.9,
+      195.12,
+      195.63,
+      196.09,
+      196.38,
+      196.53,
+      196.69,
+      196.88,
+      197.12,
+      197.33,
+      197.46,
+      197.51,
+      197.73,
+      197.92,
+      198.14,
+      198.37,
+      198.57,
+      198.59,
+      198.71,
+      198.82,
+      198.92,
+      198.93,
+      199.03,
+      199.14,
+      199.19,
+      199.25,
+      199.35,
+      199.4,
+      199.62,
+      199.69,
+      200.05,
+      200.26,
+      200.33,
+      200.9,
+      201.54,
+      201.56,
+      202.15,
+      202.81,
+      202.84,
+      203.47,
+      203.49,
+      204.03,
+      204.1,
+      204.75,
+      205.32,
+      205.4,
+      205.87,
+      206.33,
+      206.58,
+      206.68,
+      207.14,
+      207.62,
+      207.68,
+      208.06,
+      208.6,
+      208.78,
+      208.82,
+      208.99,
+      209.67,
+      212.18,
+      214.49,
+      216.34,
+      218.81,
+      219.69,
+      219.99,
+      220.24,
+      223.05,
+      225.97,
+      228.0,
+      234.77,
+      237.97,
+      238.11,
+      243.37
+    ],
+    "benchmark": null
+  }
+}

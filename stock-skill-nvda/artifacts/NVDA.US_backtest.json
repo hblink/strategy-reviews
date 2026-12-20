@@ -1,0 +1,202 @@
+{
+  "schema_version": "6.1.0",
+  "symbol": "NVDA.US",
+  "market": "US",
+  "causal_replay_audit": {
+    "checked_cutoffs": 8,
+    "modules_audited": [
+      "nadaraya_watson",
+      "structure_layer_pivots",
+      "structure_and_scenarios",
+      "tested_zones",
+      "candlestick_patterns",
+      "smc_structures",
+      "tv_indicators_and_smc",
+      "conformal_forecast",
+      "pit_rescaling",
+      "triple_barrier_decision"
+    ],
+    "modules_skipped": [
+      "market_layer"
+    ],
+    "mismatches_count": 0,
+    "mismatches": [],
+    "passed": true
+  },
+  "backtest": {
+    "symbol": "NVDA.US",
+    "market": "US",
+    "asset_type": "equity",
+    "horizon_bars": 15,
+    "total_bars": 760,
+    "method": "LIVE_PLAN_REPLAY_V6",
+    "decision_window": {
+      "start_day": "2025-09-17",
+      "end_day": "2026-11-27",
+      "decisions": 301,
+      "step_bars": 1
+    },
+    "entry_rule": "决策日收盘给出 LONG_CONFIRMED/WATCH_LONG_SETUP 时，次日开盘价落在计划入场区内才成交；出场 = 盘中触及计划硬止损或 TP1 / 盘中触及 +0.90R 且收盘 ≥ +0.30R 后次日起止损上移至 +0.08R 保本位 / 持仓满期触发时间屏障",
+    "actions_seen": {
+      "NEUTRAL_HOLD_WAIT": 223,
+      "DEFENSIVE_AVOID": 78
+    },
+    "no_fill_outside_entry_zone": 0,
+    "all_long_signals": {
+      "trades": 0,
+      "cumulative_return_pct": 0.0,
+      "win_rate_pct": 0.0,
+      "win_rate_95ci_pct": null,
+      "mean_return_95ci_pct": null,
+      "sharpe": 0.0,
+      "max_drawdown_pct": 0.0,
+      "profit_factor": 0.0
+    },
+    "long_confirmed": {
+      "trades": 0,
+      "cumulative_return_pct": 0.0,
+      "win_rate_pct": 0.0,
+      "win_rate_95ci_pct": null,
+      "mean_return_95ci_pct": null,
+      "sharpe": 0.0,
+      "max_drawdown_pct": 0.0,
+      "profit_factor": 0.0
+    },
+    "watch_long_setup": {
+      "trades": 0,
+      "cumulative_return_pct": 0.0,
+      "win_rate_pct": 0.0,
+      "win_rate_95ci_pct": null,
+      "mean_return_95ci_pct": null,
+      "sharpe": 0.0,
+      "max_drawdown_pct": 0.0,
+      "profit_factor": 0.0
+    },
+    "buy_and_hold_return_pct": -12.58,
+    "market_attribution": {
+      "available": false,
+      "reason_cn": "没有大盘基准行情，无法拆出大盘贡献",
+      "basis": "ALL_LONG_SIGNALS",
+      "benchmark_symbol": null,
+      "trades": 0,
+      "mean_net_return_pct": null,
+      "mean_benchmark_hold_return_pct": null,
+      "mean_excess_vs_benchmark_pct": null,
+      "mean_excess_95ci_pct": null,
+      "benchmark_up": {
+        "trades": 0,
+        "mean_net_return_pct": null
+      },
+      "benchmark_down_or_flat": {
+        "trades": 0,
+        "mean_net_return_pct": null
+      },
+      "note_cn": "超额是相对同一批持有期内的基准收益，不是相对随机选股；单只股票的回测没有股票池，无法判断选股本身有没有贡献。持有期大盘涨跌是事后才知道的，两组数字只用于拆解已发生的成交，不能用来择时。基准收益不含交易成本；个股用含分红的复权价，基准若是价格指数则不含分红，两者口径略有差异。"
+    },
+    "veto_reason_counts": {
+      "BENCHMARK_MISSING": 301,
+      "BELOW_LOWER_RAIL": 68,
+      "RR_INSUFFICIENT": 67,
+      "BREAKOUT_LOW_VOLUME": 17
+    },
+    "rule_score_ic": {
+      "spearman": 0.011,
+      "decisions": 301,
+      "effective_independent_samples": 20,
+      "forward_horizon_bars": 15,
+      "informative": false,
+      "verdict": "|IC| < 0.05，规则分在该标的上没有显示排序能力，只作描述"
+    },
+    "rule_score_buckets": [
+      {
+        "range": [
+          0.0,
+          38.0
+        ],
+        "decisions": 31,
+        "mean_forward_return_pct": -8.28,
+        "median_forward_return_pct": -11.77,
+        "up_share_pct": 32.3
+      },
+      {
+        "range": [
+          38.0,
+          52.0
+        ],
+        "decisions": 41,
+        "mean_forward_return_pct": -0.55,
+        "median_forward_return_pct": 0.91,
+        "up_share_pct": 53.7
+      },
+      {
+        "range": [
+          52.0,
+          65.0
+        ],
+        "decisions": 50,
+        "mean_forward_return_pct": 0.68,
+        "median_forward_return_pct": 2.0,
+        "up_share_pct": 60.0
+      },
+      {
+        "range": [
+          65.0,
+          100.0
+        ],
+        "decisions": 179,
+        "mean_forward_return_pct": -0.27,
+        "median_forward_return_pct": -0.53,
+        "up_share_pct": 46.9
+      }
+    ],
+    "action_forward_returns": {
+      "LONG_CONFIRMED": {
+        "decisions": 0,
+        "mean_forward_return_pct": null,
+        "median_forward_return_pct": null,
+        "up_share_pct": null
+      },
+      "WATCH_LONG_SETUP": {
+        "decisions": 0,
+        "mean_forward_return_pct": null,
+        "median_forward_return_pct": null,
+        "up_share_pct": null
+      },
+      "NEUTRAL_HOLD_WAIT": {
+        "decisions": 223,
+        "mean_forward_return_pct": 0.63,
+        "median_forward_return_pct": 0.47,
+        "up_share_pct": 52.5
+      },
+      "DEFENSIVE_AVOID": {
+        "decisions": 78,
+        "mean_forward_return_pct": -5.55,
+        "median_forward_return_pct": -3.22,
+        "up_share_pct": 37.2
+      }
+    },
+    "sample_trades": [],
+    "all_trades": [],
+    "equity_curve": [
+      {
+        "day": "2025-09-17",
+        "equity": 100.0,
+        "drawdown_pct": 0.0,
+        "bh_equity": 100.0,
+        "trade_idx": null
+      }
+    ],
+    "sample_size_warning": "成交仅 0 笔（少于 30），胜率/夏普等统计量置信度很低，仅供参考",
+    "conformal_forecast_oos": {
+      "evaluated_cutoffs": 21,
+      "nominal_50pct_coverage": 0.429,
+      "nominal_80pct_coverage": 0.667,
+      "q50_mae_pct": 7.59,
+      "random_walk_mae_pct": 7.59,
+      "rolling_all_cutoffs_coverage_50": 0.499,
+      "rolling_all_cutoffs_coverage_80": 0.796,
+      "rolling_evaluation_samples": 631,
+      "note": "evaluated_cutoffs 为按步长 H 抽样的无重叠独立截面子集；rolling_all_cutoffs_* 与主报告 calibration_audit 完全一致。q50 采用最新收盘价（无漂移），因此与随机游走误差一致。"
+    }
+  }
+}
