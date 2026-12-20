@@ -1,0 +1,182 @@
+You are a hostile reviewer checking a corrected draft against its record. List only remaining defects: any number in the draft that is not in the record, any sentence that overstates what was measured, any place where a proxy series is not named, and any claim the record cannot decide. If a sentence is fine, do not comment. Answer in at most 400 words.
+
+=== draft ===
+Draft for review — not published.
+
+# Delta Pulse, and the two things a free hourly feed cannot tell you
+
+An MQL5 indicator that reads buying and selling pressure from tick volume, ported to Pine, measured
+on two years of gold, and stopped by two data problems the page never mentions.
+
+## The claim, in the author's words
+
+Delta Pulse was published on the MQL5 code base on 12 December 2026 by Mohammadjavad Manashti
+(AlgoNexta) and posted by the @mql5com account on 20 December
+([mql5.com/en/code/80923](https://www.mql5.com/en/code/80923)). The page's load-bearing sentences are
+these:
+
+> "Measured on MetaQuotes demo history, no costs: XAUUSD H1 profit factor 1.40 over 181 plans. It was
+> weak on GBPUSD H1: profit factor 0.75 over 158 plans."
+
+> "Closed bars only, no repaint. A swing is known 4 bars after its low or high"
+
+Two profit factors, two symbols, one method, no costs. That is a stronger claim than most indicator
+pages make, because it names the losers as well as the winners.
+
+## What the code actually does
+
+The script estimates order flow from tick volume, which is the only volume a spot FX or CFD feed
+carries. For each bar it computes a buy share from the bar's shape, `(close - low) / (high - low)`,
+and converts that into a signed delta, `tick volume x (2 x share - 1)`. Where minute history exists it
+does something better: it signs each minute's tick volume by the direction that minute closed, and
+sums. The author is explicit that the second path is the one he measured and that the first is a
+fallback: "Delta here is an estimate of order flow, not exchange data", and "a measured bar is never
+compared with an estimated bar".
+
+Those deltas accumulate into a session cumulative delta that resets at the day change. Two events are
+then flagged. A **divergence** needs a confirmed swing low (four bars each side), a lower low than the
+previous swing within sixty bars, and a rise in cumulative delta between the two swings; it fires when
+a bar closes back above the high of the second swing bar within three bars, and it is cancelled if
+price trades below the swing low first. A **thrust** is a single bar whose delta is at least 2.5
+standard deviations of the previous fifty, closing in the outer quarter of its range and beyond the
+previous ten-bar extreme.
+
+Both events carry a 0-40 score built from the size of the divergence against the gross delta in
+between, the z-score of the bar, relative volume, the distance to the swing in ATR, and two run
+slopes. The trade plan takes the signal at the close, stops beyond the swing, and closes in thirds at
+1R, 2R and 3R, moving to break-even after the first target and trailing the first target's stop after
+the second, with an eighty-bar time stop. When one bar touches both stop and target, the stop counts
+first.
+
+## The port, and what it could not carry
+
+The port is one Pine v6 file, [pine/delta-pulse.pine](../delta-pulse/pine/delta-pulse.pine). It carries
+the bar-shape delta, the session reset, the swing logic, both event rules, both scores, and the
+author's thresholds as inputs.
+
+It does not carry the minute-signing path. This engine has no per-bar access to the minutes inside a
+chart bar, so every bar uses the estimate the source itself falls back to. That is the single largest
+fidelity loss in the study, and it is the path the author says he measured.
+
+It does not carry the trade plan either. Pine here plots signals; the plan is a Python replay of the
+written rules, with the same stop-first convention, the same thirds, the same break-even and trailing
+moves, and the same eighty-bar time stop. The page's profit factors belong to the plan, not to the
+signals, which is why the study runs both.
+
+Drawing is lost: no boxes, no dashboard, plots only.
+
+## The measurement
+
+Gold, hourly, 11,432 bars from 20 December 2024 to 18 December 2026, from the terminal's own data
+path. The port produces **401 signals**: 169 divergences (95 buy, 74 sell) and 232 thrusts (127 up,
+105 down). Mean score is 24.7 on divergences and 33.7 on thrusts, out of 40. Bars with `|z| >= 2.5`
+are 3.8% of the sample, which is roughly what a 2.5-sigma cut should give on a fat-tailed series.
+
+Replaying the plan without costs:
+
+| Symbol | Mode | Plans | Profit factor | Win rate | Mean R | Net R |
+| --- | --- | --- | --- | --- | --- | --- |
+| GC=F 1h | signals only | 371 | 1.13 | 52.0% | +0.062 | +23.2 |
+| GC=F 1h | default gates | 261 | 1.45 | 57.1% | +0.193 | +50.4 |
+
+The gates are the author's own defaults: an H4 EMA50 trend filter and an ATR band of 0.6 to 2.8. With
+them the replay lands at 1.45 over 261 plans against the page's 1.40 over 181. Without them it is 1.13
+over 371 plans. Either way the plan survives two years of gold at a profit factor in the same
+neighbourhood as the claim, with more trades than the page reports — but on GC=F futures, which is a
+proxy for the spot XAUUSD series the page measured, not that series.
+
+![Profit factor: page claim against the replay, and Delta Pulse signals per quarter on GC=F hourly](/home/ubuntu/strategy-reviews/delta-pulse/figures/delta-pulse-results.png)
+
+The left panel is the claim and the replay side by side; the right panel shows the 401 signals are not
+clustered in one regime but spread across the two years, roughly fifty a quarter, with the first
+partial quarter low only because the series starts in late December.
+
+## The number the tool cannot produce
+
+The page's second statistic is the interesting one, because it is the one that says the method is not
+universal. It cannot be recomputed here.
+
+On this feed the GBPUSD hourly series is 12,319 bars and **every one of them carries zero volume**. The
+delta formula multiplies tick volume, so delta is identically zero on every bar, the z-score is zero,
+no swing pair ever shows a rise in cumulative delta, and the indicator emits nothing at all. Zero
+signals, zero plans, no profit factor. The 0.75 is neither confirmed nor contradicted by this study;
+it is out of reach without a tick-volume feed.
+
+The gold series has the milder version of the same problem: 416 of 11,432 bars, 3.6%, carry no
+volume. Those bars contribute zero delta and cannot trigger anything, which is correct behaviour but
+worth knowing when a divergence spans one of them.
+
+And the gold series is not the one the page measured. There is no spot XAUUSD hourly series from this
+vendor; GC=F futures is the proxy. Levels, spreads and session gaps differ from spot metal, so the
+1.45 is a futures number against a spot claim.
+
+## The defect the cross-check caught
+
+Two implementations, one number each, and they disagreed: the Pine run reported 405 signals, the
+replay 401. The four extras sat at bars 7, 9, 13 and 21 — all divergences, all in the first day of
+the sample. The swing flags were initialised `true` and only falsified inside the guard that waits
+for three swing widths of history, so the warm-up bars carried swings that do not exist and the pair
+test compared against them.
+
+Initialising both flags `false` and setting them inside the guard brings the Pine count to 401 and the
+family counts to 169 and 232, matching the replay exactly. A single implementation reporting 405 looks
+perfectly healthy. Only the second one says which four are wrong, which is the whole argument for
+running the cross-check before believing any indicator count.
+
+## What the doctrine says
+
+Three questions went to the NotebookLM notebook "Secrets of the Trading Pros", and the answers are
+less comfortable than the numbers.
+
+No book in the notebook names a divergence between price and cumulative delta. Anna Coulling, in *A
+Complete Guide To Volume Price Analysis*, introduces delta volume and cumulative delta volume in
+Chapter 12, and does not give them a divergence test; in Chapter 4 she treats price and volume
+disagreeing as an "anomaly". Worse for a mechanical rule, in the same chapter she states that volume
+price analysis "is an art, it is not a science", is subjective, and "does not lend itself easily to
+automation or software". López de Prado handles order flow imbalance as a sampling rule in Chapter
+2.3.2 of *Advances in Financial Machine Learning*, not as a reversal signal.
+
+So the pattern Delta Pulse trades has no formal statement in this library. That is not a refutation —
+the indicator is a codification of a discretionary idea, and codifying a discretionary idea is a
+legitimate thing to do. It does mean the page cannot lean on the literature for its thresholds, and
+the reader should treat 2.5 sigma, four-bar swings and a sixty-bar gap as fitted choices.
+
+On evidence, the notebook's standard is not profit factor. Ernest Chan, *Quantitative Trading*,
+Chapter 3, gives minimum sample sizes in return observations: 681 daily observations for a Sharpe of
+1.0 at 95% confidence, 174 for a Sharpe of 2.0, and at most five adjustable parameters as a rule of
+thumb. Delta Pulse has at least eight inputs a user can move, and 261 to 371 trades over two years is
+not a return series at all. The notebook would ask for a Sharpe, a deflated Sharpe across the
+parameter grid, and an out-of-sample split. None of those exist here.
+
+## What this does not establish
+
+It does not establish that the page's 1.40 is right. The replay is on futures rather than spot, on one
+symbol and one timeframe, with no costs and no spread, with a Python plan engine that is a reading of
+the written rules rather than the original's code. It does not establish that the 0.75 is wrong; that
+number was not testable on this feed. It does not establish anything about the minute-signing path,
+which is the path the author measured.
+
+What it does establish is narrower and still useful: the indicator's event logic reproduces exactly
+across two independent implementations once the warm-up bug is fixed, the plan as written makes money
+on two years of gold at roughly the claimed profit factor, and the claim about FX cannot be checked
+without a tick-volume feed — a limitation that applies to every free hourly source.
+
+## Rerun it yourself
+
+Everything is in [strategy-reviews/delta-pulse](../delta-pulse/): the original `.mq5` with its sha256,
+the quoted claims, the Pine port, the two hourly datasets, the measurement and replay scripts, the
+doctrine answers with reference counts, and the record with every number above.
+
+```bash
+node skills/notebooklm-marketview-research/scripts/terminal_bars.mjs GC=F 1h 2y data/gc_1h.json
+node skills/indicator-port-review/scripts/pine_batch.mjs --plan plan.json --pine pine/delta-pulse.pine --out runs.json
+python3 scripts/measure.py
+python3 scripts/replay.py
+```
+
+If you have a feed with real tick volume, the GBPUSD question is still open, and it is the more
+interesting half of the page's claim.
+
+
+=== record (json) ===
+{"study": "Delta Pulse, a divergence and thrust indicator", "subject": "Mohammadjavad Manashti (AlgoNexta), MQL5 indicator at mql5.com/en/code/80923, Pine v6 port written 2026-12-20", "source": {"tweet": "https://x.com/mql5com/status/2134514357824290947", "page": "https://www.mql5.com/en/code/80923", "file": "delta_pulse.mq5", "bytes": 76498, "lines": 1612, "sha256": "e5a57f79ad2681bc732691e41f78a17dbc7b296faf3c2434dde2c6a26f3af6e3", "published": "2026-12-12"}, "generatedAt": "2026-12-20T09:35:00+01:00", "engine": {"pine": "v6", "runner": "skills/indicator-port-review/scripts/pine_batch.mjs", "data": "skills/notebooklm-marketview-research/scripts/terminal_bars.mjs (Yahoo daily/hourly feed)"}, "claims": [{"claim": "XAUUSD H1 profit factor 1.40 over 181 plans, no costs", "testable": "partly: no spot XAUUSD hourly on this feed, GC=F used as proxy", "result": "1.45 over 261 plans with the author's default gates, 1.13 over 371 plans signals-only"}, {"claim": "GBPUSD H1 profit factor 0.75 over 158 plans", "testable": "no: every GBPUSD hourly bar on this feed carries zero tick volume", "result": "delta identically zero, zero signals, zero plans"}, {"claim": "Closed bars only, no repaint; a swing is known 4 bars after its low or high", "testable": "yes, by construction", "result": "holds: the port reads close, high and low of closed bars only and confirms a swing 4 bars after the pivot"}], "signals": {"GC=F 1h": {"bars": 11432, "window": "2024-12-20..2026-12-18", "zero_volume_bars": 416, "zero_volume_share_pct": 3.6, "divergence_buy": 95, "divergence_sell": 74, "thrust_up": 127, "thrust_down": 105, "total": 401, "score_divergence_mean": 24.7, "score_thrust_mean": 33.7, "abs_z_ge_2_5_share_pct": 3.8}, "GBPUSD 1h": {"bars": 12319, "window": "2024-12-19..2026-12-18", "zero_volume_bars": 12319, "zero_volume_share_pct": 100.0, "total": 0}}, "replay": {"method": "scripts/replay.py, stop-first, thirds at 1R/2R/3R, break-even after TP1, TP1 stop after TP2, 80-bar time stop, no costs, no spread", "GC=F": [{"mode": "signals only", "plans": 371, "pf": 1.13, "win_pct": 52.0, "mean_r": 0.062, "net_r": 23.2}, {"mode": "default gates (H4 EMA50 trend + ATR 0.6-2.8 band)", "plans": 261, "pf": 1.45, "win_pct": 57.1, "mean_r": 0.193, "net_r": 50.4}], "GBPUSD": [{"mode": "signals only", "plans": 0}, {"mode": "default gates", "plans": 0}]}, "portDefect": {"symptom": "the Pine run produced 405 signals against the replay's 401", "cause": "swLow and swHigh were initialised true and only falsified inside the bar_index > 3n guard, so warm-up bars produced phantom swings", "bars": [7, 9, 13, 21], "fix": "initialise both false and set them true inside the guard", "result": "169 divergence (95 buy, 74 sell) and 232 thrust, matching the replay exactly"}, "fidelity": {"carried": ["bar-shape delta estimate, delta = tick volume x (2 x share - 1)", "session reset at the day change", "swing detection, 4 bars each side, gap at most 60 bars, confirm within 3 bars, cancel on swing break", "divergence and thrust rules as written", "both 0-40 scores"], "lost": ["the M1 signing path: no intrabar minute history, so every bar uses the estimate", "the trade plan: replayed in Python, not in Pine", "the drawing and dashboard objects"]}, "doctrine": {"notebook": "a37e3fda-4f93-41f3-a357-b8c2fb794299", "questions": 3, "references": [6, 35, 46], "findings": ["no book in the notebook names a price-versus-cumulative-delta divergence; Coulling introduces delta and cumulative delta volume in Ch.12 without a divergence test, and calls price/volume disagreement an anomaly (Ch.4)", "Coulling states VPA is an art, not a science, and does not lend itself to automation (Ch.4, Principle 1), so a mechanical divergence test has no discretionary precedent to borrow", "Lopez de Prado handles order flow imbalance as a sampling rule (Ch.2.3.2), not as a reversal signal", "for a profit-factor claim the notebook's evidence standard is Sharpe-based: Chan Ch.3 gives 681 daily observations for a Sharpe of 1.0 at 95% confidence, 174 for 2.0, and at most five adjustable parameters; PF alone is not the test the literature uses"]}, "knownLimits": ["the gold series is GC=F futures, not XAUUSD spot; levels, spreads and session gaps differ", "tick volume on a Yahoo feed is not MetaQuotes demo tick volume, and 3.6% of gold bars have none", "the M1 signing path is not reproduced, so every divergence here compares two estimated deltas", "costs and spread are excluded, as on the page", "one symbol, one timeframe, one two-year window, no out-of-sample split", "the trade plan is a Python replay of the written rules, not the original's plan engine"], "files": {"pine": ["pine/delta-pulse.pine"], "scripts": ["scripts/measure.py", "scripts/replay.py", "scripts/figures.py"], "figures": ["figures/delta-pulse-results.png"], "doctrine": ["doctrine/q1_name.json", "doctrine/q2_test.json", "doctrine/q3_evidence.json"], "records": ["record-signals.json", "record-replay.json", "record-table.md"]}, "quotedFromSource": {"deltaEstimate": "Delta here is an estimate of order flow, not exchange data", "noMixedSources": "A measured bar is never compared with an estimated bar", "measurement": "Spot charts carry tick volume only. Where M1 history covers a chart bar, the tick volume of each M1 bar is signed by its direction and summed. Elsewhere the bar shape is used", "statistics": "Measured on MetaQuotes demo history, no costs: XAUUSD H1 profit factor 1.40 over 181 plans. It was weak on GBPUSD H1: profit factor 0.75 over 158 plans.", "repaint": "Closed bars only, no repaint. A swing is known 4 bars after its low or high"}, "planEngine": {"where": "scripts/replay.py", "rules": "signal at the close, stop beyond the swing, thirds at 1R/2R/3R, break-even after TP1, TP1 stop after TP2, 80-bar time stop, stop counted first", "inputsExposed": "swing size, confirmation bars, gap, thrust sigma as Pine inputs"}}

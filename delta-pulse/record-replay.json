@@ -1,0 +1,45 @@
+{
+ "generatedAt": "2026-12-20",
+ "runs": [
+  {
+   "symbol": "GC=F",
+   "rows": [
+    {
+     "mode": "signals only",
+     "plans": 371,
+     "pf": 1.13,
+     "win_pct": 52.0,
+     "mean_r": 0.062,
+     "net_r": 23.2
+    },
+    {
+     "mode": "default gates",
+     "plans": 261,
+     "pf": 1.45,
+     "win_pct": 57.1,
+     "mean_r": 0.193,
+     "net_r": 50.4
+    }
+   ],
+   "raw_signals": 401,
+   "div": 169,
+   "thrust": 232
+  },
+  {
+   "symbol": "GBPUSD",
+   "rows": [
+    {
+     "mode": "signals only",
+     "plans": 0
+    },
+    {
+     "mode": "default gates",
+     "plans": 0
+    }
+   ],
+   "raw_signals": 0,
+   "div": 0,
+   "thrust": 0
+  }
+ ]
+}

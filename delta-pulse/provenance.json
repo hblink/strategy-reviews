@@ -1,0 +1,68 @@
+{
+ "study": "delta-pulse",
+ "generatedAt": "2026-12-20T09:35:00+01:00",
+ "sources": [
+  {
+   "kind": "tweet",
+   "url": "https://x.com/mql5com/status/2134514357824290947",
+   "via": "skills/getxapi/scripts/getxapi.py tweet",
+   "calls": 1
+  },
+  {
+   "kind": "page",
+   "url": "https://www.mql5.com/en/code/80923",
+   "title": "Delta Pulse",
+   "author": "Mohammadjavad Manashti (AlgoNexta)",
+   "published": "2026-12-12"
+  },
+  {
+   "kind": "file",
+   "url": "https://www.mql5.com/en/code/download/80923/delta_pulse.mq5",
+   "path": "src/delta_pulse.mq5",
+   "bytes": 76498,
+   "lines": 1612,
+   "sha256": "e5a57f79ad2681bc732691e41f78a17dbc7b296faf3c2434dde2c6a26f3af6e3"
+  }
+ ],
+ "data": [
+  {
+   "symbol": "GC=F",
+   "timeframe": "1h",
+   "range": "2y",
+   "rows": 11432,
+   "first": "2024-12-20",
+   "last": "2026-12-18",
+   "vendor": "Yahoo via skills/notebooklm-marketview-research/scripts/terminal_bars.mjs",
+   "path": "data/gc_1h.json",
+   "note": "gold futures, used as the proxy for the page's XAUUSD spot series"
+  },
+  {
+   "symbol": "GBPUSD=X",
+   "timeframe": "1h",
+   "range": "2y",
+   "rows": 12319,
+   "first": "2024-12-19",
+   "last": "2026-12-18",
+   "vendor": "Yahoo via skills/notebooklm-marketview-research/scripts/terminal_bars.mjs",
+   "path": "data/gbpusd_1h.json",
+   "note": "every bar carries zero volume; unusable for a volume-delta study"
+  }
+ ],
+ "tools": [
+  {"name": "pine_batch.mjs", "path": "skills/indicator-port-review/scripts/pine_batch.mjs", "role": "runs pine/delta-pulse.pine over plan.json, writes runs.json"},
+  {"name": "terminal_bars.mjs", "path": "skills/notebooklm-marketview-research/scripts/terminal_bars.mjs", "role": "hourly bars to JSON"},
+  {"name": "nlm_ask.py", "path": "skills/notebooklm-marketview-research/scripts/nlm_ask.py", "role": "three doctrine questions"}
+ ],
+ "notebook": {
+  "id": "a37e3fda-4f93-41f3-a357-b8c2fb794299",
+  "name": "Secrets of the Trading Pros",
+  "questions": ["doctrine/q1_name.json", "doctrine/q2_test.json", "doctrine/q3_evidence.json"]
+ },
+ "reproduce": [
+  "node skills/notebooklm-marketview-research/scripts/terminal_bars.mjs GC=F 1h 2y data/gc_1h.json",
+  "node skills/indicator-port-review/scripts/pine_batch.mjs --plan plan.json --pine pine/delta-pulse.pine --out runs.json",
+  "python3 scripts/measure.py",
+  "python3 scripts/replay.py",
+  "python3 scripts/figures.py"
+ ]
+}

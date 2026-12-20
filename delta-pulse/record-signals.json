@@ -1,0 +1,43 @@
+{
+ "generatedAt": "2026-12-20T08:28:23.159Z",
+ "rows": [
+  {
+   "symbol": "GC=F",
+   "timeframe": "1h",
+   "bars": 11432,
+   "first": "2024-12-20",
+   "last": "2026-12-18",
+   "zero_volume_bars": 416,
+   "zero_volume_share_pct": 3.6,
+   "nonzero_delta_bars": 10980,
+   "div_buy": 95,
+   "div_sell": 74,
+   "thrust_up": 127,
+   "thrust_down": 105,
+   "signals": 401,
+   "score_div_mean": 24.7,
+   "score_th_mean": 33.7,
+   "abs_z_ge_2_5_bars": 434,
+   "abs_z_ge_2_5_share_pct": 3.8
+  },
+  {
+   "symbol": "GBPUSD",
+   "timeframe": "1h",
+   "bars": 12319,
+   "first": "2024-12-19",
+   "last": "2026-12-18",
+   "zero_volume_bars": 12319,
+   "zero_volume_share_pct": 100.0,
+   "nonzero_delta_bars": 0,
+   "div_buy": 0,
+   "div_sell": 0,
+   "thrust_up": 0,
+   "thrust_down": 0,
+   "signals": 0,
+   "score_div_mean": null,
+   "score_th_mean": null,
+   "abs_z_ge_2_5_bars": 0,
+   "abs_z_ge_2_5_share_pct": 0.0
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "datasets": [
+    {"file": "data/gc_1h.json",     "symbol": "GC=F",    "timeframe": "1h"},
+    {"file": "data/gbpusd_1h.json", "symbol": "GBPUSD",  "timeframe": "1h"}
+  ],
+  "variants": [
+    {"name": "estimate", "inputs": {}}
+  ]
+}
