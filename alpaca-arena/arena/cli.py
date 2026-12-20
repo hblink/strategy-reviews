@@ -37,8 +37,9 @@ def main() -> None:
     parser.add_argument("--root", default=DEFAULT_ROOT)
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_init = sub.add_parser("init", help="open the four books")
+    p_init = sub.add_parser("init", help="open the books")
     p_init.add_argument("--submit", action="store_true")
+    p_init.add_argument("--agents", default=None, help="comma separated subset")
     p_init.add_argument("--tif", default=None)
 
     p_reb = sub.add_parser("rebalance", help="daily rebalance")
@@ -54,7 +55,8 @@ def main() -> None:
     root = os.path.abspath(args.root)
 
     if args.command == "init":
-        engine.cycle(root, "init", args.submit, tif_override=args.tif)
+        only = [a.strip() for a in args.agents.split(",")] if args.agents else None
+        engine.cycle(root, "init", args.submit, only=only, tif_override=args.tif)
     elif args.command == "rebalance":
         only = [a.strip() for a in args.agents.split(",")] if args.agents else None
         engine.cycle(root, "rebalance", args.submit, only=only, tif_override=args.tif)

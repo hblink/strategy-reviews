@@ -25,37 +25,47 @@
    "positions": {},
    "fills": [],
    "traded_notional": 0.0
+  },
+  "twst-study": {
+   "cash": 25000.0,
+   "positions": {},
+   "fills": [],
+   "traded_notional": 0.0
   }
  },
  "order_seq": {
   "delta-pulse": 1,
   "buy-hold": 1,
   "flat": 0,
-  "llm-discretion": 6
+  "llm-discretion": 6,
+  "twst-study": 9
  },
- "last_sync": "2026-12-20T15:22:38+00:00",
+ "last_sync": "2026-12-20T18:36:36+00:00",
  "snapshots": [
   {
    "date": "2026-12-20",
-   "time": "2026-12-20T15:22:38+00:00",
+   "time": "2026-12-20T18:36:36+00:00",
    "marks": {},
    "equity": {
     "delta-pulse": 25000.0,
     "buy-hold": 25000.0,
     "flat": 25000.0,
-    "llm-discretion": 25000.0
+    "llm-discretion": 25000.0,
+    "twst-study": 25000.0
    },
    "cash": {
     "delta-pulse": 25000.0,
     "buy-hold": 25000.0,
     "flat": 25000.0,
-    "llm-discretion": 25000.0
+    "llm-discretion": 25000.0,
+    "twst-study": 25000.0
    },
    "positions": {
     "delta-pulse": {},
     "buy-hold": {},
     "flat": {},
-    "llm-discretion": {}
+    "llm-discretion": {},
+    "twst-study": {}
    }
   }
  ]

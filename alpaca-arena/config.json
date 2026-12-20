@@ -6,7 +6,15 @@
     "delta-pulse": {"kind": "delta_pulse", "symbol": "GLD"},
     "buy-hold": {"kind": "buy_hold", "symbol": "SPY"},
     "flat": {"kind": "flat"},
-    "llm-discretion": {"kind": "llm", "preset": "@preset/deeps", "max_weight": 0.35}
+    "llm-discretion": {"kind": "llm", "preset": "@preset/deeps", "max_weight": 0.35},
+    "twst-study": {
+      "kind": "study",
+      "study": "twst-peer-review",
+      "verdict": "avoid at 0.71 (jev-1.14.0), panel four of five lenses avoid; price 130.38 on 2026-12-18 against a peer-median sales multiple",
+      "as_of": "2026-12-18",
+      "symbols": ["TWST", "ILMN", "PACB", "TXG", "RGEN", "MRVI", "DNA", "CRSP", "NTLA"],
+      "weights": {"TWST": -0.5, "ILMN": 0.0625, "PACB": 0.0625, "TXG": 0.0625, "RGEN": 0.0625, "MRVI": 0.0625, "DNA": 0.0625, "CRSP": 0.0625, "NTLA": 0.0625}
+    }
   },
   "rebalance_et": "15:45",
   "order_tif_rth": "day",

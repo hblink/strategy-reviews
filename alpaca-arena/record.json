@@ -1,6 +1,6 @@
 {
  "slug": "alpaca-arena",
- "title": "Private Alpaca arena: four agents, one paper account",
+ "title": "Private Alpaca arena: five agents, one paper account",
  "kind": "forward-test harness",
  "status": "open, awaiting first fills",
  "started": "2026-12-20",
@@ -10,20 +10,41 @@
   "delta-pulse": "GLD long/flat from the ported Pine signals on consolidated 1h bars",
   "buy-hold": "SPY, bought once",
   "flat": "cash control",
-  "llm-discretion": "@preset/deeps daily weights, long-only, <=35% per name, sum <=1"
+  "llm-discretion": "@preset/deeps daily weights, long-only, <=35% per name, sum <=1",
+  "twst-study": "twst-peer-review verdict as a market-neutral pair: short TWST -0.5, long 8 peers +0.0625 each, opened once and held"
  },
- "universe": ["SPY", "QQQ", "GLD", "TLT", "AAPL", "NVDA", "AMZN", "JPM", "XOM", "WMT"],
- "excluded_symbols": ["JNJ", "MSFT", "NTRS"],
+ "universe": [
+  "SPY",
+  "QQQ",
+  "GLD",
+  "TLT",
+  "AAPL",
+  "NVDA",
+  "AMZN",
+  "JPM",
+  "XOM",
+  "WMT"
+ ],
+ "excluded_symbols": [
+  "JNJ",
+  "MSFT",
+  "NTRS"
+ ],
  "opened": {
   "planned_on": "2026-12-20",
-  "orders": 8,
+  "orders": 17,
   "time_in_force": "opg",
-  "first_fills": "2026-12-21 open"
+  "first_fills": "2026-12-21 open",
+  "twst_study_added": "2026-12-20T18:36Z, 9 orders, weights struck on the 2026-12-18 close"
  },
  "metrics": "return, annualised vol, max drawdown, hit rate, Sharpe, t with one-sided p, sqrt(2 ln n) luck bar, turnover",
  "open_questions": [
   "Does Delta Pulse's signal edge survive a daily-rebalanced, long-only book?",
   "Can the LLM book beat buy-and-hold after costs?",
-  "How much of any early lead is the luck bar rather than skill?"
+  "How much of any early lead is the luck bar rather than skill?",
+  "Does TWST's 1.77x premium to the peer-median sales multiple compress within the study's horizon (FY2027 EBITDA turn)?"
+ ],
+ "study_books": [
+  "twst-study"
  ]
 }

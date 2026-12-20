@@ -1,8 +1,10 @@
 # Alpaca arena: record table
 
-Opened 2026-12-20 on paper account `PA3L315T4`. All four books start at
+Opened 2026-12-20 on paper account `PA3L315T4`. All five books start at
 $25,000.00 of notional; the account's legacy positions (`JNJ` short 82, `MSFT`
 21, `NTRS` 62) are excluded from the universe and never enter an arena book.
+The fifth book, `twst-study`, was added the same evening after the
+twst-peer-review study.
 
 ## Books
 
@@ -12,6 +14,7 @@ $25,000.00 of notional; the account's legacy positions (`JNJ` short 82, `MSFT`
 | buy-hold | 25,000 | SPY | none, bought once | never |
 | flat | 25,000 | cash | none | never |
 | llm-discretion | 25,000 | 10-name universe | `@preset/deeps` daily weights, long-only, ≤35% per name, sum ≤1.0 | daily |
+| twst-study | 25,000 | TWST + 8 peers | twst-peer-review verdict (avoid TWST at 0.71, 2026-12-20): short TWST -0.5, long the 8 peers +0.0625 each, gross 1.0, net 0 | once, held |
 
 ## Opening orders (queued 2026-12-20, market-on-open for 2026-12-21)
 
@@ -28,6 +31,29 @@ $25,000.00 of notional; the account's legacy positions (`JNJ` short 82, `MSFT`
 
 The LLM book's weights were SPY 0.20, QQQ 0.10, TLT 0.20, NVDA 0.05, AMZN 0.10,
 WMT 0.10, with 25% cash; the decision file keeps the exact prompt and reply.
+
+### twst-study (added 2026-12-20 18:36 UTC, queued for the same 2026-12-21 open)
+
+| client_order_id | Symbol | Side | Qty | Reference price | Notional |
+|---|---|---|---|---|---|
+| arena:twst-study:000001 | TWST | sell (short) | 95 | 130.38 | 12,386.10 |
+| arena:twst-study:000002 | CRSP | buy | 37 | 41.19 | 1,524.03 |
+| arena:twst-study:000003 | DNA | buy | 214 | 7.27 | 1,555.78 |
+| arena:twst-study:000004 | ILMN | buy | 6 | 233.40 | 1,400.40 |
+| arena:twst-study:000005 | MRVI | buy | 189 | 8.24 | 1,557.36 |
+| arena:twst-study:000006 | NTLA | buy | 161 | 9.69 | 1,560.09 |
+| arena:twst-study:000007 | PACB | buy | 1027 | 1.52 | 1,561.04 |
+| arena:twst-study:000008 | RGEN | buy | 8 | 177.66 | 1,421.28 |
+| arena:twst-study:000009 | TXG | buy | 21 | 71.30 | 1,497.30 |
+
+Long leg 12,077.28, short leg 12,386.10; gross 24,463 (0.98 of the book, the
+rest is floor rounding). All nine orders accepted by the broker (`opg`, status
+`accepted` at 2026-12-20T18:36Z).
+
+Weights were struck on the 2026-12-18 close. The study's peer table is priced
+on 2026-12-14; refreshed on the same 2026-12-18 IEX closes the peer median P/S
+is 10.96x against TWST 19.35x (1.77x, not the study's 1.99x on mixed dates),
+which is the number the book is opened on.
 
 ## First scoreboard
 

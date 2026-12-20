@@ -1,6 +1,6 @@
-# Alpaca arena: four agents, one paper account
+# Alpaca arena: five agents, one paper account
 
-A private head-to-head paper-trading harness. Four books of $25,000 each trade a
+A private head-to-head paper-trading harness. Five books of $25,000 each trade a
 shared universe through the existing Alpaca paper account, and every order is
 tagged `arena:<agent>:<seq>` so the broker's net positions can be decomposed
 back into per-agent books. Nothing is published and no third party sees the
@@ -18,6 +18,7 @@ backtest has to survive contact with a live quote before it earns an article.
 | `buy-hold` | Buys SPY once, never rebalances. The benchmark every other book has to beat. | SPY | Once, at opening |
 | `flat` | Holds cash. The control: if an agent cannot beat zero, the strategy is the problem, not the market. | none | Never |
 | `llm-discretion` | Daily weights from the `@preset/deeps` preset, long-only, at most 35% per name, sum ≤ 1.0, remainder in cash. Strict JSON, validated, invalid replies mean no trade rather than a guessed one. | 10 names | Daily |
+| `twst-study` | The twst-peer-review verdict as a position: short TWST (-0.5 of the book, 95 shares at 130.38 on 2026-12-18) against an equal-weight long of the eight peers (+0.0625 each: ILMN, PACB, TXG, RGEN, MRVI, DNA, CRSP, NTLA). Gross 1.0, net 0: it tests the study's relative call (TWST at 1.77x the peer median sales multiple on same-date closes), not the market. Opened once and held; no daily rebalance. | TWST + 8 peers | Once, at opening |
 
 Universe: `SPY QQQ GLD TLT AAPL NVDA AMZN JPM XOM WMT`. `JNJ`, `MSFT` and `NTRS`
 are excluded because the paper account already holds legacy positions in them;
@@ -99,8 +100,13 @@ result.
 - **Session delta on hourly bars.** Delta Pulse resets cumulative delta at the
   chart's day change. GLD's session sits entirely inside one UTC day, so the
   reset is unambiguous here; a 24-hour instrument would need care.
-- **Long only, no leverage.** Shorts would need borrow checks and would make
-  attribution ambiguous when two agents hold opposite sides of one symbol.
+- **Long only, except `twst-study`.** That book holds a short TWST leg against the
+  peer basket. It is the only book in the nine names and no other agent holds a
+  side of TWST or any peer, so attribution stays unambiguous; the account has
+  shorting enabled and TWST is shortable and easy to borrow.
+- **The study book is held, not rebalanced.** Its weights were struck on the
+  2026-12-18 close (the study's own peer table is 2026-12-14, four sessions
+  stale; the peer closes were refreshed from Alpaca IEX for the book).
 - **The LLM agent is a discretionary book, not a validated strategy.** Its
   decisions are recorded verbatim so the record can be judged later; the preset
   ships a shell tool, which this agent disables (`tools: []`) because it only

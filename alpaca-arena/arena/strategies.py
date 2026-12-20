@@ -106,16 +106,37 @@ def delta_pulse_targets(
 
 
 # --- Buy and hold --------------------------------------------------------
-def buy_hold_targets(cfg: dict[str, Any], ledger: Ledger) -> dict[str, float]:
+def buy_hold_targets(cfg: dict[str, Any], ledger: Ledger) -> dict[str, float] | None:
     symbol = cfg["agents"]["buy-hold"]["symbol"]
     if ledger.position("buy-hold", symbol) > 0 or ledger.cash("buy-hold") < 1000:
-        return {}
+        return None
     return {symbol: 1.0}
 
 
 # --- Flat ----------------------------------------------------------------
 def flat_targets() -> dict[str, float]:
     return {}
+
+
+# --- Study books ----------------------------------------------------------
+# A book that implements a written study rather than a live signal: the signed
+# weights in config are opened once and held, so the outcome is a clean test of
+# the study's call against the same account as the other books. Negative
+# weights are shorts.
+def study_targets(cfg: dict[str, Any], agent: str, mode: str) -> dict[str, float] | None:
+    spec = cfg["agents"][agent]
+    weights = spec.get("weights") or {}
+    gross = sum(abs(float(w)) for w in weights.values())
+    if not weights:
+        raise StrategyError(f"{agent}: study book has no weights")
+    if gross > 1.0 + 1e-6:
+        raise StrategyError(f"{agent}: gross weights {gross:.4f} > 1.0")
+    if any(s not in cfg["universe"] + list(spec.get("symbols") or []) for s in weights):
+        extra = [s for s in weights if s not in cfg["universe"] + list(spec.get("symbols") or [])]
+        raise StrategyError(f"{agent}: {extra} not in the study symbol list")
+    if mode != "init":
+        return None  # opened once and held; a daily rebalance would compound the short
+    return {s: float(w) for s, w in weights.items() if float(w) != 0}
 
 
 # --- LLM discretion ------------------------------------------------------

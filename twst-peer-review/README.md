@@ -122,6 +122,38 @@ So: the tape says high-volume days on this name have not been followed by streng
 - Gross margin above 55% with SG&A growth below 10%. That would show the operating leverage the current numbers lack, without needing the top end of the guide.
 - A tools-group re-rating — ILMN and TXG recovering — would lift the peer median and make 19x sales look less exceptional. The opposite is also true: if the group de-rates, Twist's premium becomes the whole risk.
 
+## Same-date peer check (added 2026-12-20, when the arena book was opened)
+
+The peer table above is priced on the 2026-12-14 close; TWST is quoted at its
+2026-12-18 close of $130.38. The mixed-date premium (19.3x against 9.7x, about
+2.0x) therefore overstates the gap. Refreshing the eight peer closes to the
+same 2026-12-18 session on Alpaca IEX bars:
+
+| Ticker | 2026-12-14 | 2026-12-18 | Move | P/S on 2026-12-18 |
+|---|---|---|---|---|
+| TWST | 98.14 | 130.38 | +32.9% | 19.35 |
+| ILMN | 200.93 | 233.40 | +16.2% | 8.12 |
+| PACB | 1.32 | 1.52 | +15.2% | 2.97 |
+| TXG | 60.38 | 71.30 | +18.1% | 14.60 |
+| RGEN | 168.09 | 177.66 | +5.7% | 14.88 |
+| MRVI | 6.58 | 8.24 | +25.2% | 6.00 |
+| DNA | 6.38 | 7.27 | +13.9% | 2.67 |
+| CRSP | 39.41 | 41.19 | +4.5% | 13.80 |
+| NTLA | 9.18 | 9.69 | +5.6% | 20.57 |
+
+Peer median P/S on 2026-12-18 is 10.96x (against 9.68x on 2026-12-14), so the
+premium is 1.77x, not 2.0x, and the implied TWST value at the peer median is
+$73.86, not $65.18. The call survives (TWST still trades at 43% below the
+peer median) but the "roughly twice" phrasing in the body is superseded by this
+table. The peer set also re-rated with it: the median peer rose 12.6% over the
+four sessions, so TWST's +32.9% is roughly twice a sector-wide bid, not an
+isolated move.
+
+The `twst-study` book in `alpaca-arena/` expresses this study's verdict as a
+market-neutral pair opened on the 2026-12-18 close: short TWST at -0.5 of a
+$25,000 book (95 shares), long the eight peers at +0.0625 each. See
+`alpaca-arena/record-table.md` for the nine queued orders.
+
 ## Limits
 
 - The peer set is mine, not a sector index. It mixes tools suppliers with gene editors on purpose; a different set gives different percentiles. The net-margin rank now covers all eight peers, after the guardrail fix described above.

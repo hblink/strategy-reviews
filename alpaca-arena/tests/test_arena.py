@@ -66,6 +66,57 @@ class SizingTests(unittest.TestCase):
         self.assertEqual(plan[0]["side"], "sell")
         self.assertEqual(plan[0]["qty"], 10)
 
+    def test_negative_weight_sizes_a_short(self) -> None:
+        # an "avoid" verdict has to become a position: -0.5 of 25k at 130.38 = 95 shares
+        self.assertEqual(engine.desired_qty(-0.5, 25000, 130.38), -95)
+        self.assertEqual(engine.desired_qty(-1.0, 25000, 100.0), -250)
+        tmp = tempfile.mkdtemp()
+        ledger = Ledger(os.path.join(tmp, "ledger.json"), 25000.0, ["a"])
+        plan = engine.plan_agent("a", {"TWST": -0.5}, ledger, {"TWST": 130.38}, {"notional_per_agent": 25000})
+        self.assertEqual(len(plan), 1)
+        self.assertEqual(plan[0]["side"], "sell")
+        self.assertEqual(plan[0]["qty"], 95)
+        # and the ledger books it as a negative position with the proceeds in cash
+        ledger.apply_fill("a", "TWST", "sell", 95, 130.38, "f1")
+        self.assertEqual(ledger.position("a", "TWST"), -95)
+        self.assertAlmostEqual(ledger.equity("a", {"TWST": 130.38}), 25000.0, places=2)
+
+    def test_plan_does_not_cross_long_to_short_in_one_order(self) -> None:
+        tmp = tempfile.mkdtemp()
+        ledger = Ledger(os.path.join(tmp, "ledger.json"), 25000.0, ["a"])
+        ledger.apply_fill("a", "TWST", "buy", 10, 100.0, "f1")
+        plan = engine.plan_agent("a", {"TWST": -0.2}, ledger, {"TWST": 100.0}, {"notional_per_agent": 25000})
+        self.assertEqual(len(plan), 1)
+        self.assertEqual(plan[0]["side"], "sell")
+        self.assertEqual(plan[0]["qty"], 10)  # flat only; the next cycle opens the short
+
+
+class HoldSemanticsTests(unittest.TestCase):
+    def test_buy_hold_returns_none_on_rebalance(self) -> None:
+        tmp = tempfile.mkdtemp()
+        ledger = Ledger(os.path.join(tmp, "ledger.json"), 25000.0, ["buy-hold"])
+        ledger.apply_fill("buy-hold", "SPY", "buy", 34, 727.18, "f1")
+        cfg = {"agents": {"buy-hold": {"kind": "buy_hold", "symbol": "SPY"}}, "notional_per_agent": 25000}
+        self.assertIsNone(engine.targets_for("buy-hold", cfg, None, ledger, tmp, "rebalance"))
+
+    def test_study_book_opens_once_and_holds(self) -> None:
+        cfg = {
+            "universe": ["SPY"],
+            "notional_per_agent": 25000,
+            "agents": {"s": {"kind": "study", "weights": {"TWST": -0.5, "AAA": 0.5}, "symbols": ["TWST", "AAA"]}},
+        }
+        self.assertEqual(strategies.study_targets(cfg, "s", "init"), {"TWST": -0.5, "AAA": 0.5})
+        self.assertIsNone(strategies.study_targets(cfg, "s", "rebalance"))
+
+    def test_study_book_rejects_gross_over_one_and_foreign_symbols(self) -> None:
+        base = {"universe": ["SPY"], "notional_per_agent": 25000}
+        heavy = {"agents": {"s": {"kind": "study", "weights": {"TWST": -0.7, "AAA": 0.7}, "symbols": ["TWST", "AAA"]}}}
+        with self.assertRaises(strategies.StrategyError):
+            strategies.study_targets({**base, **heavy}, "s", "init")
+        foreign = {"agents": {"s": {"kind": "study", "weights": {"TWST": -0.5}, "symbols": ["AAA"]}}}
+        with self.assertRaises(strategies.StrategyError):
+            strategies.study_targets({**base, **foreign}, "s", "init")
+
 
 class ValidationTests(unittest.TestCase):
     def test_rejects_weights_outside_rules(self) -> None:

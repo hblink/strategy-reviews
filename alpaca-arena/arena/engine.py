@@ -43,9 +43,15 @@ def save_orders(root: str, orders: list[dict[str, Any]]) -> None:
 
 
 def desired_qty(weight: float, notional: float, price: float) -> int:
-    if weight <= 0 or price <= 0:
+    """Signed share count: long for a positive weight, short for a negative one.
+
+    The magnitude is floored, never rounded up, so the position stays inside the
+    weight rather than a share past it. A negative weight is how a study that
+    says "avoid" gets expressed as a position.
+    """
+    if weight == 0 or price <= 0:
         return 0
-    return int(math.floor(weight * notional / price))
+    return int(math.copysign(math.floor(abs(weight) * notional / price), weight))
 
 
 def record_error(root: str, agent: str, message: str) -> None:
@@ -79,6 +85,21 @@ def plan_agent(
         delta = want - current
         if delta == 0:
             continue
+        if (current > 0 and want < 0) or (current < 0 and want > 0):
+            # Alpaca refuses an order that crosses long to short ("insufficient
+            # qty available for order"). Close to flat now; the next rebalance
+            # opens the other side. Two orders in one plan would not work: a
+            # queued opg order cannot be gated on the first one having filled.
+            orders.append(
+                {
+                    "agent": agent,
+                    "symbol": symbol,
+                    "side": "sell" if current > 0 else "buy",
+                    "qty": abs(current),
+                    "price": price,
+                }
+            )
+            continue
         orders.append(
             {
                 "agent": agent,
@@ -98,12 +119,17 @@ def targets_for(
     ledger: Ledger,
     root: str,
     mode: str,
-) -> dict[str, float]:
+) -> dict[str, float] | None:
     kind = cfg["agents"][agent]["kind"]
     if kind == "delta_pulse":
         return strategies.delta_pulse_targets(broker, cfg, root)
     if kind == "buy_hold":
-        return strategies.buy_hold_targets(cfg, ledger) if mode == "init" else {}
+        # The benchmark buys once and is never rebalanced. Returning {} in
+        # rebalance mode planned a full liquidation of the benchmark book, so
+        # the rebalance path returns None: "no op", not "flat".
+        return strategies.buy_hold_targets(cfg, ledger) if mode == "init" else None
+    if kind == "study":
+        return strategies.study_targets(cfg, agent, mode)
     if kind == "flat":
         return strategies.flat_targets()
     if kind == "llm":
@@ -123,7 +149,11 @@ def cycle(
     agents = list(cfg["agents"])
     ledger = Ledger(os.path.join(root, "state", "ledger.json"), cfg["notional_per_agent"], agents)
 
-    marks = broker.marks([s for s in cfg["universe"]])
+    mark_symbols = list(cfg["universe"])
+    for spec in cfg["agents"].values():
+        if spec.get("kind") == "study":
+            mark_symbols += [s for s in spec.get("weights", {}) if s not in mark_symbols]
+    marks = broker.marks(mark_symbols)
     held = set()
     for a in agents:
         held |= set(ledger.positions(a))
@@ -146,6 +176,9 @@ def cycle(
         except Exception as exc:  # a broken agent must not stop the other books
             record_error(root, agent, str(exc))
             print(f"  {agent}: ERROR {exc}")
+            continue
+        if targets is None:
+            print(f"  {agent}: hold (nothing to do this cycle)")
             continue
         plan.extend(plan_agent(agent, targets, ledger, marks, cfg))
 
