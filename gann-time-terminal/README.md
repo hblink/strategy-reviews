@@ -29,7 +29,7 @@ Five edits, all of them defects in the generated code rather than in the specifi
 
 ## What it does not do, against its own prompt
 
-The script is a faithful v6 build in structure, not in every clause. Four deviations matter and are stated in `record.json`:
+The script is a faithful v6 build in structure, not in every clause. Four deviations matter and are stated here:
 
 - **The ranking is not a historical test.** The prompt asks for "historical T1 win-rate percentages for all 4 engines" and a star on the best. The generated script ranks engines by realised signal outcomes instead, and its FIT 100% row is a distance-to-window artifact, not a win rate. With 50 signals, the star on C-Sol carries no statistical weight.
 - **The dashboard is a summary grid, not the chronological cycle list** the prompt describes (one row per cycle date, with SRC, TARGET DATE and a +Xd countdown).
@@ -38,7 +38,7 @@ The script is a faithful v6 build in structure, not in every clause. Four deviat
 
 ## The doctrine check
 
-Two questions to NotebookLM `a37e3fda…` ("Secrets of the Trading Pros"), cached in [doctrine/](doctrine/):
+Two questions to NotebookLM `a37e3fda…` ("Secrets of the Trading Pros"), summarised here:
 
 **Gann: absent.** The notebook contains no mention of W. D. Gann, Gann time cycles, angles, fans, squaring price and time, or projecting dates from degrees — 13 references confirming the absence. What the library does discuss as "time" is different: Coulling's Wyckoff cause-and-effect cycles and nested timeframes, and Minervini's base duration with his warning about time compression. So the central premise of this indicator cannot be checked against the doctrine at all. That is not a refutation; it is an absence of any basis to call it supported.
 
@@ -60,18 +60,15 @@ The confluence and relative-volume machinery is doctrine-compatible. The Gann ti
 |---|---|
 | `pine/gann_time_terminal.pine` | the v6 indicator, 252 lines, as it runs |
 | `figures/gann.png` | the render on RELIANCE.NS, 400 bars to 2026-12-18 |
-| `doctrine/q1_gann.json` | the notebook answer on Gann, with references |
-| `doctrine/q2_confluence.json` | the notebook answer on confluence, RVOL and exits |
-| `scripts/write_gann_chunks.py` | the preset prompt and the three-stage attempt |
-| `scripts/run_indicator.mjs` | compile and render through the engine |
-| `source/tweet.json` | the tweet exactly as returned by GetXAPI |
-| `data/reliance-ns-1d.json` | 2,472 daily bars |
 
 ```bash
-cd /home/ubuntu/skills/notebooklm-marketview-research
-node scripts/terminal_bars.mjs RELIANCE.NS 1D 10y /tmp/reliance.json
-cd /home/ubuntu/strategy-reviews/gann-time-terminal
-node scripts/run_indicator.mjs pine/gann_time_terminal.pine /tmp/reliance.json RELIANCE.NS 1D figures/gann.png
+# bars through the terminal's own feed, then compile and render through its engine
+node /home/ubuntu/skills/notebooklm-marketview-research/scripts/terminal_bars.mjs RELIANCE.NS 1D 10y /tmp/reliance.json
+node -e "const {readFileSync,writeFileSync}=require('node:fs');const R='/home/ubuntu/marketview-terminal';
+(async()=>{const {evaluatePine,renderPinePng}=await import(R+'/server/pine.mjs');
+const raw=JSON.parse(readFileSync('/tmp/reliance.json','utf8'));const bars=(raw.bars??raw).map(b=>({...b,time:b.time>1e11?Math.round(b.time/1000):b.time}));
+const r=await evaluatePine({source:readFileSync('pine/gann_time_terminal.pine','utf8'),bars,symbol:'RELIANCE.NS',timeframe:'1D'});
+if(!r.ok) throw new Error(r.error); writeFileSync('figures/gann.png',await renderPinePng(r,bars,{width:1200,height:720,limit:400}));})()"
 ```
 
 *Not investment advice. The tweet is a prompt, not a track record, and nothing here is published anywhere.*
