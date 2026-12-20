@@ -10,7 +10,7 @@
   "license": "Apache-2.0",
   "skill": "kline-structure-chart",
   "version": "6.1.0",
-  "author": "承鹏 (chengpeng), Qoder Engine"
+  "author": "\u627f\u9e4f (chengpeng), Qoder Engine"
  },
  "install": {
   "method": "install.sh --agents codex (official one-line installer, run from a downloaded copy)",
@@ -22,7 +22,16 @@
    "checks": 9,
    "failed": 1,
    "failure": "Yahoo daily: URLError handshake timed out",
-   "passing": ["python", "uv", "pillow", "CJK font", "Sina daily", "Tencent snapshot", "Tencent search", "skill registration"]
+   "passing": [
+    "python",
+    "uv",
+    "pillow",
+    "CJK font",
+    "Sina daily",
+    "Tencent snapshot",
+    "Tencent search",
+    "skill registration"
+   ]
   },
   "selfTest": "42 passed in 0.55s (tests/test_docs_contract.py, tests/test_tools.py)"
  },
@@ -41,13 +50,75 @@
    "no benchmark series, so the market-first check cannot run and no long confirmation is allowed",
    "breakout lacks volume confirmation (RVOL 1.10 < 1.15)"
   ],
-  "regime": {"label": "HIGH_VOLATILITY_CHAOS", "score": 22.9, "adx14": 43.98, "bbw_pct120": 86.67, "hv20_60": 1.484},
+  "regime": {
+   "label": "HIGH_VOLATILITY_CHAOS",
+   "score": 22.9,
+   "adx14": 43.98,
+   "bbw_pct120": 86.67,
+   "hv20_60": 1.484
+  },
   "levels": {
-   "supports": [141.17, 139.17, 134.71, 128.02, 126.1, 124.5, 122.99, 117.05, 116.31, 115.65, 98.05, 95.01, 52.64],
-   "resistances": [141.96, 148.8, 160.75, 163.49, 164.0, 165.3, 168.79, 169.54, 170.14, 171.49, 173.09, 176.21, 177.31, 178.9, 179.65, 180.21, 183.1, 183.7, 184.46, 185.23, 188.78, 189.8, 191.0, 193.64, 194.5, 195.12, 195.63, 198.59, 200.05, 203.49, 208.78, 212.18, 214.49, 218.81, 228.0, 234.77, 237.97, 243.37]
+   "supports": [
+    141.17,
+    139.17,
+    134.71,
+    128.02,
+    126.1,
+    124.5,
+    122.99,
+    117.05,
+    116.31,
+    115.65,
+    98.05,
+    95.01,
+    52.64
+   ],
+   "resistances": [
+    141.96,
+    148.8,
+    160.75,
+    163.49,
+    164.0,
+    165.3,
+    168.79,
+    169.54,
+    170.14,
+    171.49,
+    173.09,
+    176.21,
+    177.31,
+    178.9,
+    179.65,
+    180.21,
+    183.1,
+    183.7,
+    184.46,
+    185.23,
+    188.78,
+    189.8,
+    191.0,
+    193.64,
+    194.5,
+    195.12,
+    195.63,
+    198.59,
+    200.05,
+    203.49,
+    208.78,
+    212.18,
+    214.49,
+    218.81,
+    228.0,
+    234.77,
+    237.97,
+    243.37
+   ]
   },
   "plan": {
-   "entry_zone": [137.92, 145.07],
+   "entry_zone": [
+    137.92,
+    145.07
+   ],
    "stop": 126.91,
    "tp1": 160.75,
    "tp2": 169.56,
@@ -60,9 +131,20 @@
    "sigma_1d_pct": 5.243,
    "sigma_lookback_bars": 60,
    "overnight_gap_ratio": 0.301,
-   "band_50_15d": [124.98, 158.56],
-   "band_80_15d": [103.78, 179.76],
-   "calibration": {"samples": 631, "independent": 42, "coverage_50": 0.499, "coverage_80": 0.796}
+   "band_50_15d": [
+    124.98,
+    158.56
+   ],
+   "band_80_15d": [
+    103.78,
+    179.76
+   ],
+   "calibration": {
+    "samples": 631,
+    "independent": 42,
+    "coverage_50": 0.499,
+    "coverage_80": 0.796
+   }
   },
   "backtest": {
    "fills": 0,
@@ -77,13 +159,30 @@
   "namedLevelsChecked": 17,
   "namedLevelsExact": 17,
   "tolerancePct": 0.35,
-  "dateShift": "缺口下沿 11-09 at 183.10 is the 2026-11-10 high: one session later than the label",
+  "dateShift": "\u7f3a\u53e3\u4e0b\u6cbf 11-09 at 183.10 is the 2026-11-10 high: one session later than the label",
   "indicators": {
-   "adx14": {"skill": 43.98, "recomputed": 43.98},
-   "closeVsEma60Pct": {"skill": -16.72, "recomputed": -16.73},
-   "closeVsEma200Pct": {"skill": -25.35, "recomputed": -25.4},
-   "atrPct": {"skill": 8.88, "recomputed": 8.88, "definition": "20-bar mean of TR/previous close, not ATR14/close; ATR14/close is 6.76%"},
-   "sigma1d": {"skill": 5.243, "recomputed60Bar": 5.19, "definition": "60-bar close-to-close sigma with an overnight-gap treatment"}
+   "adx14": {
+    "skill": 43.98,
+    "recomputed": 43.98
+   },
+   "closeVsEma60Pct": {
+    "skill": -16.72,
+    "recomputed": -16.73
+   },
+   "closeVsEma200Pct": {
+    "skill": -25.35,
+    "recomputed": -25.4
+   },
+   "atrPct": {
+    "skill": 8.88,
+    "recomputed": 8.88,
+    "definition": "20-bar mean of TR/previous close, not ATR14/close; ATR14/close is 6.76%"
+   },
+   "sigma1d": {
+    "skill": 5.243,
+    "recomputed60Bar": 5.19,
+    "definition": "60-bar close-to-close sigma with an overnight-gap treatment"
+   }
   },
   "planGeometry": {
    "stopAtr": 1.52,
@@ -93,11 +192,27 @@
  },
  "packComparison": {
   "pack": "/tmp/nvda_pack.json, ticker-deep-dive pack.py NVDA, SEC XBRL + EODHD",
-  "last": {"pack": 141.22, "skill": 141.77, "diffPct": 0.39, "cause": "different adjusted series, EODHD adjusted close against the LSE total-return series"},
+  "last": {
+   "pack": 141.22,
+   "skill": 141.77,
+   "diffPct": 0.39,
+   "cause": "different adjusted series, EODHD adjusted close against the LSE total-return series"
+  },
   "range52w": {
-   "pack": {"high": 238.86, "low": 119.22, "basis": "closes only, pack.py line 176-177"},
-   "skill": {"high": 243.37, "low": 117.05, "basis": "intrabar highs and lows"},
-   "gap": {"highPct": 1.89, "lowPct": -1.82}
+   "pack": {
+    "high": 242.98,
+    "low": 118.25,
+    "basis": "scaled intrabar high/low over the last 252 rows"
+   },
+   "skill": {
+    "high": 243.37,
+    "low": 117.05,
+    "basis": "intrabar highs and lows"
+   },
+   "gap": {
+    "highPct": 0.16,
+    "lowPct": -1.01
+   }
   },
   "vol": {
    "packAnnualPct": 55.0,
@@ -107,16 +222,31 @@
    "cause": "the pack's annual figure is a long-run estimate (250 bars), the skill's sigma is the last 60 bars, which are the most volatile of the window"
   },
   "band80_15d": {
-   "skill": [103.78, 179.76],
-   "packSigmaBand": [119.37, 168.37]
+   "skill": [
+    103.78,
+    179.76
+   ],
+   "packSigmaBand": [
+    119.37,
+    168.37
+   ]
   },
-  "packFields": {"bars": 250, "drawdownFromHighPct": -40.9, "chg1mPct": -6.3, "chg3mPct": -37.8, "chg6mPct": -32.1, "annVolPct": 55.0, "avgVol20d": 333287820}
+  "packFields": {
+   "bars": 250,
+   "drawdownFromHighPct": -40.9,
+   "chg1mPct": -6.3,
+   "chg3mPct": -37.8,
+   "chg6mPct": -32.1,
+   "annVolPct": 55.0,
+   "avgVol20d": 333287820
+  },
+  "drawdownFromHighPct": -41.9
  },
  "findings": [
-  "every one of the 17 named levels that carry a date reproduces exactly from the same bars once the source word picks the extreme (a 前低 used as resistance is a low, not a high)",
+  "every one of the 17 named levels that carry a date reproduces exactly from the same bars once the source word picks the extreme (a \u524d\u4f4e used as resistance is a low, not a high)",
   "the indicators reproduce to the basis point: ADX 43.98, close/EMA60 -16.73%, close/EMA200 -25.40%",
   "the volatility band is not a defect: the skill's 60-bar sigma is 1.51x the pack's long-run daily sigma, and the last 60 sessions are the most volatile of the three years",
-  "the pack's 52-week high and low are computed from closes, so they miss intrabar extremes by 1.8-1.9%; that is a wording problem in the pack, not a number problem",
+  "the pack's 52-week high and low were computed from closes and missed the intrabar extremes by 1.8-1.9%; fixed on 2026-12-20, after which the gap to the skill's highs and lows is 0.16% and -1.01%",
   "the skill's own backtest reports 0 fills and an IC of 0.011 for its rule score on this symbol, and says so in the brief"
  ],
  "knownLimits": [
@@ -127,8 +257,60 @@
   "the install was tested on this Linux sandbox only; the Windows installer is untested upstream"
  ],
  "files": {
-  "artifacts": ["artifacts/NVDA.US_result.json", "artifacts/NVDA.US_brief.md", "artifacts/NVDA.US_report.md", "artifacts/NVDA.US_preview.png", "artifacts/NVDA.US_backtest.json", "artifacts/nvda_lse_1d.csv", "artifacts/nvda_pack.json"],
-  "scripts": ["scripts/crosscheck.py", "scripts/figures.py"],
-  "figures": ["figures/nvda-levels.png"]
+  "artifacts": [
+   "artifacts/NVDA.US_result.json",
+   "artifacts/NVDA.US_brief.md",
+   "artifacts/NVDA.US_report.md",
+   "artifacts/NVDA.US_preview.png",
+   "artifacts/NVDA.US_backtest.json",
+   "artifacts/nvda_lse_1d.csv",
+   "artifacts/nvda_pack.json"
+  ],
+  "scripts": [
+   "scripts/crosscheck.py",
+   "scripts/figures.py"
+  ],
+  "figures": [
+   "figures/nvda-levels.png"
+  ]
+ },
+ "packFix": {
+  "when": "2026-12-20",
+  "file": "skills/ticker-deep-dive/scripts/pack.py, price_block",
+  "draftedBy": "@preset/free-models (served by nvidia/nemotron-3.5-super-vl:free) returned an empty body; @preset/free-fast produced the same patch",
+  "change": "high_52w and low_52w now come from each bar's intrabar high/low scaled by adjusted_close/close; drawdown_from_high_pct follows the new high; the source string names the basis",
+  "why": "EODHD returns raw high/low beside an adjusted close, so the extremes must be rescaled or they mix two bases",
+  "rerun": "python3 scripts/pack.py NVDA --out /tmp/nvda_pack_fixed.json, 15 cache hits, 0 fetches",
+  "changed": {
+   "high_52w": [
+    238.86,
+    242.98
+   ],
+   "low_52w": [
+    119.22,
+    118.25
+   ],
+   "drawdown_from_high_pct": [
+    -40.9,
+    -41.9
+   ],
+   "source": [
+    "EODHD eod, adjusted close",
+    "EODHD eod, adjusted close; 52w extremes from scaled intrabar high/low"
+   ]
+  },
+  "unchanged": [
+   "last 141.22",
+   "bars 250",
+   "chg_1m_pct -6.3",
+   "chg_3m_pct -37.8",
+   "chg_6m_pct -32.1",
+   "ann_vol_pct 55.0",
+   "avg_vol_20d 333287820",
+   "all facts, ratios and notable items"
+  ],
+  "diff": "artifacts/pack-52w-fix.diff",
+  "after": "artifacts/nvda_pack_fixed.json",
+  "skillDoc": "skills/ticker-deep-dive/SKILL.md, symptom table row added"
  }
 }

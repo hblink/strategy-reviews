@@ -77,15 +77,18 @@ and `sigma_1d` 5.243% is a 60-bar close-to-close estimate with an overnight-gap 
 | Field | Pack (EODHD + SEC) | Skill (LSE bars) | Gap |
 | --- | --- | --- | --- |
 | Last close | 141.22 | 141.77 | +0.39% |
-| 52-week high | 238.86 (closes) | 243.37 (highs) | +1.89% |
-| 52-week low | 119.22 (closes) | 117.05 (lows) | -1.82% |
+| 52-week high | 242.98 (scaled intrabar) | 243.37 (highs) | +0.16% |
+| 52-week low | 118.25 (scaled intrabar) | 117.05 (lows) | -1.01% |
 | Annual volatility | 55.0% over 250 bars | 83.2% implied by 5.243%/day | 1.51x daily |
 | 15-day 80% band | 119.37 – 168.37 | 103.78 – 179.76 | 1.5x wider |
 
-Two of these gaps are worth fixing on our side. `pack.py` computes `high_52w` and `low_52w` from
-`max(closes[-252:])` and `min(closes[-252:])`, so it reports the highest and lowest **close**, while a
-trader reading "52-week high" expects the high. On NVDA the intrabar extremes sit 1.8-1.9% outside the
-close range, which is the difference between "down 40.9% from the high" and "down 42%".
+The 52-week gap was a bug on our side, fixed on 2026-12-20. `pack.py` used `max(closes[-252:])` and
+`min(closes[-252:])`, so it reported the highest and lowest **close** while a trader reading "52-week
+high" expects the high. It now scales each bar's intrabar high and low by `adjusted_close / close` and
+reports those extremes, with `drawdown_from_high_pct` following the new high. On NVDA that moves
+238.86 to 242.98, 119.22 to 118.25, and the drawdown from -40.9% to -41.9%; the table above shows the
+fixed figures. The scaling is not cosmetic: EODHD returns raw high/low beside an adjusted close, so an
+unscaled intrabar high would mix two bases, and the 0.16% it removes is the dividend adjustment.
 
 The volatility gap is not a defect in either tool. The pack annualises a 250-bar standard deviation;
 the skill uses the last 60 bars, and the last 60 sessions are the most volatile of the three years. The

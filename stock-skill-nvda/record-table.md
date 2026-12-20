@@ -67,16 +67,17 @@ averages; they were not checked one by one.
 | Field | Pack (EODHD + SEC) | Skill (LSE bars) | Gap |
 | --- | --- | --- | --- |
 | Last close, 2026-12-18 | 141.22 | 141.77 | +0.39% |
-| 52-week high | 238.86 (closes) | 243.37 (highs) | +1.89% |
-| 52-week low | 119.22 (closes) | 117.05 (lows) | -1.82% |
+| 52-week high | 242.98 (scaled intrabar) | 243.37 (highs) | +0.16% |
+| 52-week low | 118.25 (scaled intrabar) | 117.05 (lows) | -1.01% |
 | Drawdown from high | -40.9% | — | — |
 | 1m / 3m / 6m change | -6.3% / -37.8% / -32.1% | — | — |
 | Annual volatility | 55.0% (250 bars) | 83.2% implied by 5.243%/day | 1.51x on the daily figure |
 | 15-day 80% band | 119.37 – 168.37 (from the pack sigma) | 103.78 – 179.76 | the skill is 1.5x wider each side |
 
-Both 52-week gaps are a wording problem in our pack: `pack.py` takes `max(closes[-252:])` and
-`min(closes[-252:])`, so it reports the highest and lowest **close**, while the skill reports the
-highest high and lowest low. On this symbol the intrabar extremes are 1.8-1.9% outside the close range.
+The 52-week gap was a bug in our pack, fixed 2026-12-20: `pack.py` took `max(closes[-252:])` and
+`min(closes[-252:])`, reporting the highest and lowest close, while the skill reports the highest high
+and lowest low. It now scales each bar's intrabar extremes by `adjusted_close/close`. Before the fix
+the pack read 238.86 / 119.22 and a -40.9% drawdown; after it, 242.98 / 118.25 and -41.9%.
 
 The volatility gap is not a defect either. Our pack annualises a 250-bar standard deviation (55%,
 3.46% a day); the skill uses the last 60 bars (5.243% a day, 83% annualised). The last 60 sessions are

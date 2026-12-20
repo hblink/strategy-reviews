@@ -1,0 +1,30 @@
+--- /tmp/pack.py.before	2026-12-20 10:41:18.932311065 +0000
++++ scripts/pack.py	2026-12-20 10:41:18.958551196 +0000
+@@ -168,14 +168,23 @@
+         return {"error": "no bars returned"}
+     closes = [r["adjusted_close"] for r in rows]
+     last = closes[-1]
++    # The 52-week high and low are intrabar extremes, not the extremes of the close.
++    # EODHD hands back raw high/low beside an adjusted close, so each extreme is
++    # scaled by adjusted_close/close to stay on the same series as `last`.
++    window = rows[-252:]
++    scaled = [(r["high"] * (r["adjusted_close"] / r["close"] if r["close"] else 1.0),
++               r["low"] * (r["adjusted_close"] / r["close"] if r["close"] else 1.0))
++              for r in window]
++    high_52w = max(h for h, _ in scaled)
++    low_52w = min(l for _, l in scaled)
+     out = {
+-        "source": "EODHD eod, adjusted close",
++        "source": "EODHD eod, adjusted close; 52w extremes from scaled intrabar high/low",
+         "last": round(last, 2),
+         "as_of": rows[-1]["date"],
+         "bars": len(rows),
+-        "high_52w": round(max(closes[-252:]), 2),
+-        "low_52w": round(min(closes[-252:]), 2),
+-        "drawdown_from_high_pct": round((last / max(closes[-252:]) - 1) * 100, 1),
++        "high_52w": round(high_52w, 2),
++        "low_52w": round(low_52w, 2),
++        "drawdown_from_high_pct": round((last / high_52w - 1) * 100, 1),
+     }
+     for n, label in ((21, "1m"), (63, "3m"), (126, "6m"), (252, "12m")):
+         if len(closes) > n:
