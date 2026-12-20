@@ -19,7 +19,7 @@
   "rebalance_et": "15:45",
   "order_tif_rth": "day",
   "order_tif_closed": "opg",
-  "pine_runner": "/home/ubuntu/skills/indicator-port-review/scripts/pine_batch.mjs",
+  "pine_runner": "/home/papa/strategy-reviews/alpaca-arena/pine/pine_batch.mjs",
   "data": {
     "hourly_source": "lse",
     "hourly_days": 120,

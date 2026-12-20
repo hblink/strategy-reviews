@@ -1,6 +1,6 @@
 # Alpaca arena scoreboard
 
-Generated 2026-12-20T18:38:01+00:00 from 1 daily snapshot(s).
+Generated 2026-12-20T19:45:23+00:00 from 1 daily snapshot(s).
 
 | Agent | Days | Total return | Vol (ann.) | Max DD | Hit rate | Sharpe | t | p (one-sided) | Luck bar | Turnover | Equity |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

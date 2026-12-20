@@ -63,6 +63,7 @@ def delta_pulse_targets(
             fh,
         )
     out_path = os.path.join(root, "state", "runs", f"delta_pulse_{date.today().isoformat()}.json")
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
     cmd = [
         "node",
         cfg["pine_runner"],
