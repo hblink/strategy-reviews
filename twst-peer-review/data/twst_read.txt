@@ -1,0 +1,26 @@
+**1. Business and P&L drivers**
+
+The pack gives only the issuer name; no products, segments, customers or gross margin. Financially, TWST is a revenue-growth company: FY26 revenue $459.4m, +22.0% vs FY25 $376.6m; Q3 FY26 +23.2% YoY; derived Q4 FY26 revenue $126.6m ($459.433m − $332.789m 9M), +27.9% vs derived Q4 FY25 $99.0m. The dominant P&L drag is the cost base: FY26 operating loss $139.5m, −30.4% margin. COGS/opex are absent, so I cannot isolate whether gross margin or operating expense dominates.
+
+**2. Fundamentals**
+
+Reported figures prove: revenue accelerated; operating loss narrowed from −$220.8m FY24 to −$136.3m FY25, then widened slightly to −$139.5m FY26; net loss −$130.2m, EPS −$2.08; CFO −$41.4m, capex $47.6m, FCF −$89.0m; equity rose to $888.0m from $445.7m at 30-Jun-26 after ~$425m equity/ATM proceeds. Clean figures (tax effects not supplied, so approximate): strip FY26 litigation cost $7.2m → clean net loss −$123.0m, clean EPS −$1.96. Strip FY25 $48.8m pre-tax gain → clean net loss −$126.5m, clean EPS −$2.11. On clean basis FY26 loss is broadly flat vs FY25. Cannot prove: gross margin, opex mix, cash/debt, segment/customer concentration, adjusted-EBITDA definition, actual share count or tax effect.
+
+**3. Valuation**
+
+Price $130.38; market cap $8.136bn; diluted shares 62.615m.
+- Reported LTM EPS −$2.0865: P/E = $130.38 / −$2.0865 = **−62.5x**.
+- Clean LTM EPS = −$2.0865 + ($7.2m/62.615m) = −$1.9715: P/E = $130.38 / −$1.9715 = **−66.1x**.
+- P/B = $130.38 / $14.23 BVPS = **9.16x**.
+- Dividend yield: **not computable** — no DPS/payout data supplied.
+- FCF yield: **−1.09%** (given). FY26 P/S = $8.136bn/$459.4m = 17.7x; FY27 guided midpoint P/S = 14.7x.
+
+**4. Bull / bear case**
+
+Bull: Q4 revenue growth accelerated to +27.9%; FY27 guidance is $550–560m (+21% midpoint) with adjusted EBITDA positive; $425m raise de-risks the balance sheet. Confirmation: FY27 revenue ≥$550m **and** adjusted EBITDA positive. Break: revenue <$550m or adjusted EBITDA negative.
+
+Bear: operating margin still −30.4%, FCF −$89.0m, P/B 9.16x after dilution, 86.1% annualised volatility and −40.7% drawdown from 52-week high. Confirmation: FY27 operating loss ≥$139.5m or FCF ≤−$89.0m. Break: operating loss <$100m and FCF better than −$50m.
+
+**5. Stance**
+
+**Avoid at $130.38.** Fair value **$107–125** (scenario-based; no peer data supplied): 12–14x FY27 revenue midpoint $555m = $6.66–7.77bn / 62.4m shares = $106.7–124.5; cross-check 7.5–8.8x BVPS $14.23 = $106.7–125.2. Invalidate if FY27 revenue >$560m with adjusted EBITDA positive and operating loss <$100m, or if disclosed gross margin/opex data justify >14x sales.

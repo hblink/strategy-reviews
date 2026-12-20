@@ -1,0 +1,62 @@
+{
+ "study": "twst-peer-review",
+ "generated": "2026-12-20T17:20:42+00:00",
+ "subject": {
+  "ticker": "TWST",
+  "cik": "0001581280",
+  "name": "Twist Bioscience Corporation"
+ },
+ "sources": {
+  "statements": "SEC XBRL company concept API, 10-K FY2026 filed 2026-11-16, 10-Q FY2026",
+  "issuer_release": "https://investors.twistbioscience.com/news-releases/news-release-details/twist-bioscience-announces-fiscal-2026-fourth-quarter-and-full",
+  "release_pdf": "https://investors.twistbioscience.com/static-files/f65818be-0b9c-4200-966e-33e2b106efbc",
+  "subject_price": "EODHD eod TWST.US, adjusted close, 250 bars to 2026-12-18",
+  "peer_price": "LSE us_stocks 1d preview, last close 2026-12-14",
+  "peer_shares": "SEC dei EntityCommonStockSharesOutstanding"
+ },
+ "receipts": {
+  "preset_deeps": {
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "input_tokens": 9283,
+   "output_tokens": 7824,
+   "reasoning_tokens": 7004,
+   "cost_usd": 0.00096806
+  },
+  "panel_free_fast": {
+   "cost_usd": 0.028,
+   "lenses": 5
+  },
+  "jev_verdict": {
+   "model": "jev-1.14.0",
+   "input_tokens": 11868,
+   "output_tokens": 86
+  },
+  "measure": {
+   "bars": 2044,
+   "hash": "d97958b102b39cd7"
+  }
+ },
+ "chart": {
+  "renderer": "marketview-terminal scripts/chart.mjs",
+  "symbol": "TWST",
+  "timeframe": "1D",
+  "bars": 400,
+  "from": "2025-05-19",
+  "to": "2026-12-18",
+  "last": 130.38
+ },
+ "hashes_sha256": {
+  "record.json": "c99784d14d6249baa4271ee816d579586b3b9d804d5755f21f36107ba6aed074",
+  "data/twst_pack.json": "7654701f3e261fc6f05f6b730e4101541c7eef580dc846edbf039062e5a0a6ef",
+  "data/twst_read.txt": "b65a4aa56c96fb4f7c75aad9e4e390444b9e7b3fe1b71f00a37fdf89ac7fa0b9",
+  "data/twst_panel.json": "55464d6f3cb2c867b773f7e1c7634a4fa9371b2c679fb4568651e93014470c68",
+  "data/twst_peers.json": "8164f22828c581b6b42d711a503429f54a68f80e829be186c34da05faa471e29",
+  "data/twst_multiples.json": "9d559144a251bb9ae7f098999a79bf301c3d1f29cae44ee85145336793d4472c",
+  "data/twst_verdict.json": "d4c3206821baf4bf9a971b1762658daebb08d35d6c48d158faa308cf110e9ea9",
+  "data/twst_measure.txt": "d03ad5154a1706af9899584ab39deee704c758b10f1b30c421da030b2f20ebb7",
+  "figures/twst-chart.png": "979aeed934c4cd20d08ec00460e9640c9d4decfb501ae53bef37c854da337c9b",
+  "figures/peer-multiples.png": "e4b06b9b6b336bd734064b66aae3311eff5f4b4e82c571731f52b7cc8a96c315",
+  "scripts/peer_multiples.py": "c967c925c66d52dab25bcd84300941d164d4d55df17422c544fb67e80c8f8d74"
+ },
+ "skill_patch": "ticker-deep-dive scripts/pack.py: added RevenueFromContractWithCustomerIncludingAssessedTax and RevenueFromContractWithCustomerExcludingAssessedTax to the revenue concepts; classified annual, quarterly and YTD rows by duration instead of calendar year; LTM derived from the fiscal year plus current YTD less the prior-year same period"
+}

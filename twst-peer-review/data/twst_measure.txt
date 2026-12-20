@@ -1,0 +1,7 @@
+TWST vol_high horizon 5 | 2044 bars 2018-10-31..2026-12-18 | hash d97958b102b39cd7
+verdict: inconclusive
+mean forward return, above the median minus below (bps): -120.19  CI [-301.99, 62.39]  t -2.47  n 2018  groups {'above': 1009, 'below': 1009, 'ties': 1}
+limit: Forward windows overlap, so bars are dependent; the block bootstrap keeps dependence inside a 21-bar block but discards it across blocks, and the Welch statistic ignores it entirely, so treat the interval as approximate.
+limit: The condition threshold is the full-sample median, which is not knowable in real time, so the comparison is retrospective rather than a live signal.
+limit: One symbol and one window: the result describes this tape, not the effect.
+limit: The bootstrap holds the observed median labels fixed, so the interval does not propagate uncertainty in the threshold itself.

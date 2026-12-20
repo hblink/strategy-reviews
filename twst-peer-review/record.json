@@ -1,0 +1,171 @@
+{
+ "ticker": "TWST",
+ "company": "Twist Bioscience Corporation",
+ "as_of": "2026-12-20",
+ "question": "Research TWST and compare it with similar biopharma",
+ "answer_in_one_line": "A growing synthetic-DNA tools business with a 52% gross margin and a funded balance sheet, priced at about twice the tools-peer sales multiple after a 33% four-session run, with the FY2027 EBITDA turn as the only thing that justifies it.",
+ "claims": [
+  {
+   "claim": "FY2026 revenue 459.4m, +22.0% on 376.6m",
+   "source": "SEC XBRL 10-K FY2026 (filed 2026-11-16), RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "FY2025-10-01..2026-09-30",
+   "basis": "reported"
+  },
+  {
+   "claim": "Q4 FY2026 revenue 126.6m, +27.9%",
+   "source": "issuer release 2026-11-12 and 10-K",
+   "period": "2026-07-01..2026-09-30",
+   "basis": "reported"
+  },
+  {
+   "claim": "Gross margin 52.4%, +1.7pp",
+   "source": "issuer release 2026-11-12 (revenue less cost of revenues)",
+   "period": "FY2026",
+   "basis": "reported"
+  },
+  {
+   "claim": "Operating loss 139.5m vs 136.3m",
+   "source": "SEC XBRL OperatingIncomeLoss",
+   "period": "FY2026 / FY2025",
+   "basis": "reported"
+  },
+  {
+   "claim": "Net loss 130.2m vs 77.7m, the prior year including a 48.8m gain on sale of business",
+   "source": "SEC XBRL NetIncomeLoss + issuer release",
+   "period": "FY2026 / FY2025",
+   "basis": "reported; FY2025 clean loss ~126.5m"
+  },
+  {
+   "claim": "Adjusted EBITDA -35.9m vs -46.9m; Q4 +2.2m",
+   "source": "issuer release reconciliation table",
+   "period": "FY2026",
+   "basis": "non-GAAP as defined by the issuer"
+  },
+  {
+   "claim": "CFO -41.4m, capex 47.6m, FCF -89.0m",
+   "source": "SEC XBRL NetCashProvidedByUsedInOperatingActivities and PaymentsToAcquirePropertyPlantAndEquipment",
+   "period": "FY2026",
+   "basis": "reported; FCF derived as CFO less capex"
+  },
+  {
+   "claim": "Cash and short-term investments 581.9m; equity 888.0m",
+   "source": "10-K balance sheet via issuer release",
+   "period": "2026-09-30",
+   "basis": "reported"
+  },
+  {
+   "claim": "FY2027 guidance 550-560m revenue, GM 52.5-53%, adjusted EBITDA positive, capex ~75m",
+   "source": "issuer release 2026-11-12",
+   "period": "FY2027",
+   "basis": "company guidance, not a reported result"
+  },
+  {
+   "claim": "Market cap 8.89bn at 130.38 on 68.18m cover-page shares",
+   "source": "EODHD close 2026-12-18 + SEC dei EntityCommonStockSharesOutstanding",
+   "period": "2026-12-18",
+   "basis": "derived"
+  },
+  {
+   "claim": "P/S 19.3x FY2026 and 16.0x FY2027 guidance midpoint; P/B 10.0x",
+   "source": "derived from the above",
+   "period": "2026-12-18",
+   "basis": "derived"
+  },
+  {
+   "claim": "Peer median P/S 9.7x, P/B 5.0x",
+   "source": "LSE closes 2026-12-14 + SEC cover shares, eight peers",
+   "period": "2026-12-14",
+   "basis": "derived, peers priced by the LSE feed"
+  },
+  {
+   "claim": "Revenue growth percentile 94, net margin 42, equity/assets 94 within the chosen set",
+   "source": "peer_rank.py, SEC XBRL",
+   "period": "LTM",
+   "basis": "percentile within a caller-chosen peer set"
+  }
+ ],
+ "valuation": {
+  "close_2026_12_18": 130.38,
+  "shares_cover": 68178692,
+  "market_cap_usd": 8888700000,
+  "net_cash_usd": 581907000,
+  "ev_usd": 8307000000,
+  "p_s_fy2026": 19.35,
+  "p_s_fy2027_mid": 16.02,
+  "p_b": 10.01,
+  "p_e": "not meaningful (LTM EPS -1.91 on the cover count)",
+  "close_2026_12_14": 98.5,
+  "p_s_2026_12_14": 14.62,
+  "four_session_move_pct": 32.6
+ },
+ "peers": {
+  "set": [
+   "ILMN",
+   "PACB",
+   "TXG",
+   "RGEN",
+   "MRVI",
+   "DNA",
+   "CRSP",
+   "NTLA"
+  ],
+  "chosen_by": "the analyst, not an index",
+  "rationale": "life-science tools suppliers plus gene-editing customers; drug developers excluded because Twist sells to them and carries no clinical risk",
+  "priced_as_of": "2026-12-14"
+ },
+ "judgements": {
+  "preset_deeps": {
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "stance": "avoid",
+   "fair_value_usd_62_6m_shares": [
+    107,
+    125
+   ],
+   "fair_value_usd_68_2m_shares": [
+    98,
+    114
+   ],
+   "cost_usd": 0.00097
+  },
+  "panel": {
+   "preset": "free-fast",
+   "stances": {
+    "buffett": "avoid",
+    "munger": "hold",
+    "graham": "avoid",
+    "lynch": "avoid",
+    "druckenmiller": "avoid"
+   },
+   "cost_usd": 0.028
+  },
+  "jev_verdict": {
+   "decision": "avoid",
+   "confidence": 0.71,
+   "absent_datum": 0.37,
+   "model": "jev-1.14.0"
+  },
+  "statistical_check": {
+   "condition": "vol_high",
+   "horizon_days": 5,
+   "spread_bps": -120.19,
+   "ci_bps": [
+    -301.99,
+    62.39
+   ],
+   "t": -2.47,
+   "verdict": "inconclusive",
+   "bars": 2044,
+   "hash": "d97958b102b39cd7"
+  }
+ },
+ "limits": [
+  "peer set chosen by the analyst; a different set gives different percentiles",
+  "peer prices from the LSE feed, four sessions behind EODHD",
+  "peer_rank margin guardrail excluded DNA, CRSP and NTLA as suspected partial revenue tags, a false positive for clinical-stage biotech",
+  "no segment-level peer comparison",
+  "market caps use cover-page shares; the pack ratio block uses weighted diluted shares",
+  "the preset fair value is scenario arithmetic, not a model",
+  "not a validated strategy"
+ ],
+ "pack_fix": "pack.py revenue concept list and fiscal-year classification corrected for off-calendar filers; before the fix TWST packed no revenue, CFO or capex"
+}

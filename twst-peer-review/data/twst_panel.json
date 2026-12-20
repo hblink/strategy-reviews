@@ -1,0 +1,326 @@
+{
+ "ticker": "TWST",
+ "preset": "free-fast",
+ "lenses": [
+  {
+   "lens": "buffett",
+   "stance": "avoid",
+   "confidence": 0.82,
+   "thesis": "Revenue grows but owner earnings are deeply negative and show no durable return on capital; at 9.16x book and 17.7x sales there is no margin of safety.",
+   "evidence_ok": [
+    {
+     "field": "ratios.fcf_ltm_usd",
+     "pack_value": -89014000,
+     "reading": "Negative owner earnings; the business consumes cash, it does not generate it."
+    },
+    {
+     "field": "ratios.op_margin_pct",
+     "pack_value": -30.4,
+     "reading": "Operating loss margin persists despite 22% revenue growth; no evidence of operating leverage."
+    },
+    {
+     "field": "ratios.p_b",
+     "pack_value": 9.16,
+     "reading": "Price is nearly ten times book value with no earnings to justify the premium."
+    }
+   ],
+   "evidence_unsupported": [],
+   "evidence_mismatch": [],
+   "falsifier": "FY2027 adjusted EBITDA turns positive and FCF becomes sustainably positive, proving operating leverage and a real moat.",
+   "missing": [
+    "gross margin",
+    "opec breakdown",
+    "debt/cash",
+    "adjusted EBITDA",
+    "tax rate",
+    "customer concentration"
+   ],
+   "dropped": false,
+   "drop_reason": "",
+   "raw_text": "{\n \"lens\": \"buffett\",\n \"stance\": \"avoid\",\n \"confidence\": 0.82,\n \"thesis\": \"Revenue grows but owner earnings are deeply negative and show no durable return on capital; at 9.16x book and 17.7x sales there is no margin of safety.\",\n \"evidence\": [\n  {\"field\": \"ratios.fcf_ltm_usd\", \"value\": -89014000, \"reading\": \"Negative owner earnings; the business consumes cash, it does not generate it.\"},\n  {\"field\": \"ratios.op_margin_pct\", \"value\": -30.4, \"reading\": \"Operating loss margin persists despite 22% revenue growth; no evidence of operating leverage.\"},\n  {\"field\": \"ratios.p_b\", \"value\": 9.16, \"reading\": \"Price is nearly ten times book value with no earnings to justify the premium.\"}\n ],\n \"falsifier\": \"FY2027 adjusted EBITDA turns positive and FCF becomes sustainably positive, proving operating leverage and a real moat.\",\n \"missing\": [\"gross margin\", \"opec breakdown\", \"debt/cash\", \"adjusted EBITDA\", \"tax rate\", \"customer concentration\"]\n}",
+   "usage": {
+    "input_tokens": 12107,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 279,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "total_tokens": 12386,
+    "cost": 0,
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_input_cost": 0,
+     "upstream_inference_output_cost": 0
+    }
+   },
+   "served_by": "nvidia/nemotron-3.5-super-vl:free",
+   "cost": 0.0
+  },
+  {
+   "lens": "munger",
+   "stance": "hold",
+   "confidence": 0.45,
+   "thesis": "TWST is simple enough to understand \u2014 one driver (revenue growth) plus fixed operating leverage \u2014 but it breaks if FY27 revenue misses $550m or adjusted EBITDA turns negative.",
+   "evidence_ok": [
+    {
+     "field": "facts.revenue.annual.2.val",
+     "pack_value": 459433000,
+     "reading": "FY26 revenue $459.4m, +22%, proving the top-line growth driver is real."
+    },
+    {
+     "field": "ratios.op_margin_pct",
+     "pack_value": -30.4,
+     "reading": "Operating margin is -30.4%, so the business still burns cash despite growth."
+    },
+    {
+     "field": "ratios.fcf_yield_pct",
+     "pack_value": -1.09,
+     "reading": "FCF yield is -1.09%, confirming persistent cash burn."
+    }
+   ],
+   "evidence_unsupported": [],
+   "evidence_mismatch": [],
+   "falsifier": "FY27 revenue below $550m or adjusted EBITDA negative at year-end",
+   "missing": [
+    "gross margin",
+    "opex breakdown",
+    "cash and debt",
+    "segment/customer concentration",
+    "share count",
+    "tax effect"
+   ],
+   "dropped": false,
+   "drop_reason": "",
+   "raw_text": "{\n  \"lens\": \"munger\",\n  \"stance\": \"hold\",\n  \"confidence\": 0.45,\n  \"thesis\": \"TWST is simple enough to understand \u2014 one driver (revenue growth) plus fixed operating leverage \u2014 but it breaks if FY27 revenue misses $550m or adjusted EBITDA turns negative.\",\n  \"evidence\": [\n    {\"field\": \"facts.revenue.annual.2.val\", \"value\": 459433000, \"reading\": \"FY26 revenue $459.4m, +22%, proving the top-line growth driver is real.\"},\n    {\"field\": \"ratios.op_margin_pct\", \"value\": -30.4, \"reading\": \"Operating margin is -30.4%, so the business still burns cash despite growth.\"},\n    {\"field\": \"ratios.fcf_yield_pct\", \"value\": -1.09, \"reading\": \"FCF yield is -1.09%, confirming persistent cash burn.\"}\n  ],\n  \"falsifier\": \"FY27 revenue below $550m or adjusted EBITDA negative at year-end\",\n  \"missing\": [\"gross margin\", \"opex breakdown\", \"cash and debt\", \"segment/customer concentration\", \"share count\", \"tax effect\"]\n}",
+   "usage": {
+    "input_tokens": 85673,
+    "input_tokens_details": {
+     "cached_tokens": 39024
+    },
+    "output_tokens": 500,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "total_tokens": 86173,
+    "cost": 0.028,
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_input_cost": 0,
+     "upstream_inference_output_cost": 0
+    },
+    "server_tool_use_details": {
+     "web_search_requests": 4,
+     "tool_calls_requested": 4,
+     "tool_calls_executed": 4
+    }
+   },
+   "served_by": "nvidia/nemotron-3.5-super-vl:free",
+   "cost": 0.028
+  },
+  {
+   "lens": "graham",
+   "stance": "avoid",
+   "confidence": 0.92,
+   "thesis": "TWST is not statistically cheap: it reports LTM net losses on both reported and clean EPS, trades at 9.16x book, and has a negative free cash flow yield, failing every Graham cheapness test on demonstrated figures.",
+   "evidence_ok": [
+    {
+     "field": "ratios.eps_ltm",
+     "pack_value": -2.0865,
+     "reading": "LTM EPS is negative, so P/E is meaningless and not cheap."
+    },
+    {
+     "field": "ratios.p_b",
+     "pack_value": 9.16,
+     "reading": "Price/book near 9x is far above Graham cheapness standards."
+    },
+    {
+     "field": "ratios.fcf_yield_pct",
+     "pack_value": -1.09,
+     "reading": "Negative free cash flow yield demonstrates the stock is not cheap on cash generation."
+    },
+    {
+     "field": "facts.revenue.annual.2.val",
+     "pack_value": 459433000,
+     "reading": "Revenue has risen three straight years, so FY26 losses are not a single-cycle trough."
+    }
+   ],
+   "evidence_unsupported": [],
+   "evidence_mismatch": [],
+   "falsifier": "Demonstrated LTM net income turns positive with EPS above about $2.18, producing a P/E below 60x while P/B remains under roughly 4x.",
+   "missing": [
+    "ratios.p_e_clean (clean EPS figure not present in pack)",
+    "dividend per share or payout data",
+    "balance-sheet debt and cash figures",
+    "gross margin or operating expense detail"
+   ],
+   "dropped": false,
+   "drop_reason": "",
+   "raw_text": "{\n  \"lens\": \"graham\",\n  \"stance\": \"avoid\",\n  \"confidence\": 0.92,\n  \"thesis\": \"TWST is not statistically cheap: it reports LTM net losses on both reported and clean EPS, trades at 9.16x book, and has a negative free cash flow yield, failing every Graham cheapness test on demonstrated figures.\",\n  \"evidence\": [\n    {\n      \"field\": \"ratios.eps_ltm\",\n      \"value\": -2.0865,\n      \"reading\": \"LTM EPS is negative, so P/E is meaningless and not cheap.\"\n    },\n    {\n      \"field\": \"ratios.p_b\",\n      \"value\": 9.16,\n      \"reading\": \"Price/book near 9x is far above Graham cheapness standards.\"\n    },\n    {\n      \"field\": \"ratios.fcf_yield_pct\",\n      \"value\": -1.09,\n      \"reading\": \"Negative free cash flow yield demonstrates the stock is not cheap on cash generation.\"\n    },\n    {\n      \"field\": \"facts.revenue.annual.2.val\",\n      \"value\": 459433000,\n      \"reading\": \"Revenue has risen three straight years, so FY26 losses are not a single-cycle trough.\"\n    }\n  ],\n  \"falsifier\": \"Demonstrated LTM net income turns positive with EPS above about $2.18, producing a P/E below 60x while P/B remains under roughly 4x.\",\n  \"missing\": [\n    \"ratios.p_e_clean (clean EPS figure not present in pack)\",\n    \"dividend per share or payout data\",\n    \"balance-sheet debt and cash figures\",\n    \"gross margin or operating expense detail\"\n  ]\n}",
+   "usage": {
+    "input_tokens": 12111,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 395,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "total_tokens": 12506,
+    "cost": 0,
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_input_cost": 0,
+     "upstream_inference_output_cost": 0
+    }
+   },
+   "served_by": "nvidia/nemotron-3.5-super-vl:free",
+   "cost": 0.0
+  },
+  {
+   "lens": "lynch",
+   "stance": "avoid",
+   "confidence": 0.8,
+   "thesis": "Fast-growing revenue but no earnings and a 17.7x sales multiple after dilution means the growth is being paid for dearly; avoid.",
+   "evidence_ok": [
+    {
+     "field": "facts.revenue.annual.2.val",
+     "pack_value": 459433000,
+     "reading": "Revenue +22% FY26 vs FY25, supporting fast-grower classification"
+    },
+    {
+     "field": "ratios.p_e_ltm",
+     "pack_value": -62.5,
+     "reading": "No computable positive P/E; loss-making company cannot justify price on earnings"
+    },
+    {
+     "field": "ratios.fcf_yield_pct",
+     "pack_value": -1.09,
+     "reading": "Negative free cash flow yield confirms growth is funded by cash burn, not profits"
+    }
+   ],
+   "evidence_unsupported": [],
+   "evidence_mismatch": [],
+   "falsifier": "FY27 adjusted EBITDA turns positive with revenue above $560m",
+   "missing": [
+    "gross margin",
+    "opex breakdown",
+    "adjusted EBITDA",
+    "cash and debt balances",
+    "FY27 actual results"
+   ],
+   "dropped": false,
+   "drop_reason": "",
+   "raw_text": "{\n  \"lens\": \"lynch\",\n  \"stance\": \"avoid\",\n  \"confidence\": 0.8,\n  \"thesis\": \"Fast-growing revenue but no earnings and a 17.7x sales multiple after dilution means the growth is being paid for dearly; avoid.\",\n  \"evidence\": [\n    {\n      \"field\": \"facts.revenue.annual.2.val\",\n      \"value\": 459433000,\n      \"reading\": \"Revenue +22% FY26 vs FY25, supporting fast-grower classification\"\n    },\n    {\n      \"field\": \"ratios.p_e_ltm\",\n      \"value\": -62.5,\n      \"reading\": \"No computable positive P/E; loss-making company cannot justify price on earnings\"\n    },\n    {\n      \"field\": \"ratios.fcf_yield_pct\",\n      \"value\": -1.09,\n      \"reading\": \"Negative free cash flow yield confirms growth is funded by cash burn, not profits\"\n    }\n  ],\n  \"falsifier\": \"FY27 adjusted EBITDA turns positive with revenue above $560m\",\n  \"missing\": [\n    \"gross margin\",\n    \"opex breakdown\",\n    \"adjusted EBITDA\",\n    \"cash and debt balances\",\n    \"FY27 actual results\"\n  ]\n}",
+   "usage": {
+    "input_tokens": 12104,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 300,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "total_tokens": 12404,
+    "cost": 0,
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_input_cost": 0,
+     "upstream_inference_output_cost": 0
+    }
+   },
+   "served_by": "nvidia/nemotron-3.5-super-vl:free",
+   "cost": 0.0
+  },
+  {
+   "lens": "druckenmiller",
+   "stance": "avoid",
+   "confidence": 0.82,
+   "thesis": "Tape prices in 21% revenue growth plus positive FY27 adjusted EBITDA despite a 40.7% drawdown, 86.1% volatility, and P/B of 9.16x; asymmetry is to the downside unless FY27 revenue exceeds $560m and adjusted EBITDA turns positive.",
+   "evidence_ok": [
+    {
+     "field": "price.drawdown_from_high_pct",
+     "pack_value": -40.7,
+     "reading": "stock remains deep below 52-week high despite recent rally"
+    },
+    {
+     "field": "price.ann_vol_pct",
+     "pack_value": 86.1,
+     "reading": "extreme volatility signals speculative positioning, not stable value"
+    },
+    {
+     "field": "ratios.p_b",
+     "pack_value": 9.16,
+     "reading": "rich book multiple for an unprofitable, cash-burning company"
+    },
+    {
+     "field": "ratios.fcf_yield_pct",
+     "pack_value": -1.09,
+     "reading": "negative free cash flow yield confirms cash burn at current price"
+    },
+    {
+     "field": "price.chg_6m_pct",
+     "pack_value": 53.1,
+     "reading": "strong six-month rally means much of the bull case is already discounted"
+    }
+   ],
+   "evidence_unsupported": [],
+   "evidence_mismatch": [],
+   "falsifier": "FY27 revenue above $560m with positive adjusted EBITDA and operating loss below $100m",
+   "missing": [
+    "gross margin",
+    "operating expense breakdown",
+    "cash and debt balances",
+    "segment and customer concentration",
+    "adjusted EBITDA definition and reconciliation"
+   ],
+   "dropped": false,
+   "drop_reason": "",
+   "raw_text": "{\n  \"lens\": \"druckenmiller\",\n  \"stance\": \"avoid\",\n  \"confidence\": 0.82,\n  \"thesis\": \"Tape prices in 21% revenue growth plus positive FY27 adjusted EBITDA despite a 40.7% drawdown, 86.1% volatility, and P/B of 9.16x; asymmetry is to the downside unless FY27 revenue exceeds $560m and adjusted EBITDA turns positive.\",\n  \"evidence\": [\n    {\n      \"field\": \"price.drawdown_from_high_pct\",\n      \"value\": -40.7,\n      \"reading\": \"stock remains deep below 52-week high despite recent rally\"\n    },\n    {\n      \"field\": \"price.ann_vol_pct\",\n      \"value\": 86.1,\n      \"reading\": \"extreme volatility signals speculative positioning, not stable value\"\n    },\n    {\n      \"field\": \"ratios.p_b\",\n      \"value\": 9.16,\n      \"reading\": \"rich book multiple for an unprofitable, cash-burning company\"\n    },\n    {\n      \"field\": \"ratios.fcf_yield_pct\",\n      \"value\": -1.09,\n      \"reading\": \"negative free cash flow yield confirms cash burn at current price\"\n    },\n    {\n      \"field\": \"price.chg_6m_pct\",\n      \"value\": 53.1,\n      \"reading\": \"strong six-month rally means much of the bull case is already discounted\"\n    }\n  ],\n  \"falsifier\": \"FY27 revenue above $560m with positive adjusted EBITDA and operating loss below $100m\",\n  \"missing\": [\n    \"gross margin\",\n    \"operating expense breakdown\",\n    \"cash and debt balances\",\n    \"segment and customer concentration\",\n    \"adjusted EBITDA definition and reconciliation\"\n  ]\n}",
+   "usage": {
+    "input_tokens": 12120,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 423,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "total_tokens": 12543,
+    "cost": 0,
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_input_cost": 0,
+     "upstream_inference_output_cost": 0
+    }
+   },
+   "served_by": "nvidia/nemotron-3.5-super-vl:free",
+   "cost": 0.0
+  }
+ ],
+ "synthesis": {
+  "text": "**1. Agreement**\nAll five lenses agree on **avoid**. Buffett, Graham, Lynch, and Druckenmiller base it on negative FCF yield (\u22121.09%), \u221230.4% operating margin, and P/B of 9.16x. Munger relies mainly on FY26 revenue of $459.4m (+22%) against \u221230.4% margin and \u22121.09% FCF yield\u2014different primary figures, same conclusion: the top-line growth is not yet converting into owner earnings.\n\n**2. Sharpest disagreement**\nBuffett vs. Munger. Buffett leans on 9.16x P/B and negative FCF as proof of no margin of safety (confidence 0.82). Munger leans on FY26 revenue growth and fixed operating leverage, rating \u201chold\u201d with only 0.45 confidence. The **P/B figure is doing more work**, because it directly quantifies price relative to demonstrated book value, whereas revenue growth alone says nothing about profitability or value.\n\n**3. Best-supported lens**\n**Graham** is best supported: it rests entirely on pack-computable figures\u2014negative EPS, 9.16x P/B, \u22121.09% FCF yield, and multi-year revenue growth\u2014plus explicit falsifiers. **Buffett** argues from prior belief: a \u201cdurable return on capital\u201d and \u201cmoat\u201d that the pack cannot evidence; no gross margin, ROIC, or competitive-advantage data are supplied.\n\n**4. Resolving datum**\nFY27 adjusted EBITDA reconciliation and actual result. It must come from the **issuer\u2019s FY27 earnings release / 10-K**, not the pack.\n\n**5. Panel verdict**\n**Avoid**, confidence **0.85**. Dissent overridden: Munger\u2019s \u201chold\u201d (0.45).",
+  "cost": 0.0,
+  "served_by": "nvidia/nemotron-3.5-super-vl:free",
+  "usage": {
+   "input_tokens": 3829,
+   "input_tokens_details": {
+    "cached_tokens": 0
+   },
+   "output_tokens": 409,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 4238,
+   "cost": 0,
+   "cost_details": {
+    "upstream_inference_cost": 0,
+    "upstream_inference_input_cost": 0,
+    "upstream_inference_output_cost": 0
+   }
+  }
+ },
+ "cost_usd": 0.028,
+ "stopped": null
+}

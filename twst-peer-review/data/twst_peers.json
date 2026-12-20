@@ -1,0 +1,189 @@
+{
+ "ticker": "TWST",
+ "peers": [
+  "ILMN",
+  "PACB",
+  "TXG",
+  "RGEN",
+  "MRVI",
+  "DNA",
+  "CRSP",
+  "NTLA"
+ ],
+ "rows": [
+  {
+   "ticker": "TWST",
+   "cik": "0001581280",
+   "tags": {
+    "revenue": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "net_income": "NetIncomeLoss",
+    "equity": "StockholdersEquity",
+    "assets": "Assets"
+   },
+   "rev_ltm_usd": 459433000,
+   "rev_growth_fy_pct": 22.0,
+   "rev_growth_ytd_pct": 19.3,
+   "net_margin_pct": -28.3,
+   "roe_pct": -14.7,
+   "equity_ratio_pct": 79.2,
+   "rev_per_equity": 0.52,
+   "company": "Twist Bioscience Corp"
+  },
+  {
+   "ticker": "ILMN",
+   "cik": "0001110803",
+   "tags": {
+    "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "net_income": "NetIncomeLoss",
+    "equity": "StockholdersEquity",
+    "assets": "Assets"
+   },
+   "rev_ltm_usd": 4343000000,
+   "rev_growth_fy_pct": -0.7,
+   "net_margin_pct": 19.6,
+   "roe_pct": 27.0,
+   "equity_ratio_pct": 46.2,
+   "rev_per_equity": 1.38,
+   "company": "ILLUMINA, INC."
+  },
+  {
+   "ticker": "PACB",
+   "cik": "0001299130",
+   "tags": {
+    "revenue": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "net_income": "NetIncomeLoss",
+    "equity": "StockholdersEquity",
+    "assets": "Assets"
+   },
+   "rev_ltm_usd": 160030000,
+   "rev_growth_fy_pct": 3.9,
+   "rev_growth_ytd_pct": 0.1,
+   "net_margin_pct": -80.3,
+   "roe_pct": 209.5,
+   "equity_ratio_pct": -8.5,
+   "rev_per_equity": -2.61,
+   "company": "PACIFIC BIOSCIENCES OF CALIFORNIA, INC."
+  },
+  {
+   "ticker": "TXG",
+   "cik": "0001770787",
+   "tags": {
+    "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "net_income": "NetIncomeLoss",
+    "equity": "StockholdersEquity",
+    "assets": "Assets"
+   },
+   "rev_ltm_usd": 638783000,
+   "rev_growth_fy_pct": 5.2,
+   "rev_growth_ytd_pct": -2.6,
+   "net_margin_pct": -3.5,
+   "roe_pct": -2.7,
+   "equity_ratio_pct": 78.8,
+   "rev_per_equity": 0.76,
+   "company": "10x Genomics, Inc."
+  },
+  {
+   "ticker": "RGEN",
+   "cik": "0000730272",
+   "tags": {
+    "revenue": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "net_income": "NetIncomeLoss",
+    "equity": "StockholdersEquity",
+    "assets": "Assets"
+   },
+   "rev_ltm_usd": 763339000,
+   "rev_growth_fy_pct": 16.4,
+   "rev_growth_ytd_pct": 14.8,
+   "net_margin_pct": 6.7,
+   "roe_pct": 2.5,
+   "equity_ratio_pct": 71.5,
+   "rev_per_equity": 0.36,
+   "company": "REPLIGEN CORP"
+  },
+  {
+   "ticker": "MRVI",
+   "cik": "0001823239",
+   "tags": {
+    "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "net_income": "NetIncomeLoss",
+    "equity": "StockholdersEquity",
+    "assets": "Assets"
+   },
+   "rev_ltm_usd": 204730000,
+   "rev_growth_fy_pct": -28.3,
+   "rev_growth_ytd_pct": 40.5,
+   "net_margin_pct": -51.1,
+   "roe_pct": -53.4,
+   "equity_ratio_pct": 32.6,
+   "rev_per_equity": 1.05,
+   "company": "MARAVAI LIFESCIENCES HOLDINGS, INC."
+  },
+  {
+   "ticker": "DNA",
+   "cik": "0001830214",
+   "tags": {
+    "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "net_income": "NetIncomeLoss",
+    "equity": "StockholdersEquity",
+    "assets": "Assets"
+   },
+   "rev_ltm_usd": 151399000,
+   "rev_growth_fy_pct": -25.1,
+   "rev_growth_ytd_pct": -49.1,
+   "suspect": "net margin -201% implies the revenue tag RevenueFromContractWithCustomerExcludingAssessedTax is partial; excluded",
+   "roe_pct": -77.5,
+   "equity_ratio_pct": 41.6,
+   "rev_per_equity": 0.39,
+   "company": "Ginkgo Bioworks Holdings, Inc."
+  },
+  {
+   "ticker": "CRSP",
+   "cik": "0001674416",
+   "tags": {
+    "revenue": "Revenues",
+    "net_income": "NetIncomeLoss",
+    "equity": "StockholdersEquity",
+    "assets": "Assets"
+   },
+   "rev_ltm_usd": 289419000,
+   "suspect_growth": "growth 9170% is implausible for this peer set; likely a tag change between annual rows; excluded",
+   "suspect": "net margin -196% implies the revenue tag Revenues is partial; excluded",
+   "roe_pct": -34.5,
+   "equity_ratio_pct": 64.5,
+   "rev_per_equity": 0.18,
+   "company": "CRISPR Therapeutics AG"
+  },
+  {
+   "ticker": "NTLA",
+   "cik": "0001652130",
+   "tags": {
+    "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "net_income": "NetIncomeLoss",
+    "equity": "StockholdersEquity",
+    "assets": "Assets"
+   },
+   "rev_ltm_usd": 66092000,
+   "rev_growth_fy_pct": 16.9,
+   "rev_growth_ytd_pct": -9.5,
+   "suspect": "net margin -597% implies the revenue tag RevenueFromContractWithCustomerExcludingAssessedTax is partial; excluded",
+   "roe_pct": -64.4,
+   "equity_ratio_pct": 67.9,
+   "rev_per_equity": 0.11,
+   "company": "Intellia Therapeutics, Inc."
+  }
+ ],
+ "percentiles": {
+  "rev_growth_fy_pct": 94.0,
+  "rev_growth_ytd_pct": 79.0,
+  "net_margin_pct": 42.0,
+  "roe_pct": 50.0,
+  "equity_ratio_pct": 94.0,
+  "rev_per_equity": 61.0
+ },
+ "source": "SEC XBRL companyconcept, 10-K/10-Q tagged values",
+ "caveats": [
+  "accounting only, no peer prices or multiples",
+  "peer set chosen by the caller",
+  "percentile is within this set"
+ ]
+}
