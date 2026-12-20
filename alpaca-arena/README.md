@@ -76,6 +76,17 @@ but not in the ledger, and a rebalance planned off stale positions would
 re-send the opening orders on top. One missed day is visible in
 `reports/scoreboard.csv` rather than silently compounded.
 
+Four one-off review reminders sit on the same scheduler (agent jobs, script
+`arena_review.py` printing the scoreboard/ledger snapshot into the prompt,
+delivered to Telegram):
+
+| Job (id) | Date | Why that date |
+|---|---|---|
+| `arena-review-1-first-fill` (5072b61c9eee) | 2026-12-22 09:00 | morning after the 2026-12-21 open: did the 17 opening orders fill and attribute |
+| `arena-review-2-twst-q1` (1f4cce139a8b) | 2027-02-01 09:00 | Twist Q1 FY2027 results week: first read on the 550-560m guide |
+| `arena-review-3-q1-close` (94ea5fcbcfb4) | 2027-03-31 16:30 | Q1 close, ~70 sessions: returns, drawdowns, turnover; kill or keep each book |
+| `arena-review-4-twst-fy` (9e8b3987c6b5) | 2027-11-15 09:00 | Twist FY2027 results: the adjusted EBITDA reconciliation the study named as the resolving datum |
+
 `delta-pulse` reads its signal through `node pine/pine_batch.mjs --plan --pine
 --out` on the MarketView Terminal Pine engine (`server/pine.mjs`); the runner
 lives in `pine/pine_batch.mjs` so the daily cycle no longer depends on the
