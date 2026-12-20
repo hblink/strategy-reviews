@@ -78,10 +78,10 @@
    "basis": "derived, peers priced by the LSE feed"
   },
   {
-   "claim": "Revenue growth percentile 94, net margin 42, equity/assets 94 within the chosen set",
+   "claim": "Revenue growth percentile 94 (FY), 79 (YTD), net margin 61, equity/assets 94 within the chosen set",
    "source": "peer_rank.py, SEC XBRL",
    "period": "LTM",
-   "basis": "percentile within a caller-chosen peer set"
+   "basis": "percentile within a caller-chosen peer set; net margin measured on all eight peers after the guardrail fix"
   }
  ],
  "valuation": {
@@ -161,11 +161,31 @@
  "limits": [
   "peer set chosen by the analyst; a different set gives different percentiles",
   "peer prices from the LSE feed, four sessions behind EODHD",
-  "peer_rank margin guardrail excluded DNA, CRSP and NTLA as suspected partial revenue tags, a false positive for clinical-stage biotech",
+  "peer_rank's margin guardrail is now asymmetric: a loss larger than revenue (DNA, CRSP, NTLA) is ranked and noted, while income above revenue still excludes (FITB, RF, HBAN); net margin is a nine-month LTM to 30 Sep 2026, not a fiscal year",
   "no segment-level peer comparison",
   "market caps use cover-page shares; the pack ratio block uses weighted diluted shares",
   "the preset fair value is scenario arithmetic, not a model",
   "not a validated strategy"
  ],
- "pack_fix": "pack.py revenue concept list and fiscal-year classification corrected for off-calendar filers; before the fix TWST packed no revenue, CFO or capex"
+ "pack_fix": "pack.py revenue concept list and fiscal-year classification corrected for off-calendar filers; before the fix TWST packed no revenue, CFO or capex",
+ "peer_rank_fix": {
+  "repo": "hblink/ticker-deep-dive",
+  "pull_request": "https://github.com/hblink/ticker-deep-dive/pull/2",
+  "branch": "fix/margin-guardrail",
+  "preset": "@preset/code (qwen/qwen4-35b-a3b:tee)",
+  "cost_usd": 0.0057,
+  "before": {
+   "net_margin_percentile": 42,
+   "peers_measured": 5,
+   "peer_median_net_margin_pct": -3.5,
+   "rev_growth_ytd_pct": 19.3
+  },
+  "after": {
+   "net_margin_percentile": 61,
+   "peers_measured": 8,
+   "peer_median_net_margin_pct": -56.0,
+   "rev_growth_ytd_pct": 19.9
+  },
+  "note": "LTM basis moved from the latest January-start quarter to the nine-month YTD to 30 Sep 2026, which is why peer margins and ROE moved as well as the ranks"
+ }
 }

@@ -57,15 +57,15 @@ Eight names, chosen by me, split into platform suppliers (ILMN, PACB, TXG, RGEN,
 |---|---|---|---|---|---|---|---|---|
 | TWST | Twist Bioscience | $98.50 | $6.72bn | 14.6x | 7.6x | +22.0% | −28.3% | −14.7% |
 | ILMN | Illumina | $200.85 | $30.4bn | 7.0x | 9.7x | −0.7% | +19.6% | +27.0% |
-| PACB | Pacific Biosciences | $1.31 | $0.4bn | 2.6x | n/a | +3.9% | −80.3% | n/a |
-| TXG | 10x Genomics | $60.36 | $7.9bn | 12.4x | 9.4x | +5.2% | −3.5% | −2.7% |
-| RGEN | Repligen | $168.16 | $10.7bn | 14.1x | 5.1x | +16.4% | +6.7% | +2.5% |
-| MRVI | Maravai LifeSciences | $6.58 | $1.0bn | 4.8x | 5.0x | −28.3% | −51.1% | −53.4% |
-| DNA | Ginkgo Bioworks | $6.41 | $0.4bn | 2.4x | 0.9x | −25.1% | n/a | −77.5% |
-| CRSP | CRISPR Therapeutics | $39.81 | $3.9bn | 13.3x | 2.4x | n/a | n/a | −34.5% |
-| NTLA | Intellia Therapeutics | $9.25 | $1.3bn | 19.6x | 2.2x | +16.9% | n/a | −64.4% |
+| PACB | Pacific Biosciences | $1.31 | $0.4bn | 2.6x | n/a | +3.9% | −81.3% | n/a |
+| TXG | 10x Genomics | $60.36 | $7.9bn | 12.4x | 9.4x | +5.2% | −10.8% | −8.0% |
+| RGEN | Repligen | $168.16 | $10.7bn | 14.1x | 5.1x | +16.4% | −1.5% | −0.6% |
+| MRVI | Maravai LifeSciences | $6.58 | $1.0bn | 4.8x | 5.0x | −28.3% | −30.8% | −33.5% |
+| DNA | Ginkgo Bioworks | $6.41 | $0.4bn | 2.4x | 0.9x | −25.1% | −192.0% | −63.9% |
+| CRSP | CRISPR Therapeutics | $39.81 | $3.9bn | 13.3x | 2.4x | n/a | −157.5% | −27.7% |
+| NTLA | Intellia Therapeutics | $9.25 | $1.3bn | 19.6x | 2.2x | +16.9% | −805.7% | −69.5% |
 
-PACB's book equity is negative, so its P/B is not meaningful rather than zero; its ROE is an artefact of that negative denominator. Peer median P/S is 9.7x and median P/B 5.0x, both computed on the seven names with a usable figure.
+PACB's book equity is negative, so its P/B is not meaningful rather than zero; its ROE is an artefact of that negative denominator. Peer median P/S is 9.7x and median P/B 5.0x, both computed on the seven names with a usable figure. Net margin is LTM to the latest 10-Q, which for the December filers is the nine months to 30 September; an earlier run of this table used the first quarter, which is why some margins moved when the rank was fixed.
 
 ![Price/sales and revenue growth across the peer set](figures/peer-multiples.png)
 
@@ -76,19 +76,19 @@ From `peer_rank.py`, SEC XBRL only, no peer prices inside the rank:
 | Metric | TWST | Peer median | Percentile | Peers measured |
 |---|---|---|---|---|
 | Revenue growth, last fiscal year | +22.0% | +3.9% | 94 | 7 |
-| Revenue growth, YTD vs prior-year YTD | +19.3% | −1.2% | 79 | 6 |
-| Net margin, LTM | −28.3% | −3.5% | 42 | 5 |
+| Revenue growth, YTD vs prior-year YTD | +19.9% | −1.9% | 79 | 6 |
+| Net margin, LTM | −28.3% | −56.0% | 61 | 8 |
 | Return on ending equity, LTM | −14.7% | −18.6% | 50 | 8 |
 | Equity / assets | 79.2% | 55.4% | 94 | 8 |
 | Revenue per dollar of equity | 0.52 | 0.40 | 61 | 8 |
 
-Two caveats belong in the same breath as those numbers. The net-margin rank measured five names, not eight: `peer_rank.py` excludes any issuer whose margin is worse than −100% as a suspected partial revenue tag, and that heuristic — built for banks and industrials — misfires on clinical-stage biotech, where a −200% margin is simply what a company with a $20m collaboration line and a $100m loss looks like. DNA, CRSP and NTLA were excluded for that reason, not because their revenue is wrong. The CRSP growth figure was excluded as a tag change, and is shown as n/a rather than 9,170%.
+One caveat belongs in the same breath as those numbers, and it is now a fixed bug rather than a limit. The net-margin rank used to measure five names, not eight: `peer_rank.py` excluded any issuer whose margin was worse than −100% as a suspected partial revenue tag, and that heuristic — built for banks and industrials — misfires on clinical-stage biotech, where a −200% margin is simply what a company with a $20m collaboration line and a $100m loss looks like. DNA, CRSP and NTLA were excluded for that reason, not because their revenue was wrong. The guardrail is now asymmetric (income above revenue still excludes; a loss larger than revenue is ranked and noted), so this table ranks eight names and Twist's net-margin percentile moves from 42 to 61. The CRSP growth figure is still excluded as a tag change, and is shown as n/a rather than 9,170%.
 
 ## Reading the comparison
 
 **Twist is priced as the best business in a mediocre group.** It has the highest revenue growth in the set (+22.0%, 94th percentile), one of the strongest balance sheets (equity/assets 79%, 94th percentile) and a gross margin of 52.4% that only ILMN clearly beats. It also trades at 19.3x sales on the 18 December close — roughly twice the peer median — and at 16.0x the FY2027 guide even if that guide lands.
 
-**The premium is a claim about conversion, not about growth.** On a Rule-of-40 style test (growth plus net margin), Twist scores −6.3, against RGEN +23.1 and ILMN +18.9, and only slightly better than TXG +1.7. The market is not paying 19x sales for 22% growth; it is paying for the possibility that 22% growth plus a 52% gross margin turns into positive EBITDA, which the company has guided for FY2027 and briefly demonstrated in Q4. If that conversion slips, there is no second leg to the story: at a tools-peer median of 9.7x sales, the same revenue would support about $4.5bn of equity, or roughly $66 per share.
+**The premium is a claim about conversion, not about growth.** On a Rule-of-40 style test (growth plus net margin), Twist scores −6.3, against RGEN +14.9 and ILMN +18.9, and marginally worse than TXG −5.6. The market is not paying 19x sales for 22% growth; it is paying for the possibility that 22% growth plus a 52% gross margin turns into positive EBITDA, which the company has guided for FY2027 and briefly demonstrated in Q4. If that conversion slips, there is no second leg to the story: at a tools-peer median of 9.7x sales, the same revenue would support about $4.5bn of equity, or roughly $66 per share.
 
 **Against the gene editors the comparison flatters Twist, and that is the point.** NTLA at 19.6x and CRSP at 13.3x sales are option prices on pipelines with binary readouts. Twist's 19.3x sits on product revenue with a 52% gross margin and 4,100 customers. The same multiple means something completely different in each case, which is why the gene editors belong in the table as demand-side context and not as the valuation anchor.
 
@@ -124,7 +124,7 @@ So: the tape says high-volume days on this name have not been followed by streng
 
 ## Limits
 
-- The peer set is mine, not a sector index. It mixes tools suppliers with gene editors on purpose; a different set gives different percentiles, and the net-margin rank covers five names because of the guardrail described above.
+- The peer set is mine, not a sector index. It mixes tools suppliers with gene editors on purpose; a different set gives different percentiles. The net-margin rank now covers all eight peers, after the guardrail fix described above.
 - Peer prices come from the LSE feed, which lags EODHD by four sessions; every peer is quoted on the 2026-12-14 close. The subject's 18 December close is reported separately and never mixed into the peer table.
 - No segment-level peer comparison: Twist's NGS business should really be compared with ILMN and TXG, and its synthetic-DNA business with RGEN and private peers. That is the next cut, not this one.
 - Market caps use the SEC cover-page share count; the pack's ratio block uses the weighted diluted count and is 8.6% lower.

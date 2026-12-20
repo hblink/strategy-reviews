@@ -1,6 +1,6 @@
 {
  "study": "twst-peer-review",
- "generated": "2026-12-20T17:20:42+00:00",
+ "generated": "2026-12-20T17:45:17+00:00",
  "subject": {
   "ticker": "TWST",
   "cik": "0001581280",
@@ -46,11 +46,11 @@
   "last": 130.38
  },
  "hashes_sha256": {
-  "record.json": "c99784d14d6249baa4271ee816d579586b3b9d804d5755f21f36107ba6aed074",
+  "record.json": "dd66adf714ae46c6e37c46a3cc6e4ac2af5e6accc994af3cc67956c683f6a7d9",
   "data/twst_pack.json": "7654701f3e261fc6f05f6b730e4101541c7eef580dc846edbf039062e5a0a6ef",
   "data/twst_read.txt": "b65a4aa56c96fb4f7c75aad9e4e390444b9e7b3fe1b71f00a37fdf89ac7fa0b9",
   "data/twst_panel.json": "55464d6f3cb2c867b773f7e1c7634a4fa9371b2c679fb4568651e93014470c68",
-  "data/twst_peers.json": "8164f22828c581b6b42d711a503429f54a68f80e829be186c34da05faa471e29",
+  "data/twst_peers.json": "00273e06922b0d39687772e40e8ecb9e0c16fff2d2908714baa294319cdd7956",
   "data/twst_multiples.json": "9d559144a251bb9ae7f098999a79bf301c3d1f29cae44ee85145336793d4472c",
   "data/twst_verdict.json": "d4c3206821baf4bf9a971b1762658daebb08d35d6c48d158faa308cf110e9ea9",
   "data/twst_measure.txt": "d03ad5154a1706af9899584ab39deee704c758b10f1b30c421da030b2f20ebb7",
@@ -58,5 +58,22 @@
   "figures/peer-multiples.png": "e4b06b9b6b336bd734064b66aae3311eff5f4b4e82c571731f52b7cc8a96c315",
   "scripts/peer_multiples.py": "c967c925c66d52dab25bcd84300941d164d4d55df17422c544fb67e80c8f8d74"
  },
- "skill_patch": "ticker-deep-dive scripts/pack.py: added RevenueFromContractWithCustomerIncludingAssessedTax and RevenueFromContractWithCustomerExcludingAssessedTax to the revenue concepts; classified annual, quarterly and YTD rows by duration instead of calendar year; LTM derived from the fiscal year plus current YTD less the prior-year same period"
+ "skill_patch": "ticker-deep-dive scripts/pack.py: added RevenueFromContractWithCustomerIncludingAssessedTax and RevenueFromContractWithCustomerExcludingAssessedTax to the revenue concepts; classified annual, quarterly and YTD rows by duration instead of calendar year; LTM derived from the fiscal year plus current YTD less the prior-year same period",
+ "peer_rank_fix": {
+  "repo": "hblink/ticker-deep-dive",
+  "pull_request": "https://github.com/hblink/ticker-deep-dive/pull/2",
+  "branch": "fix/margin-guardrail",
+  "base": "origin/main",
+  "file": "scripts/peer_rank.py",
+  "diff": "+49 / -18",
+  "preset": {
+   "name": "@preset/code",
+   "served_model": "qwen/qwen4-35b-a3b:tee",
+   "output_tokens": 25183,
+   "cost_usd": 0.0057
+  },
+  "applied": "unified diff from the preset, plus one helper ytd_rows(block) with a legacy fallback so a pack without a ytd block still ranks",
+  "kept": "upper guard (net margin > 100% => suspect, excluded) still fires on FITB 418%, RF 2206%, HBAN 133%",
+  "refreshed": "data/twst_peers.json re-run under the fixed script; data/twst_peers-pre-guardrail.json holds the pre-fix run"
+ }
 }

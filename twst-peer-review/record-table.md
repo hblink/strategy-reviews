@@ -46,16 +46,16 @@ Move over the four sessions: 98.34 → 130.38, +32.6%, volume 4.25m against a 20
 |---|---|---|---|---|---|---|---|---|
 | TWST | 98.50 | 6.72bn | 14.6x | 7.6x | +22.0% | −28.3% | −14.7% | −6.3 |
 | ILMN | 200.85 | 30.4bn | 7.0x | 9.7x | −0.7% | +19.6% | +27.0% | +18.9 |
-| PACB | 1.31 | 0.4bn | 2.6x | n/a | +3.9% | −80.3% | n/a | −76.4 |
-| TXG | 60.36 | 7.9bn | 12.4x | 9.4x | +5.2% | −3.5% | −2.7% | +1.7 |
-| RGEN | 168.16 | 10.7bn | 14.1x | 5.1x | +16.4% | +6.7% | +2.5% | +23.1 |
-| MRVI | 6.58 | 1.0bn | 4.8x | 5.0x | −28.3% | −51.1% | −53.4% | −79.4 |
-| DNA | 6.41 | 0.4bn | 2.4x | 0.9x | −25.1% | n/a | −77.5% | n/a |
-| CRSP | 39.81 | 3.9bn | 13.3x | 2.4x | n/a | n/a | −34.5% | n/a |
-| NTLA | 9.25 | 1.3bn | 19.6x | 2.2x | +16.9% | n/a | −64.4% | n/a |
-| **Median** | — | — | **9.7x** | **5.0x** | **+3.9%** | **−3.5%** | **−18.6%** | **+1.7** |
+| PACB | 1.31 | 0.4bn | 2.6x | n/a | +3.9% | −81.3% | n/a | −77.4 |
+| TXG | 60.36 | 7.9bn | 12.4x | 9.4x | +5.2% | −10.8% | −8.0% | −5.6 |
+| RGEN | 168.16 | 10.7bn | 14.1x | 5.1x | +16.4% | −1.5% | −0.6% | +14.9 |
+| MRVI | 6.58 | 1.0bn | 4.8x | 5.0x | −28.3% | −30.8% | −33.5% | −59.1 |
+| DNA | 6.41 | 0.4bn | 2.4x | 0.9x | −25.1% | −192.0% | −63.9% | −217.1 |
+| CRSP | 39.81 | 3.9bn | 13.3x | 2.4x | n/a | −157.5% | −27.7% | −157.5 |
+| NTLA | 9.25 | 1.3bn | 19.6x | 2.2x | +16.9% | −805.7% | −69.5% | −788.8 |
+| **Median** | — | — | **9.7x** | **5.0x** | **+3.9%** | **−56.0%** | **−18.6%** | **−68.3** |
 
-PACB's book equity is negative, so P/B and ROE are not meaningful. DNA, CRSP and NTLA carry no usable net margin in the rank because the margin guardrail read their losses as a partial revenue tag; that is a false positive on clinical-stage biotech, not a data error.
+PACB's book equity is negative, so P/B and ROE are not meaningful. DNA, CRSP and NTLA carry margins worse than −100% because that is what a clinical-stage issuer with a small collaboration line and a large loss looks like; `peer_rank.py` now ranks them and notes the margin instead of excluding it (PR #2), so the net-margin rank and the Rule-of-40 column cover all eight peers. Net margin is LTM to the latest 10-Q — nine months to 30 September 2026 for the December filers — not the first quarter.
 
 ## Judgements
 
