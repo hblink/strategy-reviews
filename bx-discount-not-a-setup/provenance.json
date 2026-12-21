@@ -1,0 +1,132 @@
+{
+  "study": "bx-discount-not-a-setup",
+  "written": "2026-12-21",
+  "source": {
+    "type": "five-image post on X, process note rather than a script",
+    "author": "@pdicarlotrader",
+    "url": "https://x.com/pdicarlotrader/status/2134332118474104885",
+    "id": "2134332118474104885",
+    "posted": "Sat Dec 19 16:56:45 +0000 2026",
+    "caption": "How to tell a real pullback from a falling knife https://t.co/qVQ0lBB7KO",
+    "engagement_at_read": {
+      "likes": 1206,
+      "retweets": 133,
+      "replies": 22,
+      "quotes": 4,
+      "bookmarks": 1769,
+      "views": 110272
+    },
+    "images": {
+      "slide1.jpg": {
+        "bytes": 218862,
+        "sha256": "f1565ad0a1fd4c49b38aab031eda00dd12cc2001729f4787a9e4a29619a7543e"
+      },
+      "slide2.jpg": {
+        "bytes": 178983,
+        "sha256": "7845fff96df4fbed52cc84dc42719fe8679687fa30338c8a78a9dbe0bc6d3cea"
+      },
+      "slide3.jpg": {
+        "bytes": 141920,
+        "sha256": "648231c86ec65f332a0b1eff60caac8e98ec6eb8cd1e120e22ca697a1da777ed"
+      },
+      "slide4.jpg": {
+        "bytes": 208286,
+        "sha256": "60fb7c86deddc323ba5182a2f0b48b933a72adc8ec60afa3b911ced3e3858829"
+      },
+      "slide5.jpg": {
+        "bytes": 213884,
+        "sha256": "663596f629cd53dc5c64b6f4c25c2a7168bad59e40ec3efafa27dd4d22f5d28d"
+      }
+    },
+    "redistributed": false,
+    "why_not": "the slides are the author's artwork and are cited by URL and hash; the transcription in source.md is quoted text with attribution"
+  },
+  "generators": {
+    "outline.md": {
+      "model": "@preset/free-models",
+      "resolved": "nvidia/nemotron-3.5-super-vl:free",
+      "cost_usd": 0.0,
+      "completion_tokens": 2906,
+      "prompt": "condense the five slides into twelve one-sentence beats, deck vocabulary only",
+      "note": "returned eleven beats; kept as delivered"
+    },
+    "paper.md": {
+      "model": "@preset/code",
+      "input": "outline.md + source.md + the measured statistics",
+      "hand_edits": [
+        "added the 'three ways this goes wrong' section the draft omitted",
+        "replaced the skip description with the exact date range and the first entry date",
+        "stated the band and BX proxy definitions inside the measurement section",
+        "added the original post link and the deck's simulated-data caveat"
+      ]
+    }
+  },
+  "data": {
+    "feed": "marketview-terminal server/market-data.mjs fetchBarsFor, Yahoo, interval 1W and 1M",
+    "symbol": "SPY",
+    "bars": {
+      "weekly": 261,
+      "first": "2021-12-20",
+      "last": "2026-12-14"
+    },
+    "band_proxy": "middle = SMA(20) of weekly closes; edges = middle +/- 1.5 * ATR(20); green when the close is above the middle",
+    "bx_proxy": "monthly RSI(14) against its own 14-period SMA, carried onto the weekly bars; green when RSI is above the SMA",
+    "entry_rule": "weekly bar range touches the middle line, band green, monthly BX green, no repeat within eight weeks",
+    "skip_rule": "same touch, band green, monthly BX red",
+    "forward_returns": "13 and 26 weekly closes after the entry bar, close to close"
+  },
+  "engine": {
+    "repository": "marketview-terminal",
+    "path": "/home/ubuntu/marketview-terminal",
+    "commit": "531bbe02b09133c5119e5e5037ace64270060146",
+    "committed": "2026-12-20T17:03:41+01:00",
+    "note": "working tree carried an unrelated staged digest port; the chart path used here is server/market-data.mjs, shared/indicators.mjs and server/chart-image.mjs, none of which that port touches",
+    "renderer": "renderChartImage from server/chart-image.mjs, wrapping renderChartSvg and resvg"
+  },
+  "runtime": {
+    "node": "v22.23.4",
+    "python": "3.12.3"
+  },
+  "spend": {
+    "getxapi_usd": 0.001,
+    "openrouter_usd": "under 0.01, the free-models pass cost nothing"
+  },
+  "files": {
+    "README.md": {
+      "bytes": 6067,
+      "sha256": "635db3c3fa21dd742dd60728dece88a42a71367aeb1d351200cd24ffe4b18484"
+    },
+    "chart.png": {
+      "bytes": 105360,
+      "sha256": "d2750ab2b2cc138e69dc024a814a9228e23d7d0c62d0145c6b9da6ab00e71ac0"
+    },
+    "forward_returns.mjs": {
+      "bytes": 1775,
+      "sha256": "ccdfdd469430d423017c297a224efa08fa4b3c9174779d6789e464ed7a13f2c1"
+    },
+    "make_chart.mjs": {
+      "bytes": 4944,
+      "sha256": "95192ccd518c361a1c626c554dffb7927d70b3c3b39ab7ed2157ae150295e7a7"
+    },
+    "outline.md": {
+      "bytes": 1849,
+      "sha256": "a6fe133ad89ed1b763f1b4957fc6edb9c478ada971a3f94924768c5fbd218c2e"
+    },
+    "paper.md": {
+      "bytes": 6551,
+      "sha256": "5de78fd371615a385eb4b6ad408db9cc03e3509904df56ef74ebfb0fa934e1e4"
+    },
+    "signals.json": {
+      "bytes": 1836,
+      "sha256": "0d46e50b1e76078389c81063613f8c158aeb136aead6031f118d07d7a6e2ed25"
+    },
+    "source.md": {
+      "bytes": 8750,
+      "sha256": "bb4f3e72bf82781d51e6988f128f82f6e165e2cffc279e25215bb02b5ee8e6c8"
+    },
+    "stats.json": {
+      "bytes": 1435,
+      "sha256": "580ad538f4c11bead5c8f17f5e39a48b87daa73059060751c7103257e184a3d8"
+    }
+  }
+}
