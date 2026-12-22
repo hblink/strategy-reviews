@@ -1,0 +1,146 @@
+{
+ "AAPL": {
+  "rows": {
+   "Sigma Barriers": "red = stop, teal = target",
+   "windows (n)": "120 independent",
+   "horizon": "20 bars",
+   "EWMA sd 32": "4.874  (1.43% of price)",
+   "MAE P50/P80/P95 (sd)": "2.00 / 5.62 / 10.28sd",
+   "MFE P50/P80/P95 (sd)": "3.84 / 7.09 / 10.43sd",
+   "inside 2.00sd stop": "50.0% of windows",
+   "target before stop": "47.5%  (57/120)",
+   "stop first": "45.8%  (55/120)",
+   "dates covered": "2017-06-06 → 2026-11-23",
+   "windows skipped": "1380 (warm-up / history)",
+   "in-sample: no OOS split": "quantiles use these same bars"
+  },
+  "lines": 6,
+  "bars": 2513
+ },
+ "AMD": {
+  "rows": {
+   "Sigma Barriers": "red = stop, teal = target",
+   "windows (n)": "120 independent",
+   "horizon": "20 bars",
+   "EWMA sd 32": "29.81  (6.31% of price)",
+   "MAE P50/P80/P95 (sd)": "2.37 / 4.79 / 7.71sd",
+   "MFE P50/P80/P95 (sd)": "3.38 / 7.45 / 14.76sd",
+   "inside 2.00sd stop": "45.8% of windows",
+   "target before stop": "46.7%  (56/120)",
+   "stop first": "45.0%  (54/120)",
+   "dates covered": "2017-06-06 → 2026-11-23",
+   "windows skipped": "1380 (warm-up / history)",
+   "in-sample: no OOS split": "quantiles use these same bars"
+  },
+  "lines": 6,
+  "bars": 2513
+ },
+ "META": {
+  "rows": {
+   "Sigma Barriers": "red = stop, teal = target",
+   "windows (n)": "120 independent",
+   "horizon": "20 bars",
+   "EWMA sd 32": "20.58  (2.80% of price)",
+   "MAE P50/P80/P95 (sd)": "2.06 / 5.61 / 9.49sd",
+   "MFE P50/P80/P95 (sd)": "3.32 / 6.21 / 8.91sd",
+   "inside 2.00sd stop": "48.3% of windows",
+   "target before stop": "46.7%  (56/120)",
+   "stop first": "46.7%  (56/120)",
+   "dates covered": "2017-06-06 → 2026-11-23",
+   "windows skipped": "1380 (warm-up / history)",
+   "in-sample: no OOS split": "quantiles use these same bars"
+  },
+  "lines": 6,
+  "bars": 2513
+ },
+ "MSFT": {
+  "rows": {
+   "Sigma Barriers": "red = stop, teal = target",
+   "windows (n)": "120 independent",
+   "horizon": "20 bars",
+   "EWMA sd 32": "10.63  (2.32% of price)",
+   "MAE P50/P80/P95 (sd)": "2.15 / 4.74 / 7.75sd",
+   "MFE P50/P80/P95 (sd)": "3.23 / 6.76 / 9.88sd",
+   "inside 2.00sd stop": "49.2% of windows",
+   "target before stop": "45.0%  (54/120)",
+   "stop first": "45.8%  (55/120)",
+   "dates covered": "2017-06-06 → 2026-11-23",
+   "windows skipped": "1380 (warm-up / history)",
+   "in-sample: no OOS split": "quantiles use these same bars"
+  },
+  "lines": 6,
+  "bars": 2513
+ },
+ "NVDA": {
+  "rows": {
+   "Sigma Barriers": "red = stop, teal = target",
+   "windows (n)": "120 independent",
+   "horizon": "20 bars",
+   "EWMA sd 32": "7.9697  (5.88% of price)",
+   "MAE P50/P80/P95 (sd)": "2.38 / 4.83 / 9.32sd",
+   "MFE P50/P80/P95 (sd)": "3.81 / 6.43 / 13.37sd",
+   "inside 2.00sd stop": "44.2% of windows",
+   "target before stop": "43.3%  (52/120)",
+   "stop first": "50.0%  (60/120)",
+   "dates covered": "2017-06-06 → 2026-11-23",
+   "windows skipped": "1380 (warm-up / history)",
+   "in-sample: no OOS split": "quantiles use these same bars"
+  },
+  "lines": 6,
+  "bars": 2513
+ },
+ "QQQ": {
+  "rows": {
+   "Sigma Barriers": "red = stop, teal = target",
+   "windows (n)": "120 independent",
+   "horizon": "20 bars",
+   "EWMA sd 32": "14.94  (2.24% of price)",
+   "MAE P50/P80/P95 (sd)": "2.30 / 5.14 / 9.63sd",
+   "MFE P50/P80/P95 (sd)": "3.48 / 6.20 / 9.86sd",
+   "inside 2.00sd stop": "45.8% of windows",
+   "target before stop": "45.0%  (54/120)",
+   "stop first": "48.3%  (58/120)",
+   "dates covered": "2017-06-06 → 2026-11-23",
+   "windows skipped": "1380 (warm-up / history)",
+   "in-sample: no OOS split": "quantiles use these same bars"
+  },
+  "lines": 6,
+  "bars": 2513
+ },
+ "SPY": {
+  "rows": {
+   "Sigma Barriers": "red = stop, teal = target",
+   "windows (n)": "120 independent",
+   "horizon": "20 bars",
+   "EWMA sd 32": "11.19  (1.54% of price)",
+   "MAE P50/P80/P95 (sd)": "2.35 / 5.82 / 11.48sd",
+   "MFE P50/P80/P95 (sd)": "3.15 / 5.43 / 7.06sd",
+   "inside 2.00sd stop": "43.3% of windows",
+   "target before stop": "42.5%  (51/120)",
+   "stop first": "50.8%  (61/120)",
+   "dates covered": "2017-06-06 → 2026-11-23",
+   "windows skipped": "1380 (warm-up / history)",
+   "in-sample: no OOS split": "quantiles use these same bars"
+  },
+  "lines": 6,
+  "bars": 2513
+ },
+ "TSLA": {
+  "rows": {
+   "Sigma Barriers": "red = stop, teal = target",
+   "windows (n)": "120 independent",
+   "horizon": "20 bars",
+   "EWMA sd 32": "14.46  (3.69% of price)",
+   "MAE P50/P80/P95 (sd)": "2.33 / 5.25 / 8.57sd",
+   "MFE P50/P80/P95 (sd)": "2.57 / 6.77 / 13.17sd",
+   "inside 2.00sd stop": "45.0% of windows",
+   "target before stop": "41.7%  (50/120)",
+   "stop first": "52.5%  (63/120)",
+   "dates covered": "2017-06-06 → 2026-11-23",
+   "windows skipped": "1380 (warm-up / history)",
+   "in-sample: no OOS split": "quantiles use these same bars"
+  },
+  "lines": 6,
+  "bars": 2513
+ }
+}
