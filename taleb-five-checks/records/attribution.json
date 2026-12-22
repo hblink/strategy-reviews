@@ -1,0 +1,81 @@
+[
+ {
+  "supported": true,
+  "evidence": "one out of 53 was not short volatility",
+  "note": "",
+  "claim_id": "52 of 53",
+  "claim": "Of the 53 finance and economics PhDs Taleb tracked who went to Wall Street, one was not short volatility.",
+  "served_by": "nvidia/nemotron-3.5-super-vl:free"
+ },
+ {
+  "claim_id": "kelly",
+  "claim": "Taleb names the Kelly rule as one way to size a bet so a loss cannot take you to zero.",
+  "supported": null,
+  "evidence": "",
+  "note": "no answer"
+ },
+ {
+  "supported": true,
+  "evidence": "if i take a hundred gamblers i send them to the casino okay and for one each for one day uh okay come back i get the average uh expected return from the casino ... now if i sent one single uh trader okay one single person to the casino for 100 days okay have complete different picture even if there's a positive expected return",
+  "note": "",
+  "claim_id": "casino",
+  "claim": "Send 100 gamblers to a casino for one day and you learn the casino's average; send one gambler for 100 days and you get a different picture.",
+  "served_by": "nvidia/nemotron-3.5-super-vl:free"
+ },
+ {
+  "supported": true,
+  "evidence": "the idea of ergodicity is never cross a river if it's four feet deep on average",
+  "note": "",
+  "claim_id": "river",
+  "claim": "You should not cross a river that is four feet deep on average, because the average says nothing about the deepest spot.",
+  "served_by": "nvidia/nemotron-3.5-super-vl:free"
+ },
+ {
+  "supported": true,
+  "evidence": "I say that risk management surviving supersede science ... because our knowledge is fundamentally incomplete ... science isn't complete i must survive and i'm not gonna wait for scie",
+  "note": "The exact wording differs slightly from the claim, but the meaning is fully supported.",
+  "claim_id": "survival-first",
+  "claim": "Risk management supersedes science, because you have to survive in order to do science.",
+  "served_by": "nvidia/nemotron-3.5-super-vl:free"
+ },
+ {
+  "supported": true,
+  "evidence": "firms like renaissance they do that with an industrial thing and instead of two dimension two they do the end dimension so they spot things and they keep doing buying and selling all the time hundred thousand times a day sometimes",
+  "note": "The excerpt supports the claim's core idea\u2014Renaissance uses a small structural edge (market making/order flow) repeated many times rather than forecasting\u2014but does not contain the exact phrase 'not a forecast'.",
+  "claim_id": "renaissance",
+  "claim": "Renaissance's edge is market making and order flow, a small structural edge repeated many times, not a forecast.",
+  "served_by": "nvidia/nemotron-3.5-super-vl:free"
+ },
+ {
+  "supported": true,
+  "evidence": "p-value that say the true p-value is 0.12 it means that you repeat the same experiment and you get long-term distribution around 0.12 53 of the observation will be below 0.05",
+  "note": "",
+  "claim_id": "p-value",
+  "claim": "A p-value is a random variable: when the true p-value is 0.12, 53% of replications land below 0.05.",
+  "served_by": "nvidia/nemotron-3.5-super-vl:free"
+ },
+ {
+  "supported": true,
+  "evidence": "you can't sort of jump ahead and figure out what's going to happen by any mechanism that's that's uh much more efficient than just running each step and seeing what happens",
+  "note": "",
+  "claim_id": "irreducibility",
+  "claim": "Computational irreducibility means you cannot jump ahead to the outcome; you have to run each step.",
+  "served_by": "nvidia/nemotron-3.5-super-vl:free"
+ },
+ {
+  "supported": true,
+  "evidence": "In many cases, when you have a focus or you can replicate easily something against the other, it lasts seconds... they may last a year two years they don't last decades",
+  "note": "",
+  "claim_id": "edge-age",
+  "claim": "Simple mispricings close in seconds; the dumb ones can last a year or two, but not decades.",
+  "served_by": "nvidia/nemotron-3.5-super-vl:free"
+ },
+ {
+  "supported": true,
+  "evidence": "if i have a lot of securities on this planet i would find exactly a one security that correlates 100 with your cholesterol level and fluctuation",
+  "note": "",
+  "claim_id": "cholesterol",
+  "claim": "If you have enough securities you will find one that correlates perfectly with your cholesterol.",
+  "served_by": "nvidia/nemotron-3.5-super-vl:free"
+ }
+]
