@@ -1,0 +1,172 @@
+{
+ "windows": 144,
+ "window_days": 252,
+ "step_days": 63,
+ "summary": {
+  "uncapped": {
+   "n": 144,
+   "median": 0.012,
+   "p05": -0.003,
+   "worst": -0.066,
+   "best": 0.183,
+   "pct_below_-20": 0.0,
+   "pct_ruin": 0.0
+  },
+  "capped": {
+   "n": 144,
+   "median": 0.012,
+   "p05": -0.003,
+   "worst": -0.066,
+   "best": 0.183,
+   "pct_below_-20": 0.0,
+   "pct_ruin": 0.0
+  },
+  "adaptive": {
+   "n": 144,
+   "median": 0.011,
+   "p05": -0.011,
+   "worst": -0.106,
+   "best": 0.135,
+   "pct_below_-20": 0.0,
+   "pct_ruin": 0.0
+  }
+ },
+ "per_ticker": {
+  "TQQQ": {
+   "bars": 2509,
+   "first": "2017-01-03",
+   "last": "2026-12-24",
+   "buyhold": 18.935,
+   "buyhold_maxdd": -0.817,
+   "uncapped": {
+    "n": 36,
+    "median": 0.024,
+    "p05": 0.0,
+    "worst": -0.017,
+    "best": 0.104,
+    "pct_below_-20": 0.0,
+    "pct_ruin": 0.0
+   },
+   "capped": {
+    "n": 36,
+    "median": 0.024,
+    "p05": 0.0,
+    "worst": -0.017,
+    "best": 0.104,
+    "pct_below_-20": 0.0,
+    "pct_ruin": 0.0
+   },
+   "adaptive": {
+    "n": 36,
+    "median": 0.024,
+    "p05": 0.001,
+    "worst": -0.001,
+    "best": 0.092,
+    "pct_below_-20": 0.0,
+    "pct_ruin": 0.0
+   }
+  },
+  "SOXL": {
+   "bars": 2509,
+   "first": "2017-01-03",
+   "last": "2026-12-24",
+   "buyhold": 9.045,
+   "buyhold_maxdd": -0.906,
+   "uncapped": {
+    "n": 36,
+    "median": 0.023,
+    "p05": -0.007,
+    "worst": -0.046,
+    "best": 0.183,
+    "pct_below_-20": 0.0,
+    "pct_ruin": 0.0
+   },
+   "capped": {
+    "n": 36,
+    "median": 0.023,
+    "p05": -0.007,
+    "worst": -0.046,
+    "best": 0.183,
+    "pct_below_-20": 0.0,
+    "pct_ruin": 0.0
+   },
+   "adaptive": {
+    "n": 36,
+    "median": 0.015,
+    "p05": -0.043,
+    "worst": -0.056,
+    "best": 0.135,
+    "pct_below_-20": 0.0,
+    "pct_ruin": 0.0
+   }
+  },
+  "ARKK": {
+   "bars": 2509,
+   "first": "2017-01-03",
+   "last": "2026-12-24",
+   "buyhold": 2.769,
+   "buyhold_maxdd": -0.812,
+   "uncapped": {
+    "n": 36,
+    "median": 0.013,
+    "p05": -0.008,
+    "worst": -0.066,
+    "best": 0.062,
+    "pct_below_-20": 0.0,
+    "pct_ruin": 0.0
+   },
+   "capped": {
+    "n": 36,
+    "median": 0.013,
+    "p05": -0.008,
+    "worst": -0.066,
+    "best": 0.062,
+    "pct_below_-20": 0.0,
+    "pct_ruin": 0.0
+   },
+   "adaptive": {
+    "n": 36,
+    "median": 0.008,
+    "p05": -0.012,
+    "worst": -0.106,
+    "best": 0.044,
+    "pct_below_-20": 0.0,
+    "pct_ruin": 0.0
+   }
+  },
+  "SPY": {
+   "bars": 2509,
+   "first": "2017-01-03",
+   "last": "2026-12-24",
+   "buyhold": 2.284,
+   "buyhold_maxdd": -0.334,
+   "uncapped": {
+    "n": 36,
+    "median": 0.005,
+    "p05": 0.001,
+    "worst": -0.003,
+    "best": 0.021,
+    "pct_below_-20": 0.0,
+    "pct_ruin": 0.0
+   },
+   "capped": {
+    "n": 36,
+    "median": 0.005,
+    "p05": 0.001,
+    "worst": -0.003,
+    "best": 0.021,
+    "pct_below_-20": 0.0,
+    "pct_ruin": 0.0
+   },
+   "adaptive": {
+    "n": 36,
+    "median": 0.003,
+    "p05": -0.0,
+    "worst": -0.008,
+    "best": 0.019,
+    "pct_below_-20": 0.0,
+    "pct_ruin": 0.0
+   }
+  }
+ }
+}
