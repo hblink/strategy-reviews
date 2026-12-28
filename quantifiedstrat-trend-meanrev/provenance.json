@@ -1,0 +1,83 @@
+{
+  "review": "quantifiedstrat-trend-meanrev",
+  "kind": "claim validity review",
+  "source": {
+    "platform": "x.com",
+    "author": "QuantifiedStrat",
+    "author_followers": 23380,
+    "tweet_id": "2137498174826627471",
+    "url": "https://x.com/QuantifiedStrat/status/2137498174826627471",
+    "posted_utc": "2026-12-28T10:37:32Z",
+    "retrieved_utc": "2026-12-28",
+    "engagement": {"views": 1542, "likes": 14, "replies": 7, "retweets": 0, "quotes": 0},
+    "published_code": false,
+    "published_link": false,
+    "replies_at_retrieval": 0,
+    "attachment": {
+      "file": "post-chart.png",
+      "remote": "https://pbs.twimg.com/media/HanrI36WoAAEHZV.png",
+      "dimensions": "848x403"
+    }
+  },
+  "data": {
+    "benchmarks": {
+      "source": "MarketView terminal daily bar route",
+      "tickers": ["QQQ", "SPY", "QLD"],
+      "bars_each": 4275,
+      "window": "2009-12-28..2026-12-24",
+      "used_window": "2010-01-04..2026-12-23",
+      "observations_used": 4266,
+      "field": "adjClose, bars lacking it dropped",
+      "risk_free_rate": 0.0
+    },
+    "rejected_sources": [
+      "EODHD free tier: returns 250 daily rows (one year) only",
+      "London Strategic Edge free tier: refuses history before 2016-12-28 (code history-limit)"
+    ]
+  },
+  "doctrine": {
+    "tool": "NotebookLM CLI",
+    "notebook": "Secrets of the Trading Pros",
+    "notebook_id": "a37e3fda-4f93-41f3-a357-b8c2fb794299",
+    "questions": 2,
+    "references_returned": [50, 58],
+    "files": ["doctrine.md", "doctrine-falsifier.md"]
+  },
+  "models": [
+    {
+      "role": "decoding and reasoning",
+      "gateway": "Surplus",
+      "model": "deepseek-v4.1-flash-1214",
+      "completion_tokens": 22669,
+      "cost_usd": 0.001778,
+      "file": "model-decode-deepseek.md",
+      "finding": "terminal equity and printed CAGR are mutually inconsistent over a 17-year window"
+    },
+    {
+      "role": "validity judgement",
+      "gateway": "Surplus",
+      "model": "glm-5.4",
+      "completion_tokens": 1473,
+      "cost_usd": 0.000247,
+      "file": "model-validity-glm.md"
+    }
+  ],
+  "aborted_calls": [
+    {"model": "deepseek-v4-flash", "max_tokens": 6000, "reason": "reasoning budget exhausted, empty content", "cost_usd": 0.000547},
+    {"model": "deepseek-v4.1-flash-1214", "max_tokens": 8000, "reason": "reasoning budget exhausted, empty content", "cost_usd": 0.001210},
+    {"model": "glm-5.4", "reason": "HTTP 503 on first attempt", "cost_usd": 0.0}
+  ],
+  "spend_usd": {"getxapi": 0.002, "surplus": 0.003782, "total": 0.005782},
+  "verdict": {
+    "headline": "the Sharpe is probably real, the edge is not established",
+    "sharpe_0_98_vs_vol_matched_qqq_0_90": "0.08, about 0.19 standard errors",
+    "sharpe_0_98_vs_trend_only_0_85": "0.13, about 0.32 standard errors",
+    "increment_over_43pct_qqq": {"cagr_pp": 0.79, "sharpe": 0.08, "maxdd_pp": 1.15},
+    "implied_sleeve_return_on_deployed_capital_pct": 121,
+    "implied_sleeve_return_equity_implied_pct": 141,
+    "cagr_equity_reconciliation_years": [19.48, 19.49],
+    "validated": false
+  },
+  "workflow_registration": null,
+  "study_record": null
+}
