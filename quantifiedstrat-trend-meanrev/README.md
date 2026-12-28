@@ -369,6 +369,7 @@ answers, and the post's own chart image.
 | `benchmarks.json` | every computed statistic: QQQ, SPY, QLD, the two volatility-matched QQQ constructions, and the sampling error of each Sharpe |
 | `compare.py` | builds `benchmarks.json` from the three daily bar files; run `python3 compare.py` |
 | `figure.py` | builds `comparison.png` from `benchmarks.json` |
+| `reply-chart.png` | the single panel posted in reply to the author: both published points against the line traced by holding QQQ at 0-100% of capital |
 | `model-decode-deepseek.md` | Surplus `deepseek-v4.1-flash-1214`, asked to decode the post into a testable specification; it found the CAGR-versus-equity mismatch |
 | `model-validity-glm.md` | Surplus `glm-5.4`, asked for a claim-by-claim verdict |
 | `doctrine.md`, `doctrine-falsifier.md` | the two NotebookLM answers from the "Secrets of the Trading Pros" library, with chapter references |
