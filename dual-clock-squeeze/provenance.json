@@ -1,0 +1,109 @@
+{
+  "review": "dual-clock-squeeze",
+  "read_on": "2026-12-28",
+  "sources": [
+    {
+      "role": "post one, the moving-average kiss",
+      "author": "@DEMOCRACIAVST",
+      "url": "https://x.com/DEMOCRACIAVST/status/2137187565832950090",
+      "posted": "2026-12-27",
+      "language": "ja",
+      "code_published": false,
+      "note": "text and the attached XAUUSD 1H chart were read; no rule was published, so the trend clock is this study's own operationalisation of the sentence"
+    },
+    {
+      "role": "post two, the Squeeze Pro reproduction",
+      "author": "@_zheergen",
+      "url": "https://x.com/_zheergen/status/2137427268100407668",
+      "posted": "2026-12-28",
+      "language": "zh",
+      "code_published": true,
+      "note": "the thread names the repository; the repository was cloned and read rather than the thread trusted"
+    },
+    {
+      "role": "prior art",
+      "url": "https://github.com/SailleshPawar/squeeze-pro-tradingview-versions",
+      "licence": "as published in the repository",
+      "read": "cloned 2026-12-28; SqueezePro_TradingView.pine read line by line"
+    }
+  ],
+  "bars": [
+    {
+      "symbol": "GC=F",
+      "interval": "1h",
+      "span": "2 years",
+      "bars": 11433,
+      "start": "2024-12-29",
+      "end": "2026-12-28",
+      "upstream": "Yahoo Finance",
+      "dataset_hash": "644db3e3e2d27354"
+    },
+    {
+      "symbol": "GC=F",
+      "interval": "1d",
+      "span": "10 years",
+      "bars": 2515,
+      "start": "2016-12-28",
+      "end": "2026-12-28",
+      "upstream": "Yahoo Finance"
+    },
+    {
+      "symbol": "SPY",
+      "interval": "1d",
+      "span": "10 years",
+      "bars": 2513,
+      "start": "2016-12-27",
+      "end": "2026-12-24",
+      "upstream": "Yahoo Finance"
+    }
+  ],
+  "records": [
+    {
+      "file": "record-gc-f-1h.json",
+      "checksum": "830af400a03bd0b5",
+      "checksum_as_run": "ed4c4104e50c7dd8"
+    },
+    {
+      "file": "record-gc-f-1d.json",
+      "checksum": "6a7e3f19b737e1dc",
+      "checksum_as_run": "a1f2fc1de0b8874e"
+    },
+    {
+      "file": "record-spy-1d.json",
+      "checksum": "869a921574add2f1",
+      "checksum_as_run": "1d82ab969e432fbe"
+    }
+  ],
+  "checksum_method": "sha256 over json.dumps(body, sort_keys=True, separators=(',', ':'), ensure_ascii=False) with provenance.checksum removed and empty significance/trials blocks dropped, first 16 hex characters",
+  "restamp_note": "checksum_as_run is the stamp on the record as the study produced it; checksum is the stamp on the copy published here. The two differ because the published copies had internal working references removed from their provenance block and the data source string generalised to the upstream feed, and nothing else changed: no result, trial, bar count or method field was touched. Both stamps are kept so a reader can tell a copy edit from a re-run, and the reference implementation in code/dual_clock.py reproduces the published numbers from the bar files.",
+  "parity": {
+    "file": "parity.json",
+    "figure": "parity-gc-f-1h.png",
+    "engine_commit": "cb35870",
+    "note": "Pine v5 strategy run on the same bar files as the Python book; horizon passed as an input (10 on daily tapes, 20 on the hourly tape)"
+  },
+  "design_defaults": {
+    "ma_fast": 20,
+    "ma_slow": 200,
+    "atr_len": 14,
+    "sep_lookback": 250,
+    "sep_pct": 0.2,
+    "bb_len": 20,
+    "bb_mult": 2.0,
+    "kc_mult": 1.5,
+    "lookback_bars": 5,
+    "horizon": "20 on 1h, 10 on 1d",
+    "cost_bps_per_side": 2.0,
+    "min_cell_events": 25,
+    "bootstrap": "circular blocks of horizon length, 4000 replicates, seed 7"
+  },
+  "files": {
+    "study": "study.md",
+    "claims": "claims.md",
+    "summary": "summary.json",
+    "sensitivity": "sensitivity.csv",
+    "indicator": "code/dual-clock-squeeze.pine",
+    "reference_implementation": "code/dual_clock.py",
+    "figures": "code/make_figures.py"
+  }
+}

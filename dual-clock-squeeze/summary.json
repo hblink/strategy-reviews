@@ -1,0 +1,98 @@
+[
+  {
+    "tape": "GC=F 1h",
+    "bars": 11433,
+    "period": [
+      "2024-12-29",
+      "2026-12-28"
+    ],
+    "joint_events": 26,
+    "cell_means_bps": {
+      "both": 12.413,
+      "first_only": 4.548,
+      "second_only": 15.976,
+      "neither": 6.835
+    },
+    "interaction_bps": -1.28,
+    "ci": [
+      -106.68,
+      95.32
+    ],
+    "tail_share": 0.968,
+    "trades": 13,
+    "net_pct": -0.81,
+    "sharpe": -0.118,
+    "maxdd_pct": -4.31,
+    "hold_net_pct": 36.68,
+    "hold_sharpe": 0.757,
+    "timing_null_percentile": 0.415,
+    "verdict": "inconclusive",
+    "checksum": "830af400a03bd0b5",
+    "checksum_as_run": "ed4c4104e50c7dd8",
+    "record": "record-gc-f-1h.json"
+  },
+  {
+    "tape": "GC=F 1d",
+    "bars": 2515,
+    "period": [
+      "2016-12-28",
+      "2026-12-28"
+    ],
+    "joint_events": 12,
+    "cell_means_bps": {
+      "both": 58.761,
+      "first_only": -3.708,
+      "second_only": 118.446,
+      "neither": 44.565
+    },
+    "interaction_bps": -11.41,
+    "ci": [
+      -270.28,
+      210.02
+    ],
+    "tail_share": 0.8901,
+    "trades": 5,
+    "net_pct": 1.83,
+    "sharpe": 0.106,
+    "maxdd_pct": -6.42,
+    "hold_net_pct": 216.78,
+    "hold_sharpe": 0.755,
+    "timing_null_percentile": 0.681,
+    "verdict": "inconclusive",
+    "checksum": "6a7e3f19b737e1dc",
+    "checksum_as_run": "a1f2fc1de0b8874e",
+    "record": "record-gc-f-1d.json"
+  },
+  {
+    "tape": "SPY 1d",
+    "bars": 2513,
+    "period": [
+      "2016-12-27",
+      "2026-12-24"
+    ],
+    "joint_events": 2,
+    "cell_means_bps": {
+      "both": 124.008,
+      "first_only": -52.877,
+      "second_only": 50.617,
+      "neither": 18.809
+    },
+    "interaction_bps": 145.08,
+    "ci": [
+      -68.57,
+      378.77
+    ],
+    "tail_share": 0.2194,
+    "trades": 1,
+    "net_pct": 0.95,
+    "sharpe": 0.131,
+    "maxdd_pct": -1.83,
+    "hold_net_pct": 227.14,
+    "hold_sharpe": 0.742,
+    "timing_null_percentile": null,
+    "verdict": "inconclusive",
+    "checksum": "869a921574add2f1",
+    "checksum_as_run": "1d82ab969e432fbe",
+    "record": "record-spy-1d.json"
+  }
+]

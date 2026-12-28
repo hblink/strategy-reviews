@@ -1,0 +1,28 @@
+tape,variant,interaction_bps,ci_low,ci_high,joint_events,trades,net_pct,verdict
+GC=F 1h,literal,-1.28,-106.68,95.32,26,13,-0.81,inconclusive
+GC=F 1h,"slower (500-bar rank, 40-bar hold)",38.34,-43.15,115.53,54,18,11.53,inconclusive
+GC=F 1h,"faster (120, 10)",116.02,-52.61,218.12,6,5,3.25,inconclusive
+GC=F 1h,no price-side filter,-2.12,-104.54,89.1,27,14,-1.26,inconclusive
+GC=F 1h,tight squeeze (KC 1.0),-15.6,-174.8,57.47,9,4,-0.31,inconclusive
+GC=F 1h,wide squeeze (KC 2.0),-14.81,-108.0,67.22,20,14,-1.53,inconclusive
+GC=F 1h,looser glue (rank 0.30),-13.76,-111.76,54.43,27,13,-7.86,inconclusive
+GC=F 1h,releases within 3 bars,-5.84,-77.56,68.1,58,21,2.37,inconclusive
+GC=F 1h,state reading,-3.73,-41.98,31.59,178,52,5.85,inconclusive
+GC=F 1d,literal,-11.41,-270.28,210.02,12,5,1.83,inconclusive
+GC=F 1d,slower,-545.13,-1548.47,-173.78,8,3,-21.06,inconclusive (thin)
+GC=F 1d,faster,,,,0,,,refused: empty joint cell
+GC=F 1d,no price-side filter,-36.44,-278.32,166.53,12,5,1.83,inconclusive
+GC=F 1d,tight squeeze,,,,0,,,refused: empty joint cell
+GC=F 1d,wide squeeze,-133.74,-302.89,63.49,15,7,-0.9,inconclusive
+GC=F 1d,looser glue,-155.24,-480.98,97.13,9,5,-6.74,inconclusive
+GC=F 1d,releases within 3 bars,-132.24,-346.87,84.58,22,8,0.56,inconclusive
+GC=F 1d,state reading,-84.91,-339.48,160.47,23,7,-4.55,inconclusive
+SPY 1d,literal,145.08,-68.57,378.77,2,1,0.95,inconclusive
+SPY 1d,slower,349.11,26.78,776.75,11,2,8.9,inconclusive (thin)
+SPY 1d,faster,,,,1,,,refused: empty cell
+SPY 1d,no price-side filter,130.4,-91.18,358.25,2,1,0.95,inconclusive
+SPY 1d,tight squeeze,,,,0,,,refused: empty cells
+SPY 1d,wide squeeze,326.71,81.2,587.4,8,4,5.95,inconclusive (thin)
+SPY 1d,looser glue,-133.3,-267.11,21.45,2,1,-1.5,inconclusive
+SPY 1d,releases within 3 bars,164.2,-56.92,412.96,4,1,0.95,inconclusive
+SPY 1d,state reading,44.13,-150.96,237.42,23,8,16.17,inconclusive

@@ -1,0 +1,78 @@
+//@version=5
+// Dual-Clock Squeeze — two compressions, one entry.
+//
+// Clock one is trend separation: |SMA(fast) - SMA(slow)| / ATR, ranked against its
+// own trailing window. Clock two is volatility: Bollinger inside Keltner. The entry
+// is the bar on which both clocks release while both averages point the same way.
+//
+// This is the Pine half of the study; the Python reference is code/dual_clock.py and
+// the two ledgers are meant to be compared, not merged. The engine seeds ta.ema with
+// an SMA and this script uses ta.sma throughout, so the two implementations agree on
+// the arithmetic and differ only in fill mechanics.
+strategy("Dual-Clock Squeeze", overlay=true, initial_capital=100000,
+     default_qty_type=strategy.percent_of_equity, default_qty_value=100,
+     commission_type=strategy.commission.percent, commission_value=0.02,
+     process_orders_on_close=true)
+
+maFast    = input.int(20, "Fast SMA", minval=2, group="Clocks")
+maSlow    = input.int(200, "Slow SMA", minval=3, group="Clocks")
+atrLen    = input.int(14, "ATR length", minval=1, group="Clocks")
+sepLook   = input.int(250, "Separation rank window", minval=20, group="Clocks")
+sepPct    = input.float(0.20, "Glued threshold (rank)", minval=0.02, maxval=0.9, step=0.01, group="Clocks")
+bbLen     = input.int(20, "Bollinger length", minval=2, group="Clocks")
+bbMult    = input.float(2.0, "Bollinger multiplier", step=0.1, group="Clocks")
+kcMult    = input.float(1.5, "Keltner multiplier", step=0.1, group="Clocks")
+lookback  = input.int(5, "Release lookback (bars)", minval=1, group="Clocks")
+horizon   = input.int(20, "Hold bars", minval=1, group="Trade")
+usePriceSide = input.bool(true, "Require price on the same side as the averages", group="Trade")
+
+smaFast = ta.sma(close, maFast)
+smaSlow = ta.sma(close, maSlow)
+trueRange = ta.tr(true)
+atr = ta.sma(trueRange, atrLen)
+
+// Clock one: how glued the two averages are, as a rank inside their own history.
+separation = math.abs(smaFast - smaSlow) / atr
+sepRank = ta.percentrank(separation, sepLook) / 100
+compressed = sepRank <= sepPct
+
+// Clock two: Bollinger inside Keltner. A smaller multiplier is a tighter channel,
+// so kcMult 1.5 is the classic TTM squeeze and 1.0 is the tighter Squeeze Pro level.
+basis = ta.sma(close, bbLen)
+deviation = ta.stdev(close, bbLen) * bbMult
+rangeMa = ta.sma(trueRange, bbLen)
+squeezeOn = (basis + deviation) <= (basis + rangeMa * kcMult) and (basis - deviation) >= (basis - rangeMa * kcMult)
+
+// Direction: both slopes agree, and price is on that side of both averages.
+slopeFast = smaFast - smaFast[1]
+slopeSlow = smaSlow - smaSlow[1]
+dir = 0
+dir := slopeFast > 0 and slopeSlow > 0 ? 1 : slopeFast < 0 and slopeSlow < 0 ? -1 : 0
+if usePriceSide
+    dir := dir == 1 and close > smaFast and close > smaSlow ? 1 : dir == -1 and close < smaFast and close < smaSlow ? -1 : 0
+
+recentCompression = ta.highest(compressed ? 1 : 0, lookback) > 0
+recentSqueeze = ta.highest(squeezeOn ? 1 : 0, lookback) > 0
+trendRelease = recentCompression and not compressed
+volRelease = recentSqueeze and not squeezeOn
+both = trendRelease and volRelease and dir != 0
+
+// One position at a time, held a fixed horizon, so the ledger is comparable with
+// the Python book rather than a different trading system.
+var int entryBar = na
+if both and strategy.position_size == 0
+    strategy.entry(dir == 1 ? "long" : "short", dir == 1 ? strategy.long : strategy.short)
+    entryBar := bar_index
+if strategy.position_size != 0 and not na(entryBar) and bar_index - entryBar >= horizon
+    strategy.close_all()
+    entryBar := na
+
+bgcolor(both and dir == 1 ? color.new(color.teal, 80) : both and dir == -1 ? color.new(color.maroon, 80) : na, title="Both clocks released")
+plotshape(both and dir == 1, "Long release", style=shape.triangleup, location=location.belowbar, color=color.teal, size=size.tiny)
+plotshape(both and dir == -1, "Short release", style=shape.triangledown, location=location.abovebar, color=color.maroon, size=size.tiny)
+plot(smaFast, "Fast SMA", color=color.new(color.orange, 0), linewidth=1)
+plot(smaSlow, "Slow SMA", color=color.new(color.blue, 0), linewidth=1)
+plot(compressed ? smaFast : na, "Glued", style=plot.style_circles, color=color.new(color.gray, 0), linewidth=2)
+plot(squeezeOn ? smaSlow : na, "Squeezed", style=plot.style_circles, color=color.new(color.purple, 0), linewidth=2)
+plot(sepRank, "Separation rank", display=display.none)
+plot(dir, "Direction", display=display.none)

@@ -1,0 +1,77 @@
+[
+  {
+    "symbol": "GC=F",
+    "timeframe": "1h",
+    "pine": {
+      "trades": 14,
+      "return_pct": 1.18,
+      "maxdd_pct": 4.3,
+      "win_pct": 57.1,
+      "pf": 1.164
+    },
+    "python": {
+      "trades": 13,
+      "return_pct": -0.81,
+      "maxdd_pct": -4.31,
+      "win_pct": 53.8,
+      "pf": 0.91
+    },
+    "buy_and_hold_pct": 36.68,
+    "interaction_bps": -1.28,
+    "interaction_ci": [
+      -106.68,
+      95.32
+    ],
+    "verdict": "inconclusive"
+  },
+  {
+    "symbol": "GC=F",
+    "timeframe": "1d",
+    "pine": {
+      "trades": 5,
+      "return_pct": 1.76,
+      "maxdd_pct": 5.87,
+      "win_pct": 60.0,
+      "pf": 1.48
+    },
+    "python": {
+      "trades": 5,
+      "return_pct": 1.83,
+      "maxdd_pct": -6.42,
+      "win_pct": 60.0,
+      "pf": 1.503
+    },
+    "buy_and_hold_pct": 216.78000000000003,
+    "interaction_bps": -11.41,
+    "interaction_ci": [
+      -270.28,
+      210.02
+    ],
+    "verdict": "inconclusive"
+  },
+  {
+    "symbol": "SPY",
+    "timeframe": "1d",
+    "pine": {
+      "trades": 1,
+      "return_pct": 0.95,
+      "maxdd_pct": 0.5,
+      "win_pct": 100,
+      "pf": null
+    },
+    "python": {
+      "trades": 1,
+      "return_pct": 0.95,
+      "maxdd_pct": -1.83,
+      "win_pct": 100.0,
+      "pf": null
+    },
+    "buy_and_hold_pct": 227.14,
+    "interaction_bps": 145.08,
+    "interaction_ci": [
+      -68.57,
+      378.77
+    ],
+    "verdict": "inconclusive"
+  }
+]
