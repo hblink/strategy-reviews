@@ -1,0 +1,25 @@
+# Interpretive Read: "Trade the Matrix / Oracle Flow Map"
+
+## 1. What is legitimate, separated from the GEX claims
+
+Strip the GEX framing and the script is a levels-and-context tool: it draws horizontal reference strikes (Max Gamma, Call Wall, Put Wall, Zero-Gamma Flip) and pairs them with a coarse directional bias read. As *reference levels* these are usable in the weak sense that any strike with heavy options activity is a place where hedging flow may concentrate — but that is a hypothesis, not a measurement, and the script does not tell you which strikes carry the open interest or who holds it. The "Play" row's structure (fade a wall in one regime, target the next wall in another) is internally coherent as a decision tree. Nothing in the doctrine corpus supports the specific regime labels, but the *form* — "here is a level, here is a conditional idea, here is when to stand down" — is ordinary technical-analysis scaffolding. The honest description is: a levels overlay with an opinion attached, not an exposure map.
+
+## 2. What is assumed rather than measured
+
+The load-bearing assumption is the **dealer sign convention**: the script colours strikes green (positive GEX) or red (negative) without disclosing how it decides whether dealers are net long or short gamma at each strike. Hull is explicit that gamma sign comes from long vs short position, not call vs put; a long call and a long put both have positive gamma. So "call premium = positive GEX, put premium = negative GEX" is not a theorem — it is a convention the vendor chose. If the convention is wrong at a strike, the colour flips and the entire regime classification (positive vs negative gamma) inverts, which flips the Play row's branch. Also undisclosed: expiry selection (0DTE vs monthly changes the map completely), open-interest source (OPRA? vendor estimate? synthetic?), and the vendor itself. Open interest does not reveal who is long or short (Hull; Bouroudjian & Duffy call it "deceptive"), so even a correct OI number does not give you dealer positioning. The sign assumption is not a detail — it is the map.
+
+## 3. The three-vote bias score
+
+The three votes are **not independent**. Vote (1) compares price to a level; vote (2) is net call premium minus net put premium; vote (3) is bullish vs bearish premium traded in the bar. Votes (2) and (3) are both premium-flow measures over overlapping windows — a heavy bullish bar moves both. Counting them as two of three votes double-counts flow. Separately, "net drift" is a misnomer: premium differential is a *flow* measure, not a drift (drift is a price-process property). Calling it drift invites the reader to think it is a price-trend confirmation when it is another flow tally. "All three agree = bright" therefore overstates confidence: two of the three votes can agree because they are the same vote.
+
+## 4. Snapshot dots on historical bars
+
+The feed is rebuilt every 30 minutes and pushed into the script; open interest updates once per day. So the dots drawn on earlier bars of the current session are **not** what the map showed at those times — they are the latest snapshot retro-painted onto the session. On past sessions the dots are the last snapshot of that day (or the last reload), not the intraday evolution. Any visual impression of "the map predicted the move" is an artifact of redrawing history with end-of-day information. The script's own "reload the chart to see new data" instruction confirms the dots are refresh-dependent, not time-stamped.
+
+## 5. Can the Play row be validated?
+
+With retail-reachable data, **no**. GEX requires gamma × open interest; the only chain we can reach returns gamma and IV but no open interest and no chain history. So the input to the map cannot be reconstructed, let alone audited. Even if it could, the doctrine corpus contains no GEX framework to test against, and our own SPY measurement (5,492 days) found no expiry-day pinning signal (third-Friday vs control p = 0.34; range p = 0.47). The Play row is therefore an untestable claim dressed as a signal. A trader should treat it as a **narrative aid**, not evidence — and note that the author's own caveat ("levels-based idea, not advice") is the most accurate sentence in the script.
+
+## 6. Most informative next test
+
+With index bars and public data alone: test whether **distance to the nearest high-open-interest strike** (from public OI, not GEX) predicts intraday mean-reversion or continuation on a hold-out sample, controlling for weekday and volatility regime — i.e., does the *level* do anything, independent of the sign convention? That isolates the one part of the script (strike proximity) that does not depend on the undisclosed dealer-sign assumption. If strike proximity has no edge, the GEX colouring cannot rescue it; if it does, the sign convention becomes the next thing to argue about.

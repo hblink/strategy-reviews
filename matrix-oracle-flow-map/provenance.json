@@ -1,0 +1,52 @@
+{
+ "review": "matrix-oracle-flow-map",
+ "kind": "claim review (protected source, vendor data feed)",
+ "source": {
+  "platform": "tradingview.com",
+  "title": "Trade the Matrix / Oracle Flow Map",
+  "author": "Morpheus835",
+  "url": "https://www.tradingview.com/script/kkIbfLHi-Trade-the-Matrix-Oracle-Flow-Map/",
+  "posted": "2026-12-27 (shown as 'yesterday' on 28 Dec 2026)",
+  "retrieved_utc": "2026-12-28",
+  "boosts_shown": 476,
+  "licence": "PROTECTED SOURCE SCRIPT (code withheld)",
+  "access_tier": "B - claims review, no reconstruction"
+ },
+ "data": {
+  "price": "Stooq U.S. daily archive (pulled 27 Dec 2026): SPY 5,492 days 2005-02-25..2026-12-24, QQQ 6,992 days 1999-03-10..2026-12-24, IWM/DIA 5,492, AAPL 10,657",
+  "options_chain_probe": "London Strategic Edge /v3/options/chain underlying=SPY: 13,116 contracts, gamma and iv present, NO open interest field, single greeks_as_of timestamp, no chain history",
+  "gex_computable": false
+ },
+ "doctrine": {
+  "notebook_id": "a37e3fda-4f93-41f3-a357-b8c2fb794299",
+  "questions": 2,
+  "references": [
+   21,
+   41
+  ],
+  "covers_gex": false
+ },
+ "models": {
+  "interpretive_read": {
+   "gateway": "Surplus",
+   "model": "deepseek-v4.1-flash-1214",
+   "file": "surplus_read.md"
+  }
+ },
+ "tests": {
+  "pin_test": {
+   "file": "pin_test.json",
+   "metric": "distance from close to nearest $1 strike",
+   "result": "null"
+  },
+  "pin_test2": {
+   "file": "pin_test2.json",
+   "metric": "expiry-day range and |open-to-close| vs Tue/Thu"
+  },
+  "pin_test3": {
+   "file": "pin_test3.py",
+   "metric": "Friday-vs-Friday control",
+   "result": "QQQ p=0.17 after control"
+  }
+ }
+}

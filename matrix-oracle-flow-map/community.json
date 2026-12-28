@@ -1,0 +1,180 @@
+[
+ {
+  "site": "tradingview",
+  "title": "GEX Levels - Dealer Gamma Exposure",
+  "author": "datanalyste",
+  "url": "https://www.tradingview.com/script/TfBS3GjM/",
+  "source_readable": true,
+  "licence": "open-source",
+  "rule_as_stated": "per-strike net GEX = gamma x open interest x multiplier x spot^2 x 1%, calls positive, puts negative ('naive dealer positioning convention: dealers long calls, short puts'); levels injected as a pasted data string, not computed on chart",
+  "parameters": {},
+  "claim": {
+   "text": "levels are a pre-session snapshot; open interest is static intraday so gamma levels are constant for the session",
+   "sample": "not stated"
+  },
+  "defect_seen": "static pasted levels only; no intraday path; dealer sign is the naive convention and is stated as such",
+  "use": "prior art for GEX review, 2026-12-28"
+ },
+ {
+  "site": "tradingview",
+  "title": "AlgoStorm Gamma Exposure Levels (GEX-L)",
+  "author": "AlgoStorm",
+  "url": "https://www.tradingview.com/script/njrnkKZq/",
+  "source_readable": true,
+  "licence": "open-source",
+  "rule_as_stated": "parses a pasted 11-value CSV from an external options provider into call wall, put wall and gamma flip lines",
+  "parameters": {},
+  "claim": {
+   "text": "levels from a pasted options-chain string",
+   "sample": "not stated"
+  },
+  "defect_seen": "blank visualization engine: no data of its own, nothing computed from price",
+  "use": "prior art for GEX review, 2026-12-28"
+ },
+ {
+  "site": "tradingview",
+  "title": "GEX Levels Dashboard - ES/SPX/SPY Gamma Exposure",
+  "author": "TLADe_TradeLikeaDealer",
+  "url": "https://www.tradingview.com/script/FnH0YWPK/",
+  "source_readable": true,
+  "licence": "open-source",
+  "rule_as_stated": "GEX level dashboard for ES/SPX/SPY",
+  "parameters": {},
+  "claim": {
+   "text": "levels",
+   "sample": "not stated"
+  },
+  "defect_seen": "",
+  "use": "prior art for GEX review, 2026-12-28"
+ },
+ {
+  "site": "tradingview",
+  "title": "Gamma Exposure Levels [BackQuant]",
+  "author": "BackQuant",
+  "url": "https://www.tradingview.com/script/nyyInUl8/",
+  "source_readable": true,
+  "licence": "open-source",
+  "rule_as_stated": "gamma exposure levels",
+  "parameters": {},
+  "claim": {
+   "text": "levels",
+   "sample": "not stated"
+  },
+  "defect_seen": "",
+  "use": "prior art for GEX review, 2026-12-28"
+ },
+ {
+  "site": "tradingview",
+  "title": "GEX Profile [PRO] Real Auto-Updated Gamma Exposure Levels",
+  "author": "TanukiTrade",
+  "url": "https://www.tradingview.com/script/v04Kzl4Q/",
+  "source_readable": false,
+  "licence": "withheld",
+  "rule_as_stated": "auto-updated gamma exposure levels",
+  "parameters": {},
+  "claim": {
+   "text": "auto-updated levels",
+   "sample": "not stated"
+  },
+  "defect_seen": "vendor source undisclosed",
+  "use": "prior art for GEX review, 2026-12-28"
+ },
+ {
+  "site": "tradingview",
+  "title": "Gamma Exposure (GEX) Heatmap & Levels [Pragmalgo]",
+  "author": "PragmAlgo",
+  "url": "https://www.tradingview.com/script/wpASFivT/",
+  "source_readable": false,
+  "licence": "withheld",
+  "rule_as_stated": "GEX heatmap and levels",
+  "parameters": {},
+  "claim": {
+   "text": "heatmap + levels",
+   "sample": "not stated"
+  },
+  "defect_seen": "vendor source undisclosed",
+  "use": "prior art for GEX review, 2026-12-28"
+ },
+ {
+  "site": "tradingview",
+  "title": "MY FREE GAMMA LEVELS",
+  "author": "TheRealDrip2Rip",
+  "url": "https://www.tradingview.com/script/Wtxy5arU/",
+  "source_readable": false,
+  "licence": "withheld",
+  "rule_as_stated": "gamma levels",
+  "parameters": {},
+  "claim": {
+   "text": "free levels",
+   "sample": "not stated"
+  },
+  "defect_seen": "protected source",
+  "use": "prior art for GEX review, 2026-12-28"
+ },
+ {
+  "site": "tradingview",
+  "title": "GEX Profile Multi-Level | Wall Map",
+  "author": "Chechito008",
+  "url": "https://www.tradingview.com/script/nh7s3hzv/",
+  "source_readable": false,
+  "licence": "withheld",
+  "rule_as_stated": "multi-level wall map",
+  "parameters": {},
+  "claim": {
+   "text": "wall map",
+   "sample": "not stated"
+  },
+  "defect_seen": "protected source",
+  "use": "prior art for GEX review, 2026-12-28"
+ },
+ {
+  "site": "tradingview",
+  "title": "GEXBROKER",
+  "author": "GEXBROKER",
+  "url": "https://www.tradingview.com/script/NAOq4D2h/",
+  "source_readable": false,
+  "licence": "withheld",
+  "rule_as_stated": "GEX levels",
+  "parameters": {},
+  "claim": {
+   "text": "levels",
+   "sample": "not stated"
+  },
+  "defect_seen": "protected source",
+  "use": "prior art for GEX review, 2026-12-28"
+ },
+ {
+  "site": "mql5",
+  "title": "Mapping Dealer Gamma Exposure (GEX) in MetaTrader 5: Walls, the Zero-Gamma Flip, and a Chart Overlay",
+  "author": "Muhammad Minhas Qamar",
+  "url": "https://www.mql5.com/en/articles/23410",
+  "source_readable": true,
+  "licence": "article with code",
+  "rule_as_stated": "contractGEX = gamma * OI * multiplier * spot^2 * 0.01, single expiry, calls positive and puts negative; zero-gamma flip is the spot where the aggregate dealer gamma profile crosses zero",
+  "parameters": {
+   "expiry": "nearest future, single expiry"
+  },
+  "claim": {
+   "text": "a daily positioning gauge; 'not mystical', the mechanical footprint of dealers who sold options and hedge them",
+   "sample": "none - no performance claim"
+  },
+  "defect_seen": "dealer sign is explicitly an assumption ('not a measured fact'); needs a chain with open interest; MT5 retail accounts rarely carry one, so the article ships a CSV path fed by a sample chain",
+  "use": "prior art; source of the standard GEX formula and sign convention"
+ },
+ {
+  "site": "mql5-market",
+  "title": null,
+  "author": null,
+  "url": "https://www.mql5.com/en/market/product/188867",
+  "source_readable": false,
+  "licence": "commercial",
+  "rule_as_stated": "GEX levels product",
+  "parameters": {},
+  "claim": {
+   "text": "GEX levels",
+   "sample": "not stated"
+  },
+  "defect_seen": "commercial; listing seen in search, not reviewed",
+  "use": "prior art, listed only"
+ }
+]
