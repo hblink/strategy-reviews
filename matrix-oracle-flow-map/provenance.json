@@ -48,5 +48,28 @@
    "metric": "Friday-vs-Friday control",
    "result": "QQQ p=0.17 after control"
   }
+ },
+ "distribution": {
+  "discord": {
+   "server": "papadoc_duvalier's server",
+   "channel": "tradingscripts",
+   "channel_id": "1584575909363712121",
+   "message_id": "1587189230197669989",
+   "attachments": [
+    "oracle-flow-map-review.md",
+    "expiry-pinning-test.png"
+   ],
+   "posted_utc": "2026-12-28T19:23:21Z",
+   "invite_code": "5ckpbZAmFn",
+   "invite_note": "created 2026-12-28, never expires, unlimited uses"
+  },
+  "x_reply": {
+   "account": "@PapaDuvalier",
+   "tweet_id": "2137630586219143567",
+   "in_reply_to": "2137535389745209826",
+   "in_reply_to_author": "@therealmorph835",
+   "posted_utc": "2026-12-28T19:23:41Z",
+   "text": "Reviewed it. The Trading Pros library has no GEX framework, and Hull puts gamma sign on long vs short, not call vs put. Expiry pinning is not in 2005-26 SPY/QQQ daily bars (p 0.50). Write-up + chart + our Pine are in our Discord #tradingscripts: https://discord.gg/5ckpbZAmFn"
+  }
  }
 }
