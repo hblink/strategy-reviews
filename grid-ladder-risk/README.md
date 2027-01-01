@@ -60,6 +60,10 @@ Treated as claims, not evidence. An MQL5 article on why most grid EAs fail works
 
 Daily closes only, so intraday gaps and wicks are not modelled — and the gap through several levels at once is precisely the event the stop is meant to catch, so the sample cannot contain the case the article is about. No margin, no funding, FIFO exits, one instrument per grid, three variants rather than a parameter search. The sample ends in a bull market for all four instruments, which flatters every long-only rule and makes the 1.2 percent median, not the buy-and-hold median, the number to trust. The honest reading is that this study bounds the *observed* loss and cannot bound the *possible* one.
 
+## Execution-assumption sensitivity
+
+A follow-up reruns the grid under close, touch/limit and strict one-tick-through OHLC fill assumptions. In 144 matched windows, the daily median is +1.25% under the original close rule and +0.56% under touch/limit; the hourly medians are +0.50% and +0.56%, respectively. The fifth-percentile and worst daily touch windows are −6.31% and −37.18%. These are execution-sensitivity results, not proof of live fill quality or queue priority. See [the full report](execution-assumptions/feasibility_report.md), [the notebook doctrine capture](execution-assumptions/notebook_grid_doctrine_capture.md), and the [reproducible package](execution-assumptions/README.md).
+
 ## Files
 
 | path | what it is |
