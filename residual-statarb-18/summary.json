@@ -1,0 +1,114 @@
+{
+ "pca-lag0": {
+  "model": "pca",
+  "exec_lag": 0,
+  "days": 6789,
+  "trades": 6130,
+  "sharpe": -0.183,
+  "vol": 0.025,
+  "cagr": -0.0049,
+  "maxdd": -0.1828,
+  "final_equity": 0.8767,
+  "avg_open": 5.2,
+  "avg_hold": 5.8,
+  "turnover_daily": 0.0357,
+  "era": {
+   "2000-2007": {
+    "days": 2010,
+    "sharpe": -0.11,
+    "cagr": -0.0021,
+    "vol": 0.0179
+   },
+   "2008-2026": {
+    "days": 4779,
+    "sharpe": -0.207,
+    "cagr": -0.006,
+    "vol": 0.0274
+   }
+  }
+ },
+ "pca-lag1": {
+  "model": "pca",
+  "exec_lag": 1,
+  "days": 6788,
+  "trades": 6129,
+  "sharpe": -0.083,
+  "vol": 0.0247,
+  "cagr": -0.0024,
+  "maxdd": -0.1441,
+  "final_equity": 0.9384,
+  "avg_open": 5.2,
+  "avg_hold": 5.8,
+  "turnover_daily": 0.0357,
+  "era": {
+   "2000-2007": {
+    "days": 2010,
+    "sharpe": 0.085,
+    "cagr": 0.0013,
+    "vol": 0.0167
+   },
+   "2008-2026": {
+    "days": 4778,
+    "sharpe": -0.129,
+    "cagr": -0.0039,
+    "vol": 0.0273
+   }
+  }
+ },
+ "mkt-lag0": {
+  "model": "mkt",
+  "exec_lag": 0,
+  "days": 6789,
+  "trades": 5463,
+  "sharpe": -0.032,
+  "vol": 0.0301,
+  "cagr": -0.0014,
+  "maxdd": -0.1463,
+  "final_equity": 0.9626,
+  "avg_open": 5.9,
+  "avg_hold": 7.3,
+  "turnover_daily": 0.0318,
+  "era": {
+   "2000-2007": {
+    "days": 2010,
+    "sharpe": -0.486,
+    "cagr": -0.0109,
+    "vol": 0.022
+   },
+   "2008-2026": {
+    "days": 4779,
+    "sharpe": 0.095,
+    "cagr": 0.0026,
+    "vol": 0.0329
+   }
+  }
+ },
+ "mkt-lag1": {
+  "model": "mkt",
+  "exec_lag": 1,
+  "days": 6788,
+  "trades": 5463,
+  "sharpe": -0.038,
+  "vol": 0.0301,
+  "cagr": -0.0016,
+  "maxdd": -0.2032,
+  "final_equity": 0.9582,
+  "avg_open": 5.9,
+  "avg_hold": 7.3,
+  "turnover_daily": 0.0318,
+  "era": {
+   "2000-2007": {
+    "days": 2010,
+    "sharpe": -0.108,
+    "cagr": -0.0025,
+    "vol": 0.021
+   },
+   "2008-2026": {
+    "days": 4778,
+    "sharpe": -0.02,
+    "cagr": -0.0012,
+    "vol": 0.0332
+   }
+  }
+ }
+}

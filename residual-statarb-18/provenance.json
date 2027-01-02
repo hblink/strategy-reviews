@@ -1,0 +1,229 @@
+{
+ "review": "residual-statarb-18",
+ "read_on": "2027-01-02",
+ "sources": [
+  {
+   "role": "the formula list, entry 18 of 78",
+   "url": "https://quantleak.zip/strategies",
+   "retrieved": "2027-01-02",
+   "note": "page HTML parsed to data/quantleak-78-strategies.json; entry 18 quoted in claims.md"
+  },
+  {
+   "role": "the paper that defines the rule",
+   "authors": "Avellaneda, M. and Lee, J.-H.",
+   "title": "Statistical Arbitrage in the U.S. Equities Market",
+   "url": "https://math.nyu.edu/~avellane/AvellanedaLeeStatArb20090616.pdf",
+   "version": "15 June 2009, 47 pages",
+   "sha256": "24b54ff5be5dbecc120a858120984932caf0d660dc45a554be79a4fa1ca940d5",
+   "retrieved": "2027-01-02"
+  },
+  {
+   "role": "doctrine corpus",
+   "notebook": "Secrets of the Trading Pros",
+   "notebook_id": "a37e3fda-4f93-41f3-a357-b8c2fb794299",
+   "sources": 32,
+   "queries": [
+    "nb/statarb-coverage.json",
+    "nb/tsmom-and-standard.json"
+   ],
+   "verdict": "no source covers residual stat arbitrage; the evidence standard is Bailey & Lopez de Prado 2014/2015, Lopez de Prado ch. 11/14, Chan ch. 3"
+  }
+ ],
+ "universe": {
+  "source": "MVRS snapshot data/rs/latest.json as of 2026-11-24 (2,817 ranked names)",
+  "rule": "every 18th symbol alphabetically",
+  "picked": 157,
+  "dropped": {
+   "ASST": "daily move of 5.6x",
+   "AVTX": "daily move of 4.6x",
+   "DEC": "non-positive adjusted close (min -4.45e-09)",
+   "ENLT": "daily move of 6.8x",
+   "MTA": "daily move of 14.7x"
+  },
+  "used": 152,
+  "feed": "Yahoo adjusted daily closes through MarketView Terminal server/market-data.mjs fetchBacktestBars(range=max)",
+  "bars_note": "bar files are not committed (large); the dataset hash below is over (symbol, count, first, last, close_sum) of all 156 fetched names"
+ },
+ "records": [
+  {
+   "file": "record-mkt-lag0.json",
+   "model": "mkt",
+   "exec_lag": 0,
+   "checksum": "76b1528cfac14848",
+   "rets_checksum": "d2adea0db4b4b52a"
+  },
+  {
+   "file": "record-mkt-lag1.json",
+   "model": "mkt",
+   "exec_lag": 1,
+   "checksum": "95ff1c997c337aaa",
+   "rets_checksum": "2bff12d8224d52ce"
+  },
+  {
+   "file": "record-pca-lag0.json",
+   "model": "pca",
+   "exec_lag": 0,
+   "checksum": "846f3409d69c7665",
+   "rets_checksum": "09782cb7938330e4"
+  },
+  {
+   "file": "record-pca-lag1.json",
+   "model": "pca",
+   "exec_lag": 1,
+   "checksum": "c558fe863466d711",
+   "rets_checksum": "12b3c6fa08bf31e6"
+  }
+ ],
+ "grid": {
+  "cells": 96,
+  "checksum": "5c58991e52416281"
+ },
+ "design": {
+  "entry": 1.25,
+  "exit_long": -0.5,
+  "exit_short": 0.75,
+  "window": 60,
+  "pca_window": 252,
+  "pca_trace": 0.55,
+  "kappa_min_yr": 8.4,
+  "slots_per_side": 50,
+  "weight": 0.02,
+  "cost_bps_per_side": 5.0,
+  "start": "2000-01-03",
+  "era_split": "2008-01-01",
+  "executions": [
+   "lag0 (paper: fill at signal close)",
+   "lag1 (fill at next close)"
+  ],
+  "grid": "2 models x 4 entry x 4 windows x 3 costs = 96 cells, lag 0"
+ },
+ "summary": {
+  "pca-lag0": {
+   "model": "pca",
+   "exec_lag": 0,
+   "days": 6789,
+   "trades": 6130,
+   "sharpe": -0.183,
+   "vol": 0.025,
+   "cagr": -0.0049,
+   "maxdd": -0.1828,
+   "final_equity": 0.8767,
+   "avg_open": 5.2,
+   "avg_hold": 5.8,
+   "turnover_daily": 0.0357,
+   "era": {
+    "2000-2007": {
+     "days": 2010,
+     "sharpe": -0.11,
+     "cagr": -0.0021,
+     "vol": 0.0179
+    },
+    "2008-2026": {
+     "days": 4779,
+     "sharpe": -0.207,
+     "cagr": -0.006,
+     "vol": 0.0274
+    }
+   }
+  },
+  "pca-lag1": {
+   "model": "pca",
+   "exec_lag": 1,
+   "days": 6788,
+   "trades": 6129,
+   "sharpe": -0.083,
+   "vol": 0.0247,
+   "cagr": -0.0024,
+   "maxdd": -0.1441,
+   "final_equity": 0.9384,
+   "avg_open": 5.2,
+   "avg_hold": 5.8,
+   "turnover_daily": 0.0357,
+   "era": {
+    "2000-2007": {
+     "days": 2010,
+     "sharpe": 0.085,
+     "cagr": 0.0013,
+     "vol": 0.0167
+    },
+    "2008-2026": {
+     "days": 4778,
+     "sharpe": -0.129,
+     "cagr": -0.0039,
+     "vol": 0.0273
+    }
+   }
+  },
+  "mkt-lag0": {
+   "model": "mkt",
+   "exec_lag": 0,
+   "days": 6789,
+   "trades": 5463,
+   "sharpe": -0.032,
+   "vol": 0.0301,
+   "cagr": -0.0014,
+   "maxdd": -0.1463,
+   "final_equity": 0.9626,
+   "avg_open": 5.9,
+   "avg_hold": 7.3,
+   "turnover_daily": 0.0318,
+   "era": {
+    "2000-2007": {
+     "days": 2010,
+     "sharpe": -0.486,
+     "cagr": -0.0109,
+     "vol": 0.022
+    },
+    "2008-2026": {
+     "days": 4779,
+     "sharpe": 0.095,
+     "cagr": 0.0026,
+     "vol": 0.0329
+    }
+   }
+  },
+  "mkt-lag1": {
+   "model": "mkt",
+   "exec_lag": 1,
+   "days": 6788,
+   "trades": 5463,
+   "sharpe": -0.038,
+   "vol": 0.0301,
+   "cagr": -0.0016,
+   "maxdd": -0.2032,
+   "final_equity": 0.9582,
+   "avg_open": 5.9,
+   "avg_hold": 7.3,
+   "turnover_daily": 0.0318,
+   "era": {
+    "2000-2007": {
+     "days": 2010,
+     "sharpe": -0.108,
+     "cagr": -0.0025,
+     "vol": 0.021
+    },
+    "2008-2026": {
+     "days": 4778,
+     "sharpe": -0.02,
+     "cagr": -0.0012,
+     "vol": 0.0332
+    }
+   }
+  }
+ },
+ "files": {
+  "readme": "README.md",
+  "claims": "claims.md",
+  "study": "study.md",
+  "sensitivity": "sensitivity.csv",
+  "code": [
+   "code/study.py",
+   "code/make_figures.py",
+   "code/make_provenance.py"
+  ],
+  "figures": [
+   "equity-pca-lag0.png",
+   "equity-mkt-lag0.png"
+  ]
+ }
+}

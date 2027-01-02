@@ -1,0 +1,782 @@
+[
+ {
+  "order": 1,
+  "name": "ichimoku cloud",
+  "category": "Trend",
+  "markets": "Stocks|Futures|Forex",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Ichimoku_Kink%C5%8D_Hy%C5%8D",
+  "desc": "Five lines from midpoints of ranges. A common trend rule is long when price is above the cloud and the fast line is above the slow one.",
+  "formula": "Tenkan = (highest high + lowest low) / 2 over 9\nKijun = the same over 26\nSpan A = (Tenkan + Kijun) / 2, plotted 26 ahead\nSpan B = (highest high + lowest low) / 2 over 52, plotted 26 ahead\nThe 9, 26 and 52 lengths are Hosoda's defaults, not a law."
+ },
+ {
+  "order": 2,
+  "name": "williams %r",
+  "category": "Mean reversion",
+  "markets": "Stocks|Futures",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Williams_%25R",
+  "desc": "Where the close sits in the recent high-low range, signed so zero is the top and -100 is the bottom.",
+  "formula": "%R = -100 * (highest high(n) - close) / (highest high(n) - lowest low(n))\nn = 14 is the common window.\nA fade treats readings near 0 as stretched up and near -100 as stretched down. Those bands are a convention."
+ },
+ {
+  "order": 3,
+  "name": "on-balance volume",
+  "category": "Trend",
+  "markets": "Stocks|Crypto",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/On-balance_volume",
+  "desc": "A running total that adds volume on up closes and subtracts it on down closes. Traders watch disagreements with price.",
+  "formula": "If close > prior close, OBV = OBV + volume\nIf close < prior close, OBV = OBV - volume\nA divergence rule: price makes a new high and OBV does not.\nThat rule is a reading, not a theorem."
+ },
+ {
+  "order": 4,
+  "name": "money flow index",
+  "category": "Mean reversion",
+  "markets": "Stocks|Futures",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Money_flow_index",
+  "desc": "An RSI built on typical price times volume, so a push on heavy volume counts for more.",
+  "formula": "Typical price = (high + low + close) / 3\nRaw flow = typical price * volume\nSplit the flow into up and down days over n bars.\nMFI = 100 - 100 / (1 + up flow / down flow)\nn = 14 is common."
+ },
+ {
+  "order": 5,
+  "name": "fibonacci retracement",
+  "category": "Mean reversion",
+  "markets": "Stocks|Futures|Forex",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Fibonacci_retracement",
+  "desc": "Horizontal levels inside a prior swing. The ratios are a convention. Price is not required to stop on them.",
+  "formula": "Range = swing high - swing low\nLevel(r) = swing high - r * range, for a pullback in an upswing\nCommon ratios r are 0.382, 0.5 and 0.618.\nWhich swing you pick changes every level."
+ },
+ {
+  "order": 6,
+  "name": "floor pivots",
+  "category": "Mean reversion",
+  "markets": "Futures|Stocks|Forex",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Pivot_point_(technical_analysis)",
+  "desc": "Today's reference levels from yesterday's high, low and close. Floor traders used them as a map, not as a forecast.",
+  "formula": "P = (high + low + close) / 3 of the prior session\nR1 = 2P - low\nS1 = 2P - high\nR2 = P + (high - low)\nS2 = P - (high - low)\nThe session boundary is a choice."
+ },
+ {
+  "order": 7,
+  "name": "heikin-ashi trend",
+  "category": "Trend",
+  "markets": "Stocks|Futures|Crypto",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Candlestick_chart",
+  "desc": "A smoothed candle. A common trend rule stays long while the smoothed close is above the smoothed open.",
+  "formula": "HA close = (open + high + low + close) / 4\nHA open = (prior HA open + prior HA close) / 2\nHA high = max(high, HA open, HA close)\nHA low = min(low, HA open, HA close)\nThe wick rule people add on top is a convention."
+ },
+ {
+  "order": 8,
+  "name": "renko bricks",
+  "category": "Trend",
+  "markets": "Futures|Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Renko_chart",
+  "desc": "Bricks that print only after price moves a fixed amount. Time is not the x-axis. The box size is the whole parameter.",
+  "formula": "A new brick prints when price has moved one box from the last brick's close.\nA common reversal needs a two-box move the other way.\nBox size is a fixed price or a multiple of ATR. That choice is yours."
+ },
+ {
+  "order": 9,
+  "name": "dogs of the dow",
+  "category": "Factor",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Dogs_of_the_Dow",
+  "desc": "Once a year, own the ten Dow stocks with the highest dividend yield, in equal weight. O'Higgins's screen.",
+  "formula": "Yield = indicated annual dividend / price\nEach rebalance, hold the 10 highest yields in the Dow, equal weight.\nThe dividend drop on the ex-date is not in the yield ranking."
+ },
+ {
+  "order": 10,
+  "name": "magic formula",
+  "category": "Factor",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Magic_formula_investing",
+  "desc": "Greenblatt's screen: rank stocks by earnings yield and by return on capital, then own the combined top of the list.",
+  "formula": "Earnings yield = EBIT / enterprise value\nReturn on capital = EBIT / (net working capital + net fixed assets)\nRank each, add the ranks, own the best combined ranks.\nThe accounting definitions are the book's. Do not swap in a third ratio and keep the name."
+ },
+ {
+  "order": 11,
+  "name": "can slim screen",
+  "category": "Factor",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/CAN_SLIM",
+  "desc": "O'Neil's checklist. The pieces people code are earnings growth and a relative-strength rank of the price.",
+  "formula": "Relative strength rank = percentile of trailing price performance in the universe\nEarnings growth is the reported change versus the prior period.\nThe other letters are qualitative screens. The checklist is not a closed-form edge."
+ },
+ {
+  "order": 12,
+  "name": "long straddle",
+  "category": "Options",
+  "markets": "Options",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Straddle",
+  "desc": "Buy a call and a put at the same strike and expiry. You pay a debit. You need a large move to clear it.",
+  "formula": "Debit D = call premium + put premium\nBreakevens at expiry = K + D and K - D\nMax loss = D\nA short straddle flips the signs, and the loss is not capped."
+ },
+ {
+  "order": 13,
+  "name": "long strangle",
+  "category": "Options",
+  "markets": "Options",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Strangle_(options)",
+  "desc": "Buy an out-of-the-money put and an out-of-the-money call. Cheaper than a straddle, and further from the spot.",
+  "formula": "Debit D = put premium + call premium\nBreakevens = put strike - D and call strike + D\nMax loss = D\nBoth options must be the same expiry or it is not this structure."
+ },
+ {
+  "order": 14,
+  "name": "call butterfly",
+  "category": "Options",
+  "markets": "Options",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Butterfly_(options)",
+  "desc": "Long one low strike, short two in the middle, long one high strike, with equal gaps. A small debit for a peaked payoff.",
+  "formula": "Strikes K1 < K2 < K3 with K2 - K1 = K3 - K2\nLong 1 call at K1, short 2 at K2, long 1 at K3\nDebit D\nMax profit = (K2 - K1) - D, at K2\nMax loss = D"
+ },
+ {
+  "order": 15,
+  "name": "box spread",
+  "category": "Options",
+  "markets": "Options",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Box_spread_(options)",
+  "desc": "A call spread and a put spread on the same two strikes. At expiry the payoff is just the distance between the strikes.",
+  "formula": "Payoff at expiry = K_high - K_low, for the long box\nThe fair price is that distance discounted. A gap versus the market is the whole trade.\nAmerican early exercise and fees usually dominate the gap. This is an identity, not a recommendation."
+ },
+ {
+  "order": 16,
+  "name": "delta hedge",
+  "category": "Options",
+  "markets": "Options|Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Greeks_(finance)",
+  "desc": "Hold shares against an option so the position's net delta is about zero. You rebalance when delta drifts.",
+  "formula": "Share hedge = - (option delta) * contract multiplier\nNet delta near 0 is the target.\nThe band that triggers a rebalance is a choice.\nGamma and the gap through the hedge are not in this one line."
+ },
+ {
+  "order": 17,
+  "name": "volatility arbitrage",
+  "category": "Options",
+  "markets": "Options",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Volatility_arbitrage",
+  "desc": "Compare an option's implied volatility with a forecast of realised volatility, then delta-hedge. Being short options is not capped.",
+  "formula": "Rough P&L \u2248 vega * (implied vol - realised vol) - hedging error\nIf implied is richer, the common structure is short the option and delta-hedged.\nThe hedge is not free, and a short option's loss is not capped by the premium."
+ },
+ {
+  "order": 18,
+  "name": "residual statistical arbitrage",
+  "category": "Factor",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Statistical_arbitrage",
+  "desc": "Trade the leftover after a factor model, when that leftover is far from its own recent average.",
+  "formula": "Fit a factor model. Residual e is what the model does not explain.\nz = (e - mean of e) / stdev of e, on a trailing window\nEnter when abs(z) > k. Exit near 0.\nk is a choice. The fit must end before the trade."
+ },
+ {
+  "order": 19,
+  "name": "trend following",
+  "category": "Trend",
+  "markets": "Futures|Stocks|Forex",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Trend_following",
+  "desc": "Own what has been rising and short what has been falling, usually sized so each market risks a similar amount.",
+  "formula": "Signal = sign of the trailing return over k\nWeight \u2248 (target risk) / (recent volatility)\nk and the target are choices. The Moskowitz time-series paper is the empirical cousin, listed separately."
+ },
+ {
+  "order": 20,
+  "name": "dividend capture",
+  "category": "Factor",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Dividend",
+  "desc": "Buy before the ex-date and sell after, hoping to keep the dividend. The price usually drops by about that amount.",
+  "formula": "Net \u2248 dividend - price drop on the ex-date - tax - spread\nThe drop is often near the dividend before costs.\nThe trade is the residual after that drop, which is frequently smaller than the spread."
+ },
+ {
+  "order": 21,
+  "name": "moving-average cross",
+  "category": "Trend",
+  "markets": "Stocks|Futures|Forex|Crypto",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Moving_average",
+  "desc": "A trend rule that is long when a shorter average of price sits above a longer one.",
+  "formula": "SMA(n)_t = (P_t + ... + P_{t-n+1}) / n\nLong when SMA(short) crosses above SMA(long).\nFlat or short on the cross the other way.\nThe two lengths are choices. 50 and 200 days is a common pair, not a requirement."
+ },
+ {
+  "order": 22,
+  "name": "exponential-average cross",
+  "category": "Trend",
+  "markets": "Stocks|Futures|Forex|Crypto",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Exponential_smoothing",
+  "desc": "The same cross as a simple average, with more weight on the newest price.",
+  "formula": "EMA_t = alpha * P_t + (1 - alpha) * EMA_{t-1}\nalpha = 2 / (n + 1)\nLong when the faster EMA crosses above the slower EMA."
+ },
+ {
+  "order": 23,
+  "name": "macd cross",
+  "category": "Trend",
+  "markets": "Stocks|Futures|Forex|Crypto",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/MACD",
+  "desc": "A trend rule on the gap between two exponential averages, smoothed again into a signal line.",
+  "formula": "MACD = EMA(12) - EMA(26)\nSignal = EMA(9) of MACD\nHistogram = MACD - Signal\nLong when MACD crosses above the signal line.\n12, 26 and 9 are the common setting, not a law."
+ },
+ {
+  "order": 24,
+  "name": "donchian breakout",
+  "category": "Trend",
+  "markets": "Futures|Stocks|Forex|Crypto",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Donchian_channel",
+  "desc": "Buy a new high of the prior channel and sell a new low. The turtle entry is this rule with a stated window.",
+  "formula": "Upper_t = max(High of the prior n bars)\nLower_t = min(Low of the prior n bars)\nBuy stop at the upper channel. Sell stop at the lower.\nn = 20 is the classic entry window. An exit window is a separate choice."
+ },
+ {
+  "order": 25,
+  "name": "atr stop and supertrend",
+  "category": "Trend",
+  "markets": "Futures|Stocks|Forex|Crypto",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Average_true_range",
+  "desc": "A trend trade with the stop set in units of Wilder's true range, which is also the core of the Supertrend band.",
+  "formula": "TR = max(High-Low, abs(High-PriorClose), abs(Low-PriorClose))\nATR = Wilder average of TR over n\nStop = extreme price since entry, minus c * ATR, for a long.\nSupertrend mid = (High+Low)/2\nBands = mid \u00b1 m * ATR, and a band only moves in the trend's direction.\nc, m and n are choices."
+ },
+ {
+  "order": 26,
+  "name": "parabolic sar",
+  "category": "Trend",
+  "markets": "Futures|Stocks|Forex",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Parabolic_SAR",
+  "desc": "Wilder's trailing stop that accelerates as a trend runs. A flip of the stop is the reversal signal.",
+  "formula": "SAR_{t+1} = SAR_t + alpha * (EP - SAR_t)\nalpha starts near 0.02 and steps up toward a cap, often 0.20.\nEP is the best price since the trade started.\nA long flips when price trades through the SAR."
+ },
+ {
+  "order": 27,
+  "name": "adx trend filter",
+  "category": "Trend",
+  "markets": "Futures|Stocks|Forex",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Average_directional_movement_index",
+  "desc": "Not a standalone entry. A filter that allows other trend signals only when directional movement is strong.",
+  "formula": "+DI and -DI come from smoothed up-moves and down-moves, scaled by ATR.\nDX = 100 * abs(+DI - -DI) / (+DI + -DI)\nADX = smoothed DX\nA common gate is ADX above 25. That 25 is Wilder's convention."
+ },
+ {
+  "order": 28,
+  "name": "keltner breakout",
+  "category": "Trend",
+  "markets": "Futures|Stocks|Forex|Crypto",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Keltner_channel",
+  "desc": "A channel around an average, with the width set by true range rather than by standard deviation.",
+  "formula": "Mid = EMA(n)\nUpper = Mid + m * ATR\nLower = Mid - m * ATR\nA breakout buys a close above the upper band.\nn and m are choices. 20 and 2 is a common pair."
+ },
+ {
+  "order": 29,
+  "name": "time-series momentum",
+  "category": "Trend",
+  "markets": "Futures|Stocks|Forex|Crypto",
+  "tier": "free",
+  "src": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2089463",
+  "desc": "The sign of an asset's own past return. Unlike cross-sectional momentum, it does not rank a universe.",
+  "formula": "r = P_{t-1} / P_{t-1-k} - 1\nPosition = sign(r)\nThe paper's main tests use about twelve months for k.\nSizing each market by inverse volatility is an overlay, not part of the sign."
+ },
+ {
+  "order": 30,
+  "name": "rsi extremes",
+  "category": "Mean reversion",
+  "markets": "Stocks|Futures|Forex|Crypto",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Relative_strength_index",
+  "desc": "Wilder's oscillator. A mean-reversion use fades very low and very high readings.",
+  "formula": "Average gain and loss use Wilder's smooth:\navg_t = (avg_{t-1} * (n - 1) + today) / n\nRS = avg gain / avg loss\nRSI = 100 - 100 / (1 + RS)\nn = 14 is the common length. 30 and 70 are conventional bands, not thresholds from a theorem."
+ },
+ {
+  "order": 31,
+  "name": "bollinger bands",
+  "category": "Mean reversion",
+  "markets": "Stocks|Futures|Forex|Crypto",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Bollinger_Bands",
+  "desc": "A band around a moving average, sized by recent standard deviation. Fading the band and trading the breakout are opposite uses of the same formula.",
+  "formula": "Mid = SMA(n)\nUpper = Mid + k * stdev(n)\nLower = Mid - k * stdev(n)\nBollinger's common setting is n = 20 and k = 2.\nA fade buys the lower band. A breakout buys through it. Pick one before you test."
+ },
+ {
+  "order": 32,
+  "name": "stochastic oscillator",
+  "category": "Mean reversion",
+  "markets": "Stocks|Futures|Forex",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Stochastic_oscillator",
+  "desc": "Where the close sits inside its recent high-low range. Low means near the bottom of that range.",
+  "formula": "%K = 100 * (Close - LowestLow(n)) / (HighestHigh(n) - LowestLow(n))\n%D = SMA(%K, d)\nA fade treats a very low %K as stretched. n = 14 and d = 3 are common."
+ },
+ {
+  "order": 33,
+  "name": "commodity channel index",
+  "category": "Mean reversion",
+  "markets": "Futures|Stocks|Forex",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Commodity_channel_index",
+  "desc": "How far typical price is from its average, scaled so that readings beyond about 100 are the unusual ones.",
+  "formula": "TP = (High + Low + Close) / 3\nCCI = (TP - SMA(TP, n)) / (0.015 * mean absolute deviation of TP)\nThe 0.015 is Lambert's scale. n = 20 is the common window."
+ },
+ {
+  "order": 34,
+  "name": "distance pairs trade",
+  "category": "Mean reversion",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=141615",
+  "desc": "Pick two series that moved together, then trade the gap when it widens. This is the distance method, not a cointegration test.",
+  "formula": "Normalise both prices over a formation window.\nChoose the pair with the smallest sum of squared differences.\nEnter when the spread is two historical standard deviations from its mean.\nExit at the mean.\nThe two-deviation rule is the paper's threshold."
+ },
+ {
+  "order": 35,
+  "name": "cointegration spread",
+  "category": "Mean reversion",
+  "markets": "Stocks|Futures|Forex",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Cointegration",
+  "desc": "A hedge ratio from a regression, then a z-score of the residual. The ratio has to be fit on data the trade cannot see.",
+  "formula": "Fit y = a + b * x + e on a window that ends before the trade.\nz = (e - mean(e)) / stdev(e)\nEnter when abs(z) > k. Exit when z crosses 0.\nk is a choice, often near 2."
+ },
+ {
+  "order": 36,
+  "name": "ornstein-uhlenbeck half-life",
+  "category": "Mean reversion",
+  "markets": "Stocks|Futures|Forex",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Ornstein%E2%80%93Uhlenbeck_process",
+  "desc": "A check on whether a spread pulls back fast enough to be worth trading after costs. It is a diagnostic before a pairs rule.",
+  "formula": "Discrete regression: X_t - X_{t-1} = a + b * X_{t-1} + error\nkappa = -ln(1 + b)\nHalf-life = ln(2) / kappa\nIf b is not negative, there is no pull toward the mean in that sample."
+ },
+ {
+  "order": 37,
+  "name": "distance from vwap",
+  "category": "Mean reversion",
+  "markets": "Stocks|Futures|Crypto",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Volume-weighted_average_price",
+  "desc": "Session VWAP is the volume-weighted average print. A fade treats a large distance from it as stretched. The same number is an execution benchmark.",
+  "formula": "VWAP_t = sum(Price_i * Volume_i) / sum(Volume_i) over the session so far.\nA fade enters when price is more than c * session-sigma from VWAP.\nc is a choice. VWAP resets with the session."
+ },
+ {
+  "order": 38,
+  "name": "cross-sectional momentum",
+  "category": "Factor",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Momentum_(finance)",
+  "desc": "Rank a universe by past return, skipping the latest month, and own the winners against the losers.",
+  "formula": "r_i = P_{i,t-1} / P_{i,t-12} - 1\nSort the cross-section.\nLong the top slice, short the bottom slice.\nJegadeesh and Titman, 1993, skip the most recent month. Equal weight and value weight are both used."
+ },
+ {
+  "order": 39,
+  "name": "one-month reversal",
+  "category": "Mean reversion",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://doi.org/10.1111/j.1540-6261.1990.tb05110.x",
+  "desc": "The short-horizon opposite of twelve-month momentum: last month's losers against last month's winners.",
+  "formula": "Rank by the previous month's return.\nLong the losers. Short the winners.\nHold for about one month.\nThis is a published pattern in US samples, not a reason to buy a falling stock."
+ },
+ {
+  "order": 40,
+  "name": "post-earnings drift",
+  "category": "Factor",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Post-earnings-announcement_drift",
+  "desc": "After an earnings announcement, stocks with positive surprises tended to keep outperforming for a while in the original studies.",
+  "formula": "Surprise = (reported earnings - consensus) / price\nLong the high-surprise slice. Short the low-surprise slice.\nBernard and Thomas held the portfolios on the order of sixty trading days.\nThe window is a research choice around that result."
+ },
+ {
+  "order": 41,
+  "name": "size and value",
+  "category": "Factor",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://doi.org/10.1016/0304-405X(93)90023-5",
+  "desc": "Two of the original Fama-French portfolios: small minus big, and high book-to-market minus low.",
+  "formula": "Book-to-market = book equity / market equity\nSMB is long small market caps and short large ones.\nHML is long high book-to-market and short low book-to-market.\nThe published factors are portfolio returns. They are not a net-of-cost trading system."
+ },
+ {
+  "order": 42,
+  "name": "gross profitability",
+  "category": "Factor",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1598056",
+  "desc": "A quality sort that uses gross profit over assets, not earnings. High gross profitability against low.",
+  "formula": "Gross profitability = (revenue - cost of goods sold) / total assets\nLong the high slice. Short the low slice.\nNovy-Marx. The accounting definitions have to match the filing, not a adjusted headline."
+ },
+ {
+  "order": 43,
+  "name": "betting against beta",
+  "category": "Factor",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2049939",
+  "desc": "Long low-beta assets and short high-beta assets, with leverage chosen so the book is roughly beta-neutral.",
+  "formula": "Estimate beta_i from a regression of excess returns on the market.\nLong the low-beta slice, short the high-beta slice.\nScale so each side has about the same beta.\nThe paper's weights lean on 1/beta. Borrow and the short side are the practical constraints."
+ },
+ {
+  "order": 44,
+  "name": "low volatility",
+  "category": "Factor",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Low-volatility_anomaly",
+  "desc": "Own the stocks whose recent returns moved the least. In several published samples they did not underperform the way a simple risk model expects.",
+  "formula": "sigma_i = standard deviation of recent returns\nLong the lowest-volatility slice of the universe.\nA one-year window of daily returns is a common research choice.\nAng, Hodrick, Xing and Zhang is the usual citation for the pattern."
+ },
+ {
+  "order": 45,
+  "name": "quality minus junk",
+  "category": "Factor",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2312432",
+  "desc": "A composite quality score against its opposite. The weights live in the paper. They are not restated here as if they were obvious.",
+  "formula": "Score each stock on the paper's profitability, growth, safety and payout measures.\nLong high quality. Short low quality, which they call junk.\nUse their published construction rather than a homemade average of four ratios."
+ },
+ {
+  "order": 46,
+  "name": "dual momentum",
+  "category": "Factor",
+  "markets": "Stocks|Bonds",
+  "tier": "free",
+  "src": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2042750",
+  "desc": "A relative-strength rule that also steps aside when the winner is not beating cash.",
+  "formula": "Absolute test: trailing 12-month return of the asset versus T-bills.\nIf it fails, hold bills.\nRelative test: among assets that pass, hold the highest trailing 12-month return.\nAntonacci. The lookback is part of the published rule."
+ },
+ {
+  "order": 47,
+  "name": "carry",
+  "category": "Factor",
+  "markets": "Forex|Futures|Bonds",
+  "tier": "free",
+  "src": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2298565",
+  "desc": "Own the assets that pay you to hold them, financed by the ones that cost you. The spot move can erase the income.",
+  "formula": "For currencies, carry is approximately the interest differential.\nRank by carry. Long high yield, short low yield.\nP&L = carry + the spot change.\nFor futures, carry is read from the slope of the curve. The paper defines it by asset class."
+ },
+ {
+  "order": 48,
+  "name": "risk parity",
+  "category": "Portfolio",
+  "markets": "Stocks|Bonds|Commodities",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Risk_parity",
+  "desc": "Size positions so risk, not dollars, is spread across assets. The naive version ignores correlations.",
+  "formula": "Naive weights: w_i = (1 / sigma_i) / sum(1 / sigma_j)\nsigma_i is a trailing volatility estimate.\nEqual risk contribution solves for weights whose marginal risk contributions match.\nRebalance on a schedule. The correlation assumption is the fragile part of the naive form."
+ },
+ {
+  "order": 49,
+  "name": "equal weight",
+  "category": "Portfolio",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://doi.org/10.1093/rfs/hhm075",
+  "desc": "Hold 1/N in each asset and rebalance. The cited paper's point is that this rule is hard to beat out of sample.",
+  "formula": "w_i = 1 / N\nRebalance on a fixed schedule.\nNo expected-return estimate goes into the weight."
+ },
+ {
+  "order": 50,
+  "name": "sixty-forty",
+  "category": "Portfolio",
+  "markets": "Stocks|Bonds",
+  "tier": "free",
+  "src": "https://www.lazyportfolioetf.com",
+  "desc": "The conventional mix of 60 percent equities and 40 percent bonds, rebalanced when the weights drift.",
+  "formula": "w_equity = 0.60\nw_bonds = 0.40\nRebalance yearly, or when a weight moves by a band you set in advance.\nThis is a convention. A historical path is not an expected return."
+ },
+ {
+  "order": 51,
+  "name": "volatility targeting",
+  "category": "Portfolio",
+  "markets": "Stocks|Futures",
+  "tier": "free",
+  "src": "https://doi.org/10.1111/jofi.12513",
+  "desc": "Scale exposure so recent realized volatility matches a target. You take less risk after a wild period.",
+  "formula": "w_t = sigma_target / sigma_hat_t\nsigma_hat is trailing realized volatility.\nCap the leverage. The cap is not in the fraction, and it changes the result.\nThe target and the window are choices."
+ },
+ {
+  "order": 52,
+  "name": "cppi",
+  "category": "Portfolio",
+  "markets": "Stocks|Bonds",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Constant_proportion_portfolio_insurance",
+  "desc": "A floor under the portfolio, with equity exposure set as a multiple of the cushion above that floor.",
+  "formula": "Cushion = Assets - Floor\nEquity = m * Cushion, and not more than Assets\nThe rest stays in the reserve.\nThe floor can grow at a financing rate. m is the multiplier. A large m spends the cushion quickly."
+ },
+ {
+  "order": 53,
+  "name": "kelly fraction",
+  "category": "Portfolio",
+  "markets": "Multi-asset",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Kelly_criterion",
+  "desc": "The bet size that maximises expected log wealth if you know the edge and the odds. Real estimates are noisier than that.",
+  "formula": "Even-style bet with net odds b, win probability p, loss probability q:\nf* = p - q / b\nContinuous case: f* = mu / sigma^2\nFractional Kelly uses c * f* with c below 1.\nFull Kelly assumes mu and sigma are known."
+ },
+ {
+  "order": 54,
+  "name": "black-litterman",
+  "category": "Portfolio",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Black%E2%80%93Litterman_model",
+  "desc": "Start from the market portfolio and tilt only where you have an explicit view. No view means you hold the market.",
+  "formula": "Prior excess return Pi = delta * Sigma * w_market\nViews are a pick matrix P, outcomes Q, and uncertainty Omega.\nThe posterior mixes Pi with the views.\ndelta is risk aversion. Black and Litterman, 1992."
+ },
+ {
+  "order": 55,
+  "name": "hierarchical risk parity",
+  "category": "Portfolio",
+  "markets": "Stocks|Multi-asset",
+  "tier": "free",
+  "src": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2708678",
+  "desc": "Cluster assets by correlation, then split weight by inverse variance down the tree. There is no expected-return input.",
+  "formula": "1. Distance from correlation, then a cluster tree.\n2. Reorder the covariance so close assets sit together.\n3. Split capital recursively by inverse cluster variance.\nLopez de Prado. Use the paper's split, not a homemade average of volatilities."
+ },
+ {
+  "order": 56,
+  "name": "mean-variance weights",
+  "category": "Portfolio",
+  "markets": "Stocks|Multi-asset",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Modern_portfolio_theory",
+  "desc": "Markowitz: weights from expected returns and the covariance. Drop the expected returns and the same problem is minimum variance.",
+  "formula": "Maximise w' mu - (lambda / 2) * w' Sigma w, with sum of w equal to 1.\nMinimum variance drops mu: minimise w' Sigma w, so w is proportional to Sigma inverse times a vector of ones.\nlambda is risk aversion. Sample means are noisy."
+ },
+ {
+  "order": 57,
+  "name": "iron condor",
+  "category": "Options",
+  "markets": "Options",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Iron_condor",
+  "desc": "A short call spread and a short put spread, opened together for a credit. Both wings have to be in place or the loss is not capped.",
+  "formula": "Short call at Kc1, long call at Kc2 above it.\nShort put at Kp1, long put at Kp2 below it.\nCredit C is the net premium.\nMax profit = C\nMax loss = the wider wing minus C"
+ },
+ {
+  "order": 58,
+  "name": "calendar spread",
+  "category": "Options",
+  "markets": "Options",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Calendar_spread",
+  "desc": "Long a later option and short a nearer option at the same strike. The position is about time and the two implied volatilities, not about direction alone.",
+  "formula": "Same strike and type.\nLong the far expiry. Short the near expiry.\nValue moves with the near option's faster decay and with the gap between the two implied vols.\nThere is no closed-form edge. The definition is the position."
+ },
+ {
+  "order": 59,
+  "name": "covered call",
+  "category": "Options",
+  "markets": "Options|Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Covered_call",
+  "desc": "Own the stock and sell a call. The premium is income, and the stock's upside above the strike is given away.",
+  "formula": "Hold the shares. Sell a call struck at K for premium C.\nIf expiry price S <= K: result = S - entry + C\nIf S > K: result = K - entry + C\nLoss if the stock falls by more than C."
+ },
+ {
+  "order": 60,
+  "name": "cboe buywrite",
+  "category": "Options",
+  "markets": "Options|Stocks",
+  "tier": "free",
+  "src": "https://www.cboe.com/us/indices/dashboard/bxm/",
+  "desc": "The exchange's index version of a covered call on the S&P 500. The roll rule is Cboe's, and it is on the methodology page.",
+  "formula": "Long the S&P 500.\nEach roll, sell the listed call that Cboe's rule selects, near one month and near the money.\nDo not substitute a homemade strike rule and still call it BXM.\nThe dashboard links the methodology."
+ },
+ {
+  "order": 61,
+  "name": "cboe putwrite",
+  "category": "Options",
+  "markets": "Options",
+  "tier": "free",
+  "src": "https://www.cboe.com/us/indices/dashboard/put/",
+  "desc": "The exchange index that sells a near one-month S&P 500 put and holds collateral. Again the roll is Cboe's rule.",
+  "formula": "Sell the put that the PUT methodology selects.\nHold the collateral the methodology specifies.\nMax gain on the option is the premium. The loss if the index falls is not capped by the premium.\nRead the collateral rule on Cboe's page rather than assuming cash."
+ },
+ {
+  "order": 62,
+  "name": "protective put",
+  "category": "Options",
+  "markets": "Options|Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Put_option",
+  "desc": "Own the stock and own a put. Downside below the strike is transferred to the put. The premium is what you pay for that.",
+  "formula": "Hold the shares. Buy a put struck at K for premium P.\nExpiry result = S - entry + max(K - S, 0) - P\nBelow K, further drops in the stock are offset by the put, before the premium."
+ },
+ {
+  "order": 63,
+  "name": "merger arbitrage",
+  "category": "Factor",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Merger_arbitrage",
+  "desc": "For a cash acquisition, the spread is the offer minus the market price. The loss if the deal breaks is not in that subtraction.",
+  "formula": "Spread = offer - price\nA rough annualised figure = (spread / price) * (365 / days to the expected close)\nIf the deal breaks, the loss is about price minus whatever the stock is worth alone.\nThat standalone value is an estimate, not a term in the spread."
+ },
+ {
+  "order": 64,
+  "name": "convertible arbitrage",
+  "category": "Options",
+  "markets": "Bonds|Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Convertible_arbitrage",
+  "desc": "Long a convertible bond and short the shares that hedge its equity option. The credit of the issuer is still yours.",
+  "formula": "Long the convertible.\nShort delta shares, where delta is the bond's equity sensitivity.\nRebalance the share hedge as delta moves.\nThe stock short does not hedge default."
+ },
+ {
+  "order": 65,
+  "name": "index arbitrage",
+  "category": "Execution",
+  "markets": "Futures|Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Index_arbitrage",
+  "desc": "The futures price versus the cost of holding the basket. You trade only if the gap is larger than the costs of doing it.",
+  "formula": "Fair future F = S * exp((r - q) * T)\nS is the basket, r financing, q dividends, T the year-fraction.\nEdge = quoted future - fair future, after commissions, borrow and slippage.\nMost apparent gaps are smaller than those costs."
+ },
+ {
+  "order": 66,
+  "name": "triangular fx",
+  "category": "Execution",
+  "markets": "Forex",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Triangular_arbitrage",
+  "desc": "Three quotes that imply two different prices for the same cross. After spreads, the gap is usually gone.",
+  "formula": "Implied A/C = (A/B) * (B/C)\nCompare with the quoted A/C.\nTrade only if the difference exceeds the round trip in spreads.\nUse the side of each quote you would actually hit."
+ },
+ {
+  "order": 67,
+  "name": "cash and carry",
+  "category": "Crypto",
+  "markets": "Futures|Crypto",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Contango",
+  "desc": "Buy the asset, short the rich future, and hold to convergence. Contango means the future is above spot. That fact alone is not a profit.",
+  "formula": "Rich future: quoted F > S * exp((r + storage - convenience) * T)\nCash-and-carry: buy spot, short the future, finance the position.\nReverse cash-and-carry needs a borrow of the asset.\nP&L is the gap minus financing, storage and fees."
+ },
+ {
+  "order": 68,
+  "name": "futures roll yield",
+  "category": "Factor",
+  "markets": "Futures|Crypto",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Roll_yield",
+  "desc": "The part of a futures return that comes from rolling a position along the curve, separate from the move in the underlying.",
+  "formula": "For a long roll, an approximate yield is (near - farther) / farther.\nIn contango that term is negative for a long.\nThe spot move is a different term and can dominate.\nThe sign flips if you are short."
+ },
+ {
+  "order": 69,
+  "name": "dollar-cost averaging",
+  "category": "Portfolio",
+  "markets": "Stocks|Crypto",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Dollar_cost_averaging",
+  "desc": "Invest a fixed amount of cash on a schedule. You buy more shares when the price is lower. It is a timing plan, not an increase in expected edge.",
+  "formula": "Each date, shares bought = C / P_t\nAverage cost = total cash invested / total shares\nC is the fixed cash amount.\nWith a positive expected return, investing the cash immediately has the higher expected ending wealth. Averaging changes the path and the regret of one print."
+ },
+ {
+  "order": 70,
+  "name": "sell in may",
+  "category": "Calendar",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Calendar_effect",
+  "desc": "A historical pattern in which November-through-April equity returns beat May-through-October in many samples. A calendar is not a mechanism.",
+  "formula": "Hold the equity index from November through April.\nHold cash or bonds from May through October.\nBouman and Jacobsen documented the gap. Later samples are not a promise that it repeats.\nThe switch dates are part of the definition."
+ },
+ {
+  "order": 71,
+  "name": "january effect",
+  "category": "Calendar",
+  "markets": "Stocks",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/January_effect",
+  "desc": "Small stocks showed higher average January returns in older US samples. Later work finds the gap smaller or gone.",
+  "formula": "Compare the January return of a small-cap portfolio with its other months.\nThe original evidence is in US small stocks, not in a single large stock's January.\nTreat a recurrence as a hypothesis, not as a schedule."
+ },
+ {
+  "order": 72,
+  "name": "martingale staking",
+  "category": "Portfolio",
+  "markets": "Multi-asset",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Martingale_(betting_system)",
+  "desc": "Double the stake after every loss. This is here as a warning. A finite bankroll hits zero in a fair game if the doubling continues.",
+  "formula": "After n losses, the next stake is f_n = 2^n * f_0\nA win recovers the losses plus the original stake, if you can post the next stake.\nWith a finite bankroll the probability of eventually being unable to post it is 1 in a fair or losing game."
+ },
+ {
+  "order": 73,
+  "name": "curve steepener",
+  "category": "Portfolio",
+  "markets": "Bonds|Futures",
+  "tier": "free",
+  "src": "https://en.wikipedia.org/wiki/Yield_curve",
+  "desc": "A duration-neutral trade on the gap between two yields. The weights match DV01 so a parallel move does not dominate.",
+  "formula": "Pick two maturities.\nChoose futures counts so N_a * DV01_a = N_b * DV01_b\nA steepener profits if that yield spread widens, with the sign set by which leg is long.\nDV01 is the dollar change for one basis point.\nA flattener is the opposite position."
+ },
+ {
+  "order": 74,
+  "name": "vix futures curve",
+  "category": "Options",
+  "markets": "Futures|Options",
+  "tier": "free",
+  "src": "https://www.cboe.com/tradable_products/vix/",
+  "desc": "The shape of the VIX futures curve versus spot VIX. Being short the front future in contango collects a gap that can be wiped out without a cap when volatility jumps.",
+  "formula": "Contango: front future above spot VIX.\nA short roll earns the gap only if the curve does not reprice up.\nThe loss on a naked short volatility position is not bounded by the premium or the gap.\nCboe publishes the curve. The trade is a description of that shape, not a recommendation."
+ },
+ {
+  "order": 75,
+  "name": "perpetual funding",
+  "category": "Crypto",
+  "markets": "Crypto",
+  "tier": "free",
+  "src": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding",
+  "desc": "When a perpetual's funding is persistently positive, shorts receive it. The hedge is long the same economic exposure in spot. Venue conventions differ.",
+  "formula": "On venues where a positive rate means longs pay shorts:\nA long perp pays about position * funding rate.\nThe carry book is short the perp and long spot, or the reverse when the rate is negative.\nThe link is Hyperliquid's definition. Read the sign on the venue you actually use.\nThe hedge fails if the spot and the perp are not the same exposure."
+ },
+ {
+  "order": 76,
+  "name": "cot extreme",
+  "category": "Calendar",
+  "markets": "Futures",
+  "tier": "free",
+  "src": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+  "desc": "A weekly positioning report. A fade treats an extreme speculative net position as crowded. Extremes can stay extreme.",
+  "formula": "Net speculative = non-commercial long contracts - non-commercial short contracts.\nExpress that net as a percentile of its own history.\nThe cutoff percentile is a choice you must write down.\nThe report is weekly and published with a lag."
+ },
+ {
+  "order": 77,
+  "name": "avellaneda-stoikov quotes",
+  "category": "Execution",
+  "markets": "Stocks|Futures|Crypto",
+  "tier": "free",
+  "src": "https://doi.org/10.1080/14697680701381228",
+  "desc": "A market-making reservation price that moves against your inventory, plus a spread that depends on volatility and how fast orders arrive.",
+  "formula": "Reservation price r = s - q * gamma * sigma^2 * (T - t)\ns is the mid, q is inventory, gamma is risk aversion, sigma is volatility, T - t is time left.\nThe optimal half-spread is the extra term in the paper. It widens with volatility and narrows when arrivals are frequent.\nUse the paper's spread, not a guessed multiple."
+ },
+ {
+  "order": 78,
+  "name": "inventory-aware quotes",
+  "category": "Execution",
+  "markets": "Stocks|Futures|Crypto",
+  "tier": "free",
+  "src": "https://arxiv.org/abs/1105.3115",
+  "desc": "A closed-form approximation of the same inventory problem, used when you want quotes without solving the control equation numerically.",
+  "formula": "The reservation price shifts against inventory, as in Avellaneda-Stoikov.\nThe optimal spread is a function of volatility, risk aversion and the arrival intensity.\nThe exact expression is equation set in the arXiv paper. Implement that expression rather than a linear guess."
+ }
+]
